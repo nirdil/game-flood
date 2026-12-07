@@ -356,7 +356,7 @@ function today(rows, lists) {
   } else if (itch) parts.push({ name: 'itch.io', n: itch.all_day, color: COLOR.all });
   if (steam) parts.push({ name: 'Steam', n: steam.steam_day, color: COLOR.steam });
   const total = parts.reduce((sum, p) => sum + p.n, 0);
-  if (!total) { $('today').hidden = true; return; }
+  if (!total) { $('today').hidden = true; return 0; }
   countUp($('big'), total);
   const every = 86400 / total;
   $('rate').textContent = 'About one every ' + (every >= 90 ? Math.round(every / 60) + ' minutes' : Math.round(every) + ' seconds') + '.';
@@ -377,9 +377,9 @@ function today(rows, lists) {
     if (!STILL) { n.classList.remove('ping'); void n.offsetWidth; n.classList.add('ping'); }
   }, 500);
 
-  if (lists && lists.games.length) return gameDays(lists, total);
-  legend(parts);
-  field($('field'), parts, total, (itch || steam).t);
+  if (lists && lists.games.length) gameDays(lists, total);
+  else { legend(parts); field($('field'), parts, total, (itch || steam).t); }
+  return total;
 }
 function legend(parts) {
   $('field-legend').textContent = '';
@@ -470,10 +470,13 @@ function readLists() {                                 // { read, from, first_re
   }).catch(() => null);
 }
 
+let VIEW = 'last';                                     // what the squares show: the last 24 hours, or one day
 function gameDays(lists, counted) {                    // the last 24 hours, and a button for each day that is kept ("counted": the big number)
   const read = lists.read * 1000, began = (lists.from || 0) * 1000, firstRead = (lists.first_read || 0) * 1000;
   const bar = $('field-days');
+  bar.textContent = '';                                // (this runs again whenever newer lists arrive)
   const show = (games, from, to, button, whole) => {
+    VIEW = whole ? 'last' : 'day';
     for (const b of bar.children) b.setAttribute('aria-pressed', b === button);
     games = games.filter(g => g && g.n && g.t * 1000 >= from && g.t * 1000 <= to).sort((a, b) => a.t - b.t);
     legend(KINDS.map((k, i) => ({ name: k.name, color: k.color, n: games.filter(g => kindOf(g) === i).length })).filter(p => p.n));
@@ -844,7 +847,7 @@ if (location.protocol === 'file:') {
     if (!rows.length) return problem('There are no counts yet.');
     $('main').hidden = false;
     status(rows, lists);
-    today(rows, lists);
+    const counted = today(rows, lists);
     itch(rows);
     others(rows);
     table(rows);
@@ -862,6 +865,26 @@ if (location.protocol === 'file:') {
       wait = setTimeout(again, 150);
     });
     $('more').addEventListener('toggle', () => { if ($('more').open) again(); });     // (folded away, a chart has no width to fit)
+
+    // New games are listed every half hour, and the numbers are counted once a day. Look for both every few minutes:
+    // new games are drawn in as they are, without loading the page again; a new count loads the page again.
+    setInterval(() => {
+      if (document.hidden || document.querySelector('.card:not([hidden])')) return;     // not while someone is looking at a game
+      get('data/new-games.csv').then(text => {
+        if (text !== counts) return location.reload();
+        return get('lists/index.json').then(JSON.parse).then(index => {     // (a small file: the lists themselves are read only when it has moved on)
+          if (!index || !index.read || (lists && index.read <= lists.read)) return;
+          if (!lists) return location.reload();
+          if (VIEW !== 'last') return;                  // (someone is looking at another day: the newer lists wait)
+          return readLists().then(fresh => {
+            if (!fresh || !fresh.games.length) return;
+            lists = fresh;
+            status(rows, lists);
+            gameDays(lists, counted);
+          });
+        });
+      }).catch(() => {});
+    }, 5 * 60000);
   }).catch(() => problem('The numbers could not be read. Try again in a minute.'));
 }
 </script>
