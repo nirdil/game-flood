@@ -17,7 +17,8 @@ Everyone can make a game now. This counts how many do, every day.
 | `data/seen-poki.txt`, `data/seen-crazy.txt` | The games Poki and CrazyGames listed at the last count, so the next count can tell which are new. |
 | `make-share-image.py`, `share.png` | The picture that shows when the page's link is posted. Drawn by hand-run script, from the data. |
 | `backfill-steam.py` | Read Steam's history once, on 2026-12-07. Not part of the daily run. |
-| `.github/workflows/count.yml` | Runs `count.py` once a day and `games.py` every half hour, keeps what they found, and puts the page up again. |
+| `.github/workflows/count.yml` | Runs `count.py` or `games.py`, keeps what they found, and puts the page up again. It runs when it is asked to. |
+| `trigger/` | A small Cloudflare Worker that asks for those runs on time: the count once a day, the lists every half hour. GitHub's own schedule did not start them. Its one secret, a token for this repository's Actions, is kept at Cloudflare and is in no file. |
 
 ## Where the numbers come from
 

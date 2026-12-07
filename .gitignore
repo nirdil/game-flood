@@ -18,3 +18,4 @@ Thumbs.db
 
 # the lists of games (games.py): they live on the branch "lists", not here
 lists/
+.wrangler/

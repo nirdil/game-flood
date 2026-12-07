@@ -1,0 +1,14 @@
+// The Worker that starts the workflow on time (see worker.js). Put it up with: npx wrangler deploy
+{
+  "name": "game-flood",
+  "main": "worker.js",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": false,                 // no public address: it only runs on its schedule
+  "triggers": {
+    // In UTC. Why these times: see .github/workflows/count.yml.
+    "crons": [
+      "17 9 * * *",                     // the count, once a day
+      "2,32 * * * *"                    // the lists of games, every half hour
+    ]
+  }
+}

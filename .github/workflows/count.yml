@@ -1,14 +1,16 @@
 # Once a day: count the new games (count.py) and keep the new row in the repository.
 # Every half hour: note which games are new (games.py) and keep their lists on the branch "lists".
 # After either, put the page up again. A change pushed by hand only puts the page up again.
+#
+# GitHub does not start these by itself: in this repository its own schedule did not start a single run. A small
+# Cloudflare Worker (the folder "trigger") asks for them on time: "count" at 09:17 UTC every day (itch's "last day" is
+# the 24 hours before the run, so keep the hour) and "games" at :02 and :32, a quarter of an hour away from the count
+# (itch.io refuses many pages at once). With one starter, a day cannot be counted twice.
 
 name: Count new games
 
 on:
-  schedule:
-    - cron: '17 9 * * *'        # the count: 09:17 UTC every day. itch's "last day" is the 24 hours before the run, so keep the hour.
-    - cron: '2,32 * * * *'      # the lists of games: every half hour, a quarter of an hour away from the count (itch.io refuses many pages at once)
-  workflow_dispatch:            # the "Run workflow" button, for trying it by hand
+  workflow_dispatch:            # what the Worker calls, and the "Run workflow" button for trying it by hand
     inputs:
       what:
         description: What to run
@@ -29,7 +31,7 @@ concurrency:
 
 jobs:
   count:
-    if: github.event.schedule == '17 9 * * *' || (github.event_name == 'workflow_dispatch' && inputs.what != 'games')
+    if: github.event_name == 'workflow_dispatch' && inputs.what != 'games'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -47,7 +49,7 @@ jobs:
   # branch of their own, "lists", that holds one commit: each run replaces it.
   games:
     needs: count
-    if: always() && (github.event.schedule == '2,32 * * * *' || (github.event_name == 'workflow_dispatch' && inputs.what != 'count'))
+    if: always() && github.event_name == 'workflow_dispatch' && inputs.what != 'count'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
