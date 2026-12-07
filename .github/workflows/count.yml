@@ -95,10 +95,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+      # Often GitHub has not caught up with the upload yet, and says it found nothing. So: a moment first,
+      # and if it still finds nothing, a longer wait and one more try.
+      - name: A moment for the upload
+        run: sleep 15
       - id: up
         uses: actions/deploy-pages@v5
         continue-on-error: true
-      # Now and then GitHub has not caught up with the upload yet, and says it found nothing. Wait, and try once more.
       - name: Wait a little
         if: steps.up.outcome == 'failure'
         run: sleep 45
