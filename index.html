@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Singularity Watch: Games</title>
+<meta name="description" content="Everyone can make a game now. This page counts how many do, every day: new games on itch.io, Steam and other places.">
+<meta property="og:title" content="Singularity Watch: Games">
+<meta property="og:description" content="Everyone can make a game now. This page counts how many do, every day.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0a0e18; --panel: #0e1424; --edge: #1c2538; --grid: #182033; --axis: #36435e;
+    --text: #e9eefb; --soft: #93a0bd; --dim: #62708e;
+    --web: #338ced; --steam: #e76624; --all: #00a888; --windows: #d28e05;
+    --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; color: var(--text); font: 16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; background:
+      radial-gradient(1100px 520px at 50% -160px, rgba(51, 140, 237, .20), transparent 70%),
+      linear-gradient(rgba(255, 255, 255, .022) 1px, transparent 1px) 0 0 / 100% 44px,
+      linear-gradient(90deg, rgba(255, 255, 255, .022) 1px, transparent 1px) 0 0 / 44px 100%,
+      var(--bg); }
+  #page { max-width: 1040px; margin: 0 auto; padding: 28px 20px 60px; }
+  a { color: #7db7f5; text-underline-offset: 3px; }
+  a:hover { color: #b3d4f9; }
+  p { margin: 0 0 12px; max-width: 44em; color: var(--soft); }
+  .note { font-size: 14px; color: var(--dim); }
+  #problem { border: 1px solid var(--steam); border-radius: 10px; padding: 10px 14px; color: var(--text); }
+
+  /* the top */
+  .eyebrow { font: 600 13px var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--soft); margin: 0 0 6px; }
+  h1 { margin: 0; font-size: clamp(34px, 7vw, 62px); line-height: 1.05; letter-spacing: -.02em; font-weight: 750; }
+  h1 em { font-style: normal; color: #7db7f5; text-shadow: 0 0 28px rgba(51, 140, 237, .55); }
+  .lede { font-size: clamp(17px, 2.4vw, 21px); color: var(--text); margin: 12px 0 14px; max-width: 30em; }
+  #status { display: inline-flex; align-items: center; gap: 9px; font: 13px var(--mono); color: var(--soft);
+            border: 1px solid var(--edge); border-radius: 99px; padding: 5px 13px; background: rgba(14, 20, 36, .7); }
+  #status i { width: 8px; height: 8px; border-radius: 50%; background: var(--all); box-shadow: 0 0 0 0 rgba(0, 168, 136, .7); animation: beat 2.4s infinite; }
+  @keyframes beat { 70% { box-shadow: 0 0 0 9px rgba(0, 168, 136, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 168, 136, 0); } }
+
+  /* the big number */
+  #today { margin-top: 34px; }
+  .label { font: 600 13px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
+  #big { font: 700 clamp(64px, 17vw, 150px)/1 var(--mono); letter-spacing: -.04em; margin: 4px 0 6px; font-variant-numeric: tabular-nums;
+         text-shadow: 0 0 38px rgba(51, 140, 237, .5); }
+  #rate { font-size: clamp(18px, 3vw, 24px); color: var(--text); margin: 0 0 4px; }
+  #since { color: var(--soft); margin: 0 0 4px; }
+  #since b { color: var(--text); font: 700 1.1em var(--mono); display: inline-block; }
+  #since b.ping { animation: ping .9s; }
+  @keyframes ping { 0% { color: #fff; text-shadow: 0 0 18px #fff; transform: scale(1.35); } 100% { transform: scale(1); } }
+  #field { margin-top: 18px; }
+  #field canvas { display: block; width: 100%; }
+  .legend { display: flex; gap: 6px 20px; flex-wrap: wrap; margin: 12px 0 6px; font-size: 14px; color: var(--soft); }
+  .legend b { color: var(--text); font: 600 14px var(--mono); margin-left: 5px; }
+  .key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 7px; }
+  .key.line { width: 18px; height: 2px; border-radius: 0; vertical-align: middle; }
+  #clock { font: 13px var(--mono); color: var(--soft); min-height: 20px; }
+
+  /* the parts of the page */
+  section { margin-top: 64px; }
+  h2 { margin: 0 0 6px; font-size: clamp(22px, 3.6vw, 30px); letter-spacing: -.01em; }
+  h3 { margin: 30px 0 4px; font-size: 18px; }
+
+  /* tiles of numbers */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0 8px; }
+  .tile { border: 1px solid var(--edge); border-radius: 12px; padding: 11px 14px 12px; background: rgba(14, 20, 36, .72); min-width: 0; }
+  .tile .what { font-size: 13px; color: var(--soft); }
+  .tile .n { font: 700 26px/1.25 var(--mono); font-variant-numeric: tabular-nums; }
+  .tile .more { font-size: 13px; color: var(--dim); }
+  .tile svg { display: block; width: 100%; height: 30px; margin-top: 6px; }
+
+  /* the charts */
+  .chart { position: relative; margin-top: 8px; }
+  .chart svg { display: block; width: 100%; outline: none; touch-action: pan-y; }
+  .chart svg:focus-visible { outline: 2px solid var(--web); outline-offset: 3px; border-radius: 6px; }
+  .chart text { font: 12px var(--mono); fill: var(--dim); }
+  .chart text.name { fill: var(--soft); font-family: system-ui, "Segoe UI", sans-serif; font-size: 13px; }
+  .chart text.value { fill: var(--text); font-weight: 600; }
+  .tip { position: absolute; top: 4px; pointer-events: none; background: #141c30; border: 1px solid var(--axis); border-radius: 9px;
+         padding: 7px 11px 8px; font-size: 14px; white-space: nowrap; box-shadow: 0 6px 22px rgba(0, 0, 0, .5); z-index: 2; }
+  .tip .when { color: var(--soft); font-size: 12px; margin-bottom: 2px; }
+  .tip b { font: 700 14px var(--mono); margin-right: 7px; }
+  .tip .who { color: var(--soft); }
+
+  /* lists, and the numbers as a table */
+  ul { margin: 8px 0 0; padding-left: 20px; color: var(--soft); max-width: 46em; }
+  li { margin-bottom: 7px; }
+  li b { color: var(--text); font-weight: 600; }
+  details { margin-top: 26px; }
+  summary { cursor: pointer; color: var(--soft); font-size: 15px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; margin-top: 8px; font: 13px var(--mono); }
+  th, td { padding: 4px 12px; text-align: right; border-bottom: 1px solid var(--edge); white-space: nowrap; color: var(--soft); }
+  th { font-weight: 600; color: var(--text); vertical-align: bottom; font-family: system-ui, "Segoe UI", sans-serif; }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
+  footer { margin-top: 70px; padding-top: 18px; border-top: 1px solid var(--edge); color: var(--dim); font-size: 14px; }
+  footer p { color: var(--dim); }
+</style>
+</head>
+<body>
+
+<!--
+  SINGULARITY WATCH: GAMES  --  how many new games are published every day.
+
+  The page reads two files that sit next to it: data/new-games.csv (one row per daily count, written by count.py)
+  and data/steam-days.csv (Steam's releases per day since 2022). Everything is drawn here, by the script at the
+  bottom. Nothing is loaded from anywhere else.
+
+  To look at it on your own computer: python -m http.server, then open http://127.0.0.1:8000
+  (a page opened straight from the disk is not allowed to read a file).
+-->
+
+<div id="page">
+  <header>
+    <p class="eyebrow">A daily count of new games</p>
+    <h1>Singularity Watch: <em>Games</em></h1>
+    <p class="lede">Everyone can make a game now. This page counts how many do, every day.</p>
+    <div id="status"><i></i><span id="status-text">reading the numbers…</span></div>
+  </header>
+  <p id="problem" hidden></p>
+
+  <main id="main" hidden>
+    <section id="today">
+      <div class="label">New games in a day</div>
+      <div id="big">0</div>
+      <p id="rate"></p>
+      <p id="since"></p>
+      <p class="note" id="parts"></p>
+      <div id="field"></div>
+      <div class="legend" id="field-legend"></div>
+      <div id="clock"></div>
+      <p class="note">Each square is one game. The count is real; the moment each game arrived within the day is not known, so the replay spreads them evenly.</p>
+    </section>
+
+    <section id="steam">
+      <h2>Steam, month by month</h2>
+      <p>New games released on Steam each month since 2022. Steam is the one place whose past can be read, because every game there carries its release date.</p>
+      <div class="chart" id="steam-months"></div>
+      <div class="tiles" id="steam-years"></div>
+      <p class="note">Games that were later taken off Steam are not in its list, so older months read a little low. The paler bar is the month that is not over yet.</p>
+      <h3>Steam, day by day</h3>
+      <p class="note">The last 90 days. Few games come out at weekends.</p>
+      <div class="chart" id="steam-days"></div>
+    </section>
+
+    <section id="itch">
+      <h2>itch.io, day by day</h2>
+      <p>New games on itch.io in the 24 hours before each daily count. itch.io keeps no history that can be read, so these lines start on <span id="began"></span>, the day the counting began, and grow by one point a day.</p>
+      <div class="legend" id="itch-legend"></div>
+      <div class="chart" id="itch-days"></div>
+      <div class="tiles" id="itch-tiles"></div>
+    </section>
+
+    <section id="others">
+      <h2>Other places</h2>
+      <p>Two big sites for browser games, and the two phone stores. The phone stores' numbers are for <b>all apps, not only games</b>, and are 42matters' statistics (<a href="https://42matters.com/google-play-statistics-and-trends">Google Play</a>, <a href="https://42matters.com/ios-apple-app-store-statistics-and-trends">App Store</a>), copied from their public pages.</p>
+      <div class="tiles" id="other-tiles"></div>
+    </section>
+
+    <section id="honest">
+      <h2>What this shows, and what it does not</h2>
+      <ul>
+        <li><b>It counts how many games arrive. It does not say why.</b> Nothing here measures who used AI, or what else changed.</li>
+        <li><b>"A game" is a listing.</b> Prototypes, jam entries and demos count like finished games. A game published in two places is counted in both.</li>
+        <li><b>itch.io's day</b> is the 24 hours before the count. It also takes in a few older games that have just announced a new version.</li>
+        <li><b>Steam's day</b> is a calendar day, by the release date Steam shows.</li>
+        <li><b>The big number</b> adds itch.io's last day and Steam's last full day. <b>"One every … seconds"</b>, the counter under it and the replay are estimates worked out from that number. They are not a live feed.</li>
+        <li><b>Poki and CrazyGames</b> give no dates. "New" there means: listed today, and not listed at the count before.</li>
+      </ul>
+      <details>
+        <summary>Every daily count, as a table</summary>
+        <div class="scroll"><table id="table"></table></div>
+      </details>
+    </section>
+
+    <section id="sources">
+      <h2>Where the numbers come from</h2>
+      <ul>
+        <li><a href="https://itch.io/games/newest">itch.io</a>: the number of results its browse pages show, for browser games, Windows games and all games.</li>
+        <li><a href="https://store.steampowered.com/search/?sort_by=Released_DESC&category1=998">Steam</a>: its own search, newest first, with each game's release date.</li>
+        <li><a href="https://poki.com">Poki</a> and <a href="https://www.crazygames.com">CrazyGames</a>: the list of games in their sitemaps.</li>
+        <li><a href="https://42matters.com/google-play-statistics-and-trends">42matters, Google Play statistics</a> and <a href="https://42matters.com/ios-apple-app-store-statistics-and-trends">42matters, App Store statistics</a>: apps published last week and last month.</li>
+      </ul>
+      <p style="margin-top: 14px">A small script reads about fifteen public pages once a day and adds one row. The numbers are open: <a href="data/new-games.csv">new-games.csv</a>, <a href="data/steam-days.csv">steam-days.csv</a>. The script and this page: <a href="https://github.com/nirdil/game-flood">github.com/nirdil/game-flood</a>.</p>
+    </section>
+
+    <footer>
+      <p>From the makers of <a href="https://mishmishgames.itch.io/oinkwell">Oinkwell</a>, a game invented by a six-year-old.</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+'use strict';
+
+const COLOR = { web: '#338ced', steam: '#e76624', all: '#00a888', windows: '#d28e05', bg: '#0a0e18' };
+// The columns of new-games.csv that hold numbers, and what the table calls them.
+const COLUMNS = [
+  ['web_day', 'itch browser, day'], ['web_week', 'itch browser, 7 days'], ['web_month', 'itch browser, 30 days'], ['web_total', 'itch browser, in all'],
+  ['windows_day', 'itch Windows, day'], ['windows_week', 'itch Windows, 7 days'],
+  ['all_day', 'itch all, day'], ['all_week', 'itch all, 7 days'], ['all_total', 'itch all, in all'],
+  ['steam_day', 'Steam, day before'], ['steam_total', 'Steam, in all'],
+  ['play_week', 'Google Play apps, week'], ['play_month', 'Google Play apps, month'], ['ios_week', 'App Store apps, week'], ['ios_month', 'App Store apps, month'],
+  ['poki_total', 'Poki, in all'], ['poki_new', 'Poki, new'], ['crazy_total', 'CrazyGames, in all'], ['crazy_new', 'CrazyGames, new'],
+];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const SVG = 'http://www.w3.org/2000/svg';
+const DAY = 86400000;
+const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;      // someone who asked their computer for no movement
+
+const $ = id => document.getElementById(id);
+const nice = n => n == null ? '–' : Math.round(n).toLocaleString('en-US');
+const short = (v, top) => top >= 10000 ? (v / 1000) + 'K' : nice(v);       // numbers on a scale: 10K, 20K when they get long
+const day = t => { const d = new Date(t); return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()]; };
+const dayYear = t => day(t) + ' ' + new Date(t).getUTCFullYear();
+const clock = t => new Date(t).toISOString().slice(11, 16);
+
+function make(parent, tag, attrs, text) {              // a new piece of the page (or of a drawing), put inside "parent"
+  const el = tag === 'svg' || parent.namespaceURI === SVG ? document.createElementNS(SVG, tag) : document.createElement(tag);
+  for (const k in attrs || {}) el.setAttribute(k, attrs[k]);
+  if (text != null) el.textContent = text;
+  parent.appendChild(el);
+  return el;
+}
+
+function problem(text) { $('problem').textContent = text; $('problem').hidden = false; $('status').hidden = true; }
+
+// ---- reading the two files ----
+function lines(text) {                                 // a CSV as a list of { column: text }
+  const all = text.split(/\r?\n/).filter(line => line.trim());
+  const names = (all.shift() || '').split(',').map(s => s.trim());
+  return all.map(line => { const cells = line.split(','), row = {}; names.forEach((n, i) => { row[n] = (cells[i] || '').trim(); }); return row; });
+}
+const when = (date, time) => {
+  const d = /^(\d{4})-(\d\d)-(\d\d)$/.exec(date || ''), h = /^(\d\d?):(\d\d)/.exec(time || '') || [0, 0, 0];
+  return d ? Date.UTC(+d[1], d[2] - 1, +d[3], +h[1], +h[2]) : NaN;
+};
+function readCounts(text) {                            // the daily counts: { t, date, web_day: 1998, ... }. An empty cell is null.
+  return lines(text).map(r => {
+    const row = { date: r.date, t: when(r.date, r.time_utc) };
+    for (const [name] of COLUMNS) row[name] = /^\d+$/.test(r[name] || '') ? +r[name] : null;
+    return row;
+  }).filter(r => !isNaN(r.t)).sort((a, b) => a.t - b.t);
+}
+function readSteam(text) {                             // Steam's days: { t, date, v }
+  return lines(text).map(r => ({ date: r.date, t: when(r.date), v: /^\d+$/.test(r.games || '') ? +r.games : null }))
+    .filter(r => !isNaN(r.t) && r.v != null).sort((a, b) => a.t - b.t);
+}
+function newest(rows, name) {                          // the last row that has this number (a count can miss a site for a day)
+  for (let i = rows.length - 1; i >= 0; i--) if (rows[i][name] != null) return rows[i];
+  return null;
+}
+function perDay(rows) {                                // one row a day: the last count of each date
+  const days = new Map();
+  for (const r of rows) days.set(r.date, r);
+  return [...days.values()];
+}
+
+// ---- numbers that count up when they come into view ----
+const watcher = 'IntersectionObserver' in window && !STILL ? new IntersectionObserver(seen => {
+  for (const s of seen) if (s.isIntersecting) { watcher.unobserve(s.target); run(s.target); }
+}, { threshold: .4 }) : null;
+function run(el) {
+  const to = +el.dataset.to, t0 = performance.now(), ms = Math.min(2200, 700 + Math.log10(to + 1) * 280);
+  (function step(now) {
+    const k = Math.min(1, (now - t0) / ms);
+    el.textContent = nice(to * (1 - Math.pow(1 - k, 4)));
+    if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}
+function countUp(el, to) {
+  if (to == null) { el.textContent = '–'; return; }
+  el.dataset.to = to;
+  if (watcher) { el.textContent = '0'; watcher.observe(el); } else el.textContent = nice(to);
+}
+
+// ---- a tile: what it is, the number, a line more, and (once there are two days) a little line of how it went ----
+function tile(parent, what, n, more, trail, color) {
+  const t = make(parent, 'div', { class: 'tile' });
+  make(t, 'div', { class: 'what' }, what);
+  countUp(make(t, 'div', { class: 'n' }), n);
+  const m = make(t, 'div', { class: 'more' });
+  if (more instanceof Node) m.appendChild(more); else m.textContent = more || ' ';
+  const points = (trail || []).filter(p => p.v != null);
+  if (points.length > 1) {
+    const s = make(t, 'svg', { viewBox: '0 0 200 30', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+    const lo = Math.min(...points.map(p => p.v)), hi = Math.max(...points.map(p => p.v)), t0 = points[0].t, t1 = points[points.length - 1].t;
+    const d = points.map((p, i) => (i ? 'L' : 'M') + (2 + (p.t - t0) / (t1 - t0 || 1) * 196).toFixed(1) + ' ' + (26 - (p.v - lo) / (hi - lo || 1) * 22).toFixed(1)).join('');
+    make(s, 'path', { d, fill: 'none', stroke: color || COLOR.web, 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'stroke-linejoin': 'round' });
+  }
+  return t;
+}
+const trail = (rows, name) => rows.map(r => ({ t: r.t, v: r[name] }));
+
+// ---- the big number, and the day replayed as squares ----
+function today(rows) {
+  const itch = newest(rows, 'all_day'), steam = newest(rows, 'steam_day');
+  const parts = [];
+  if (itch && itch.web_day != null && itch.web_day <= itch.all_day) {
+    parts.push({ name: 'itch.io, browser games', n: itch.web_day, color: COLOR.web });
+    parts.push({ name: 'itch.io, other games', n: itch.all_day - itch.web_day, color: COLOR.all });
+  } else if (itch) parts.push({ name: 'itch.io', n: itch.all_day, color: COLOR.all });
+  if (steam) parts.push({ name: 'Steam', n: steam.steam_day, color: COLOR.steam });
+  const total = parts.reduce((sum, p) => sum + p.n, 0);
+  if (!total) { $('today').hidden = true; return; }
+  countUp($('big'), total);
+  const every = 86400 / total;
+  $('rate').textContent = 'About one every ' + (every >= 90 ? Math.round(every / 60) + ' minutes' : Math.round(every) + ' seconds') + '.';
+  $('parts').textContent = [
+    itch && 'itch.io: ' + nice(itch.all_day) + ' in the 24 hours to ' + day(itch.t) + ', ' + clock(itch.t) + ' UTC',
+    steam && 'Steam: ' + nice(steam.steam_day) + ' on ' + day(when(steam.date) - DAY),
+  ].filter(Boolean).join('.  ') + '.';
+
+  // "since you opened this page": the same rate, running on your clock
+  const opened = Date.now(), since = $('since');
+  since.textContent = 'Since you opened this page: about ';
+  const n = make(since, 'b', {}, '0');
+  since.appendChild(document.createTextNode(' more. (An estimate, at that rate.)'));
+  setInterval(() => {
+    const now = Math.floor((Date.now() - opened) / 1000 / every);
+    if (String(now) === n.textContent) return;
+    n.textContent = now;
+    if (!STILL) { n.classList.remove('ping'); void n.offsetWidth; n.classList.add('ping'); }
+  }, 500);
+
+  for (const p of parts) {
+    const item = make($('field-legend'), 'span');
+    make(item, 'span', { class: 'key', style: 'background:' + p.color });
+    item.appendChild(document.createTextNode(p.name));
+    make(item, 'b', {}, nice(p.n));
+  }
+  field($('field'), parts, total, (itch || steam).t);
+}
+
+function field(box, parts, total, end) {
+  // which game is which kind, and which square each one lands on: shuffled, but the same shuffle every time
+  let seed = total;
+  const random = () => { seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
+  const shuffle = list => { for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; } return list; };
+  const kind = shuffle(parts.flatMap((p, i) => Array(p.n).fill(i)));
+  const place = shuffle([...Array(total).keys()]);
+  const canvas = make(box, 'canvas', { role: 'img', 'aria-label': nice(total) + ' squares, one for each new game of the day.' });
+  const ctx = canvas.getContext('2d');
+  const FILL = 40000, HOLD = 9000;                     // the day goes by in 40 seconds, then the full field stays a while
+  let cols = 1, cell = 8, start = performance.now(), watching = true;
+
+  function size() {
+    const W = box.clientWidth, dpr = window.devicePixelRatio || 1;
+    cell = Math.max(4, Math.min(16, Math.sqrt(W * Math.min(340, W * .9) / total)));
+    cols = Math.max(1, Math.floor(W / cell));
+    cell = W / cols;
+    const H = Math.ceil(total / cols) * cell;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function draw(lit, fresh) {                           // "lit" games have arrived; the last "fresh" of them only just
+    const s = Math.max(1.5, cell - (cell > 7 ? 2 : 1)), off = (cell - s) / 2;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const square = (k, grow) => { const p = place[k]; ctx.fillRect((p % cols) * cell + off - grow, Math.floor(p / cols) * cell + off - grow, s + 2 * grow, s + 2 * grow); };
+    ctx.fillStyle = '#141b2d';
+    for (let k = lit; k < total; k++) square(k, 0);
+    parts.forEach((p, i) => { ctx.fillStyle = p.color; for (let k = 0; k < lit; k++) if (kind[k] === i) square(k, 0); });
+    ctx.fillStyle = '#ffffff';
+    for (let k = Math.max(0, lit - fresh); k < lit; k++) { ctx.globalAlpha = 1 - (lit - k) / fresh; square(k, 1); }
+    ctx.globalAlpha = 1;
+  }
+  function frame(now) {
+    if (watching && !document.hidden) {
+      const t = (now - start) % (FILL + HOLD), k = Math.min(1, t / FILL), lit = Math.floor(total * k);
+      draw(lit, k < 1 ? Math.max(3, Math.ceil(total * 700 / FILL)) : 1);
+      $('clock').textContent = k < 1
+        ? 'replay  ' + day(end - DAY + k * DAY) + ' ' + clock(end - DAY + k * DAY) + ' UTC   ' + nice(lit) + ' / ' + nice(total)
+        : 'all ' + nice(total) + ' of the day';
+    }
+    requestAnimationFrame(frame);
+  }
+  size();
+  window.addEventListener('resize', () => { size(); if (STILL) draw(total, 1); });
+  if (STILL) { draw(total, 1); $('clock').textContent = 'all ' + nice(total) + ' of the day'; return; }
+  if ('IntersectionObserver' in window) new IntersectionObserver(seen => { watching = seen[0].isIntersecting; }).observe(canvas);
+  requestAnimationFrame(frame);
+}
+
+// ---- what every chart shares: a round scale, and the little box of numbers that follows the pointer ----
+function roundUp(most) {                               // a round top for the scale, and the step between its lines
+  const rough = (most || 1) / 4, pow = Math.pow(10, Math.floor(Math.log10(rough)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * pow).find(s => s >= rough);
+  return { step, top: Math.ceil((most || 1) / step) * step };
+}
+function scale(svg, m, W, y, step, top) {              // faint lines across, numbers on the left
+  for (let v = 0; v <= top + step / 2; v += step) {
+    make(svg, 'line', { x1: m.left, x2: W - m.right, y1: y(v), y2: y(v), stroke: v ? 'var(--grid)' : 'var(--axis)', 'stroke-width': 1 });
+    make(svg, 'text', { x: m.left - 8, y: y(v) + 4, 'text-anchor': 'end' }, short(v, top));
+  }
+}
+// Pointing at the chart (mouse, finger or arrow keys) picks the nearest of "count" things; show(i) draws it, show(-1) clears.
+function pointing(svg, W, count, where, show) {
+  let at = -1;
+  const pick = i => { at = i; show(i); };
+  const nearest = ev => {
+    const box = svg.getBoundingClientRect(), px = (ev.clientX - box.left) / box.width * W;
+    let best = 0;
+    for (let i = 1; i < count; i++) if (Math.abs(where(i) - px) < Math.abs(where(best) - px)) best = i;
+    return best;
+  };
+  svg.addEventListener('pointermove', ev => pick(nearest(ev)));
+  svg.addEventListener('pointerdown', ev => pick(nearest(ev)));
+  svg.addEventListener('pointerleave', () => { if (document.activeElement !== svg) pick(-1); });
+  svg.addEventListener('focus', () => { if (at < 0) pick(count - 1); });
+  svg.addEventListener('blur', () => pick(-1));
+  svg.addEventListener('keydown', ev => {
+    const to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: count - 1 }[ev.key];
+    if (to === undefined) return;
+    ev.preventDefault();
+    pick(Math.min(count - 1, Math.max(0, to)));
+  });
+}
+function tipAt(tip, box, x, W, title, rows) {           // fill the little box and put it beside x
+  tip.textContent = '';
+  make(tip, 'div', { class: 'when' }, title);
+  for (const [color, value, name] of rows) {
+    const line = make(tip, 'div');
+    if (color) make(line, 'span', { class: 'key line', style: 'background:' + color });
+    make(line, 'b', {}, value);
+    make(line, 'span', { class: 'who' }, name);
+  }
+  tip.hidden = false;
+  const at = x / W * box.clientWidth, wide = tip.offsetWidth;
+  tip.style.left = Math.max(0, Math.min(box.clientWidth - wide, at + 14 + wide > box.clientWidth ? at - 14 - wide : at + 14)) + 'px';
+}
+
+// ---- bars: one thing counted per month, or per day ----
+// items: [{ v, title (for the little box), tick (a word under the bar, or nothing), pale (not over yet) }]
+function bars(box, items, color, unit, about) {
+  box.textContent = '';
+  if (!items.length) return;
+  const W = Math.max(300, box.clientWidth), H = W < 520 ? 240 : 300;
+  const m = { left: 44, right: 10, top: 26, bottom: 26 };
+  const y0 = H - m.bottom, slot = (W - m.left - m.right) / items.length, wide = Math.max(1, Math.min(24, slot - (slot > 5 ? 2 : .6)));
+  const { step, top } = roundUp(Math.max(...items.map(i => i.v)));
+  const y = v => y0 - v / top * (y0 - m.top), x = i => m.left + slot * (i + .5);
+  const svg = make(box, 'svg', { viewBox: '0 0 ' + W + ' ' + H, height: H, tabindex: 0, role: 'img', 'aria-label': about });
+  scale(svg, m, W, y, step, top);
+  const glow = make(svg, 'rect', { y: m.top - 8, height: y0 - m.top + 8, width: Math.max(slot, 3), fill: 'rgba(255,255,255,.07)', visibility: 'hidden' });
+  let free = -Infinity;
+  items.forEach((it, i) => {
+    const h = y0 - y(it.v), r = Math.min(4, wide / 2, h), l = x(i) - wide / 2;
+    if (h > 0) make(svg, 'path', { fill: color, 'fill-opacity': it.pale ? .4 : 1,
+      d: 'M' + l + ' ' + y0 + 'V' + (y0 - h + r) + 'q0 ' + -r + ' ' + r + ' ' + -r + 'h' + (wide - 2 * r) + 'q' + r + ' 0 ' + r + ' ' + r + 'V' + y0 + 'z' });
+    if (it.tick && x(i) - 14 > free) { free = x(i) + it.tick.length * 7.4; make(svg, 'text', { x: Math.max(m.left, x(i) - wide / 2), y: y0 + 17 }, it.tick); }
+  });
+  // say the number on the tallest bar, and on the last one that is over
+  const done = items.map((it, i) => i).filter(i => !items[i].pale);
+  const tall = done.reduce((a, b) => items[b].v > items[a].v ? b : a, done[0]), last = done[done.length - 1];
+  for (const i of new Set([tall, last])) {
+    if (i == null || (i === last && i !== tall && Math.abs(x(last) - x(tall)) < 60)) continue;
+    make(svg, 'text', { x: Math.min(W - m.right, Math.max(m.left + 20, x(i))), y: y(items[i].v) - 7, 'text-anchor': x(i) > W - 60 ? 'end' : 'middle', class: 'value' }, nice(items[i].v));
+  }
+  const tip = make(box, 'div', { class: 'tip', hidden: '' });
+  pointing(svg, W, items.length, x, i => {
+    if (i < 0) { tip.hidden = true; glow.setAttribute('visibility', 'hidden'); return; }
+    glow.setAttribute('x', x(i) - Math.max(slot, 3) / 2); glow.setAttribute('visibility', 'visible');
+    tipAt(tip, box, x(i), W, items[i].title, [[null, nice(items[i].v), unit + (items[i].pale ? ', so far' : '')]]);
+  });
+}
+
+function steamCharts(days) {
+  if (!days.length) { $('steam').hidden = true; return; }
+  const last = days[days.length - 1].t, months = new Map(), years = new Map();
+  for (const d of days) {
+    const date = new Date(d.t), key = date.getUTCFullYear() * 12 + date.getUTCMonth();
+    months.set(key, (months.get(key) || 0) + d.v);
+    years.set(date.getUTCFullYear(), (years.get(date.getUTCFullYear()) || 0) + d.v);
+  }
+  const over = key => Date.UTC(Math.floor((key + 1) / 12), (key + 1) % 12, 1) - DAY <= last;      // has the month's last day been counted?
+  bars($('steam-months'), [...months].map(([key, v]) => ({
+    v, pale: !over(key), title: MONTHS[key % 12] + ' ' + Math.floor(key / 12), tick: key % 12 ? '' : String(Math.floor(key / 12)),
+  })), COLOR.steam, 'new games', 'New games on Steam each month. The numbers are in steam-days.csv, linked at the foot of the page.');
+  const lastYear = new Date(last).getUTCFullYear(), whole = Date.UTC(lastYear, 11, 31) <= last;
+  for (const [year, v] of years) tile($('steam-years'), year === lastYear && !whole ? year + ', to ' + day(last) : String(year), v, 'new games on Steam');
+  bars($('steam-days'), days.slice(-90).map(d => ({
+    v: d.v, title: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(d.t).getUTCDay()] + ' ' + dayYear(d.t), tick: new Date(d.t).getUTCDate() === 1 ? day(d.t) : '',
+  })), COLOR.steam, 'new games', 'New games on Steam on each of the last 90 days.');
+}
+
+// ---- lines: itch.io day by day ----
+function linesChart(box, rows, series, about) {
+  box.textContent = '';
+  const W = Math.max(300, box.clientWidth), H = W < 520 ? 250 : 300;
+  const m = { left: 44, right: W < 520 ? 96 : 150, top: 24, bottom: 28 };
+  const x0 = m.left + 14, x1 = W - m.right - 14, y0 = H - m.bottom, y1 = m.top;
+  const all = series.map(s => ({ ...s, points: rows.filter(r => r[s.key] != null).map(r => ({ r, v: r[s.key] })) })).filter(s => s.points.length);
+  if (!all.length) return;
+  const first = rows[0].t, last = rows[rows.length - 1].t;
+  const x = t => last === first ? (x0 + x1) / 2 : x0 + (t - first) / (last - first) * (x1 - x0);
+  const { step, top } = roundUp(Math.max(...all.flatMap(s => s.points.map(p => p.v))));
+  const y = v => y0 - v / top * (y0 - y1);
+  const svg = make(box, 'svg', { viewBox: '0 0 ' + W + ' ' + H, height: H, tabindex: 0, role: 'img', 'aria-label': about });
+  scale(svg, m, W, y, step, top);
+  const every = Math.ceil(rows.length / (W < 520 ? 4 : 7));
+  let free = -Infinity;
+  rows.forEach((r, i) => {                              // the dates along the bottom
+    if ((rows.length - 1 - i) % every) return;
+    const half = day(r.t).length * 3.8 + 6;
+    if (x(r.t) - half < free) return;
+    free = x(r.t) + half;
+    make(svg, 'text', { x: x(r.t), y: y0 + 18, 'text-anchor': 'middle' }, day(r.t));
+  });
+  const hair = make(svg, 'line', { y1: y1 - 6, y2: y0, stroke: 'var(--axis)', 'stroke-width': 1, visibility: 'hidden' });
+  const dots = [], few = rows.length <= 31;             // with many days the dots would be a caterpillar: only the last one then
+  for (const s of all) {
+    let d = '';
+    s.points.forEach((p, i) => {                        // (a day with an empty cell breaks the line there)
+      const joined = i && rows.indexOf(p.r) === rows.indexOf(s.points[i - 1].r) + 1;
+      d += (joined ? 'L' : 'M') + x(p.r.t).toFixed(1) + ' ' + y(p.v).toFixed(1);
+    });
+    make(svg, 'path', { d, fill: 'none', stroke: s.color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+    s.points.forEach((p, i) => {
+      const end = i === s.points.length - 1;
+      dots.push({ r: p.r, always: few || end,
+        dot: make(svg, 'circle', { cx: x(p.r.t), cy: y(p.v), r: 4.5, fill: s.color, stroke: COLOR.bg, 'stroke-width': 2, visibility: few || end ? 'visible' : 'hidden' }) });
+    });
+  }
+  // each line's newest number and name at its right end, pushed apart when they would sit on each other
+  const ends = all.map(s => { const p = s.points[s.points.length - 1]; return { s, p, at: y(p.v) }; }).sort((a, b) => a.at - b.at);
+  ends.forEach((e, i) => { if (i) e.at = Math.max(e.at, ends[i - 1].at + 17); });
+  for (let i = ends.length - 1; i >= 0; i--) ends[i].at = Math.min(ends[i].at, i === ends.length - 1 ? y0 - 2 : ends[i + 1].at - 17);
+  for (const e of ends) {
+    const text = make(svg, 'text', { x: x(e.p.r.t) + 12, y: e.at + 4.5, class: 'name' });
+    make(text, 'tspan', { class: 'value' }, nice(e.p.v));
+    make(text, 'tspan', { dx: 6 }, W < 520 ? e.s.brief : e.s.name);
+  }
+  const tip = make(box, 'div', { class: 'tip', hidden: '' });
+  pointing(svg, W, rows.length, i => x(rows[i].t), i => {
+    const r = rows[i];
+    for (const d of dots) { d.dot.setAttribute('visibility', d.always || d.r === r ? 'visible' : 'hidden'); d.dot.setAttribute('r', d.r === r ? 6 : 4.5); }
+    if (!r) { tip.hidden = true; hair.setAttribute('visibility', 'hidden'); return; }
+    hair.setAttribute('x1', x(r.t)); hair.setAttribute('x2', x(r.t)); hair.setAttribute('visibility', 'visible');
+    tipAt(tip, box, x(r.t), W, 'the 24 hours to ' + dayYear(r.t) + ', ' + clock(r.t) + ' UTC', series.map(s => [s.color, nice(r[s.key]), s.name]));
+  });
+}
+
+const ITCH = [
+  { key: 'all_day',     name: 'All games',     brief: 'All',     color: COLOR.all },
+  { key: 'web_day',     name: 'Browser games', brief: 'Browser', color: COLOR.web },
+  { key: 'windows_day', name: 'Windows games', brief: 'Windows', color: COLOR.windows },
+];
+function itch(rows) {
+  const days = perDay(rows);
+  $('began').textContent = dayYear(rows[0].t);
+  for (const s of ITCH) {
+    const item = make($('itch-legend'), 'span');
+    make(item, 'span', { class: 'key line', style: 'background:' + s.color });
+    item.appendChild(document.createTextNode(s.name));
+  }
+  linesChart($('itch-days'), days, ITCH, 'New games on itch.io in the 24 hours before each daily count. The numbers are in the table further down.');
+  const of = (name, days) => { const r = newest(rows, name); return r ? 'about ' + nice(r[name] / days) + ' a day' : ''; };
+  const all = newest(rows, 'web_total'), share = all && all.all_total ? Math.round(100 * all.web_total / all.all_total) + '% of all games on itch.io' : '';
+  const box = $('itch-tiles');
+  tile(box, 'Browser games, last 7 days', (newest(rows, 'web_week') || {}).web_week, of('web_week', 7), trail(days, 'web_week'));
+  tile(box, 'Browser games, last 30 days', (newest(rows, 'web_month') || {}).web_month, of('web_month', 30), trail(days, 'web_month'));
+  tile(box, 'All games, last 7 days', (newest(rows, 'all_week') || {}).all_week, of('all_week', 7), trail(days, 'all_week'), COLOR.all);
+  tile(box, 'Browser games on itch.io, in all', all && all.web_total, share, trail(days, 'web_total'));
+}
+
+function others(rows) {
+  const days = perDay(rows), box = $('other-tiles');
+  const got = name => (newest(rows, name) || {})[name];
+  const fresh = name => { const r = newest(rows, name); return r ? nice(r[name]) + ' new since the count before' : 'new ones: from the second count on'; };
+  const source = page => { const a = document.createElement('a'); a.href = 'https://42matters.com/' + page; a.textContent = 'all apps · 42matters'; return a; };
+  tile(box, 'Poki, games in all', got('poki_total'), fresh('poki_new'), trail(days, 'poki_total'));
+  tile(box, 'CrazyGames, games in all', got('crazy_total'), fresh('crazy_new'), trail(days, 'crazy_total'));
+  tile(box, 'Steam, games in all', got('steam_total'), '', trail(days, 'steam_total'), COLOR.steam);
+  tile(box, 'Google Play, new apps last week', got('play_week'), source('google-play-statistics-and-trends'), trail(days, 'play_week'));
+  tile(box, 'App Store, new apps last week', got('ios_week'), source('ios-apple-app-store-statistics-and-trends'), trail(days, 'ios_week'));
+}
+
+function table(rows) {                                 // every count, the newest on top
+  const t = $('table');
+  const head = make(make(t, 'thead'), 'tr');
+  make(head, 'th', {}, 'When (UTC)');
+  for (const [, title] of COLUMNS) make(head, 'th', {}, title);
+  const body = make(t, 'tbody');
+  for (const r of rows.slice().reverse()) {
+    const tr = make(body, 'tr');
+    make(tr, 'td', {}, r.date + ' ' + clock(r.t));
+    for (const [name] of COLUMNS) make(tr, 'td', {}, nice(r[name]));
+  }
+}
+
+function status(rows) {
+  const last = rows[rows.length - 1].t, hours = Math.round((Date.now() - last) / 3600000);
+  const ago = hours < 1 ? 'just now' : hours < 48 ? hours + (hours === 1 ? ' hour ago' : ' hours ago') : Math.round(hours / 24) + ' days ago';
+  $('status-text').textContent = 'counted once a day · last count ' + dayYear(last) + ', ' + clock(last) + ' UTC (' + ago + ')';
+}
+
+function get(file) {
+  return fetch(file, { cache: 'no-cache' }).then(answer => { if (!answer.ok) throw new Error(file); return answer.text(); });
+}
+if (location.protocol === 'file:') {
+  problem('This page was opened straight from the disk, and then it may not read its numbers. Run "python -m http.server" in its folder and open http://127.0.0.1:8000');
+} else {
+  Promise.all([get('data/new-games.csv'), get('data/steam-days.csv').catch(() => '')]).then(([counts, steam]) => {
+    const rows = readCounts(counts), days = readSteam(steam);
+    if (!rows.length) return problem('There are no counts yet.');
+    $('main').hidden = false;
+    status(rows);
+    today(rows);
+    itch(rows);
+    others(rows);
+    table(rows);
+    steamCharts(days);
+    let wait = 0, width = window.innerWidth;            // a window of another width: draw the charts again to fit
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      clearTimeout(wait);
+      wait = setTimeout(() => {
+        $('steam-years').textContent = '';
+        steamCharts(days);
+        linesChart($('itch-days'), perDay(rows), ITCH, 'New games on itch.io in the 24 hours before each daily count.');
+      }, 150);
+    });
+  }).catch(() => problem('The numbers could not be read. Try again in a minute.'));
+}
+</script>
+</body>
+</html>

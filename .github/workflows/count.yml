@@ -1,0 +1,60 @@
+# Once a day: count the new games (count.py), keep the new row in the repository, and put the page up again.
+# A change pushed by hand only puts the page up again; it does not count.
+
+name: Count new games
+
+on:
+  schedule:
+    - cron: '17 9 * * *'        # 09:17 UTC every day. itch's "last day" is the 24 hours before the run, so keep the hour.
+  workflow_dispatch:            # the "Run workflow" button, for trying it by hand
+  push:
+    branches: [main]
+
+permissions:
+  contents: write               # to keep the new row
+  pages: write                  # to put the page up
+  id-token: write
+
+concurrency:
+  group: count-and-publish
+  cancel-in-progress: false
+
+jobs:
+  count:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Count
+        run: python3 count.py
+      - name: Keep the new row
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Count of $(date -u +%F)"
+          git push
+
+  publish:
+    needs: count
+    if: always() && (needs.count.result == 'success' || needs.count.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.up.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main             # with the row that was just kept
+      - name: Only the page and its numbers
+        run: |
+          mkdir site
+          cp index.html site/
+          cp -r data site/data
+          rm -f site/data/seen-*.txt
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: up
+        uses: actions/deploy-pages@v5

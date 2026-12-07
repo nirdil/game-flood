@@ -1,0 +1,11 @@
+# where the one-off Steam read was up to (backfill-steam.py)
+data/steam-backfill-state.json
+
+# settings that belong to one computer
+.claude/
+
+# clutter
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store
