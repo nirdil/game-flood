@@ -41,7 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.up.outputs.page_url }}
+      url: https://nirdil.github.io/game-flood/
     steps:
       - uses: actions/checkout@v7
         with:
@@ -57,4 +57,12 @@ jobs:
         with:
           path: site
       - id: up
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      # Now and then GitHub has not caught up with the upload yet, and says it found nothing. Wait, and try once more.
+      - name: Wait a little
+        if: steps.up.outcome == 'failure'
+        run: sleep 45
+      - name: Once more
+        if: steps.up.outcome == 'failure'
         uses: actions/deploy-pages@v5
