@@ -13,6 +13,7 @@ Everyone can make a game now. This counts how many do, every day.
 | `data/new-games.csv` | One row per count: itch.io, Steam, Poki, CrazyGames, and the two phone stores. An empty cell means that page could not be read that day. |
 | `data/steam-days.csv` | New games on Steam on each day since 2022. |
 | `data/seen-poki.txt`, `data/seen-crazy.txt` | The games Poki and CrazyGames listed at the last count, so the next count can tell which are new. |
+| `make-share-image.py`, `share.png` | The picture that shows when the page's link is posted. Drawn by hand-run script, from the data. |
 | `backfill-steam.py` | Read Steam's history once, on 2026-12-07. Not part of the daily run. |
 | `.github/workflows/count.yml` | Runs `count.py` once a day, keeps the new row, and puts the page up again. |
 

@@ -49,7 +49,7 @@ jobs:
       - name: Only the page and its numbers
         run: |
           mkdir site
-          cp index.html site/
+          cp index.html share.png site/
           cp -r data site/data
           rm -f site/data/seen-*.txt
       - uses: actions/configure-pages@v6
