@@ -1,17 +1,25 @@
-# Once a day: count the new games (count.py), keep the new row in the repository, and put the page up again.
-# A change pushed by hand only puts the page up again; it does not count.
+# Once a day: count the new games (count.py) and keep the new row in the repository.
+# Every half hour: note which games are new (games.py) and keep their lists on the branch "lists".
+# After either, put the page up again. A change pushed by hand only puts the page up again.
 
 name: Count new games
 
 on:
   schedule:
-    - cron: '17 9 * * *'        # 09:17 UTC every day. itch's "last day" is the 24 hours before the run, so keep the hour.
+    - cron: '17 9 * * *'        # the count: 09:17 UTC every day. itch's "last day" is the 24 hours before the run, so keep the hour.
+    - cron: '2,32 * * * *'      # the lists of games: every half hour, a quarter of an hour away from the count (itch.io refuses many pages at once)
   workflow_dispatch:            # the "Run workflow" button, for trying it by hand
+    inputs:
+      what:
+        description: What to run
+        type: choice
+        options: [both, count, games]
+        default: both
   push:
     branches: [main]
 
 permissions:
-  contents: write               # to keep the new row
+  contents: write               # to keep the new row, and the lists
   pages: write                  # to put the page up
   id-token: write
 
@@ -21,7 +29,7 @@ concurrency:
 
 jobs:
   count:
-    if: github.event_name != 'push'
+    if: github.event.schedule == '17 9 * * *' || (github.event_name == 'workflow_dispatch' && inputs.what != 'games')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -35,9 +43,37 @@ jobs:
           git diff --cached --quiet || git commit -m "Count of $(date -u +%F)"
           git push
 
-  publish:
+  # The lists change every half hour and are only worth a week, so they do not go into main's history. They live on a
+  # branch of their own, "lists", that holds one commit: each run replaces it.
+  games:
     needs: count
-    if: always() && (needs.count.result == 'success' || needs.count.result == 'skipped')
+    if: always() && (github.event.schedule == '2,32 * * * *' || (github.event_name == 'workflow_dispatch' && inputs.what != 'count'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: The lists so far
+        run: |
+          mkdir lists
+          if git fetch --depth=1 origin lists; then git archive FETCH_HEAD | tar -x -C lists; fi
+      - name: Which games are new
+        run: python3 games.py lists
+      - name: Keep the lists
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd lists
+          git init -q -b lists
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "The games of the last week, as of $(date -u +'%F %H:%M') UTC"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" lists
+
+  publish:
+    needs: [count, games]
+    if: always() && needs.count.result != 'failure' && needs.count.result != 'cancelled' && needs.games.result != 'cancelled'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -46,12 +82,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main             # with the row that was just kept
-      - name: Only the page and its numbers
+      - name: Only the page, its numbers and its lists
         run: |
-          mkdir site
+          mkdir -p site/lists
           cp index.html share.png site/
           cp -r data site/data
           rm -f site/data/seen-*.txt
+          if git fetch --depth=1 origin lists; then git archive FETCH_HEAD | tar -x -C site/lists; fi
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

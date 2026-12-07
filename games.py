@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""
+Which games arrived: their names, where they live, who made them.
+
+    python games.py [folder]
+
+count.py says HOW MANY new games there are. This says WHICH: it reads the top of itch.io's "newest" list and of
+Steam's newest releases, as far down as the games it already knows, and keeps every new one in a file per day:
+
+    lists/2026-12-07.json    the games first seen on that day (UTC), oldest first
+    lists/index.json         which days there are, and when the list was last read
+
+A day's file is kept for a week. It is meant to run every half hour: then it reads two or three pages of itch.io
+(up to twelve when many games came) and one of Steam. itch.io answers "429 Too Many Requests" after about ten pages a second
+apart, and that is respected: a run never reads more than ITCH_MOST pages, waits PAUSE seconds between them, and
+stops at the first page that is refused. So after a gap of many hours some games are missed, and the script says so.
+
+The very first run has nothing to compare with. It lists only the top few pages of itch.io (the last hour or so)
+and only remembers which games Steam has, without listing them. From the second run on, every game listed is one
+that appeared between two reads.
+
+What is kept of a game: its number on the site, name, address, maker, one line of description, genre, what it
+runs on, and the ADDRESS of its cover picture. The picture itself stays on the site it belongs to.
+
+When a game arrived is only known as "between the last read and this one". Inside that stretch the games keep the
+order the site lists them in, spread evenly. (For the first run's games the stretch is worked out from the rate
+of count.py's last day.)
+
+Games that itch.io tags "adult", that Steam tags as sexual, or whose name or description uses such a word are
+still listed and counted, but without picture and description.
+
+Needs Python 3 and nothing else. It names itself to the sites as count.py does.
+"""
+
+import csv
+import glob
+import html
+import json
+import os
+import re
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+
+from count import CSV, WAIT, fetch
+
+KEEP_DAYS = 7
+ITCH = 'https://itch.io/games/newest?page=%d&format=json'        # {"page": 2, "num_items": 36, "content": "<div ...>"}
+ITCH_ADULT = 'https://itch.io/games/newest/tag-adult?format=json'   # the newest games itch.io itself tags "adult"
+ITCH_MOST = 12                  # pages in one run: 432 games. Every half hour, that is room for about 20,000 a day.
+ITCH_FIRST = 5                  # pages in the first run
+PAUSE = 6.0                     # seconds between two pages of itch.io (a second apart, it refuses the tenth)
+STEAM = ('https://store.steampowered.com/search/results/?query&start=%d&count=100'
+         '&sort_by=Released_DESC&category1=998&infinite=1&l=english')
+STEAM_MOST = 6
+
+# Steam's tags for games whose pictures do not belong on a page for everyone, and words that say the same.
+STEAM_ADULT = {12095, 9130, 6650, 24904}        # Sexual Content, Hentai, Nudity, NSFW
+ADULT_WORDS = re.compile(r'\b(nsfw|18\+|adults?|hentai|erotic\w*|porn\w*|sex\w*|nud(e|ity)|futa\w*|lewd|xxx|r-?18|fetish\w*)(?!\w)', re.I)
+
+CELL = re.compile(r'(?=<div[^>]*\bdata-game_id="\d+"[^>]*\bclass="game_cell\b|<div[^>]*\bclass="game_cell\b[^>]*\bdata-game_id="\d+")')
+ITCH_ADDRESS = re.compile(r'^https://[a-z0-9-]+\.itch\.io/[A-Za-z0-9._~%-]+$')
+ITCH_PICTURE = re.compile(r'^https://img\.itch\.zone/[A-Za-z0-9._~%/=+-]+$')
+STEAM_PICTURE = re.compile(r'^https://[a-z0-9.-]+\.steamstatic\.com/[A-Za-z0-9._~%/=+?&-]+$')
+PLATFORMS = (('web_flag', 'web'), ('icon-windows8', 'windows'), ('icon-apple', 'mac'), ('icon-tux', 'linux'), ('icon-android', 'android'))
+
+
+def words(text, most):
+    """Plain text out of a piece of a page: no tags, no entities, one line, not longer than "most"."""
+    text = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]*>', ' ', text or ''))).strip()
+    return text if len(text) <= most else text[:most - 1].rstrip() + '…'
+
+
+def first(pattern, text):
+    found = re.search(pattern, text, flags=re.S)
+    return found.group(1) if found else ''
+
+
+def itch_page(page, address=None):
+    """The games on one page of itch.io's newest list, newest first. None if the page could not be read."""
+    text = fetch(address or ITCH % page)
+    try:
+        content = json.loads(text)['content'] if text else None
+    except (ValueError, KeyError, TypeError):
+        content = None
+    if content is None:
+        print('   itch.io did not give page %d.' % page)
+        return None
+    games = []
+    for cell in CELL.split(content)[1:]:
+        number = first(r'data-game_id="(\d+)"', cell)
+        address = html.unescape(first(r'class="title game_link"[^>]*href="([^"]+)"', cell) or first(r'href="([^"]+)"[^>]*class="title game_link"', cell))
+        name = words(first(r'class="title game_link"[^>]*>(.*?)</a>', cell), 90)
+        if not number or not name or not ITCH_ADDRESS.match(address):
+            continue                                     # (not a game's cell, or an address that is not a game's page)
+        game = {'s': 'itch', 'id': int(number), 'n': name, 'u': address}
+        maker = words(first(r'<div class="game_author">(.*?)</div>', cell), 50)
+        line = words(first(r'<div class="game_text"[^>]*>(.*?)</div>', cell), 140)
+        genre = words(first(r'<div class="game_genre">(.*?)</div>', cell), 30)
+        picture = html.unescape(first(r'data-lazy_src="([^"]+)"', cell))
+        runs = [what for mark, what in PLATFORMS if mark in cell]
+        if maker: game['m'] = maker
+        if genre: game['g'] = genre
+        if runs: game['p'] = runs
+        if ADULT_WORDS.search(' '.join((name, line, genre))):
+            game['a'] = 1
+        else:
+            if line: game['x'] = line
+            if ITCH_PICTURE.match(picture): game['c'] = picture
+        games.append(game)
+    return games
+
+
+def steam_page(page):
+    """The games on one page of Steam's newest releases: (game, release day). None if it could not be read."""
+    text = fetch(STEAM % (page * 100))
+    try:
+        rows = json.loads(text)['results_html'] if text else None
+    except (ValueError, KeyError, TypeError):
+        rows = None
+    if rows is None:
+        print('   Steam did not give page %d.' % (page + 1))
+        return None
+    games = []
+    for row in re.split(r'(?=<a\b[^>]*\bdata-ds-appid=")', rows)[1:]:
+        number = first(r'data-ds-appid="(\d+)"', row)
+        name = words(first(r'<span class="title">(.*?)</span>', row), 90)
+        released = None
+        for form in ('%d %b, %Y', '%b %d, %Y'):
+            try:
+                released = datetime.strptime(words(first(r'search_released[^>]*>(.*?)<', row), 30), form).date()
+                break
+            except ValueError:
+                pass
+        if not number or not name or not released:
+            continue                                     # (a bundle, or "Coming soon": not a game with a release day)
+        game = {'s': 'steam', 'id': int(number), 'n': name}
+        tags = {int(n) for n in re.findall(r'\d+', first(r'data-ds-tagids="\[([^\]]*)\]"', row))}
+        picture = html.unescape(first(r'<div class="search_capsule"><img src="([^"]+)"', row))
+        runs = [what for mark, what in (('platform_img win', 'windows'), ('platform_img mac', 'mac'), ('platform_img linux', 'linux')) if mark in row]
+        if runs: game['p'] = runs
+        if tags & STEAM_ADULT or ADULT_WORDS.search(name): game['a'] = 1
+        elif STEAM_PICTURE.match(picture): game['c'] = picture
+        games.append((game, released))
+    return games
+
+
+def new_on_itch(known, most):
+    """The games on itch.io that are not known yet, newest first; how many pages; did it get down to known games?"""
+    found, seen = [], set(known)
+    for page in range(1, most + 1):
+        if page > 1:
+            time.sleep(PAUSE)
+        games = itch_page(page)
+        if games is None:                                # refused, or not answering: leave the rest for the next run
+            return found, page - 1, False
+        fresh = [g for g in games if g['id'] not in seen]
+        seen.update(g['id'] for g in fresh)
+        found.extend(fresh)
+        if not fresh:                                    # a whole page of games we have: that is where we were
+            return found, page, True
+    return found, most, False
+
+
+def adult_on_itch():
+    """The numbers of the newest games that itch.io itself tags "adult" (one page)."""
+    time.sleep(PAUSE)
+    return {g['id'] for g in itch_page(1, ITCH_ADULT) or []}
+
+
+def new_on_steam(known, today):
+    """The games on Steam released today or yesterday that are not known yet."""
+    found, seen = [], set(known)
+    for page in range(STEAM_MOST):
+        time.sleep(WAIT)
+        games = steam_page(page)
+        if not games:
+            break
+        recent = [g for g, released in games if released >= today - timedelta(days=1) and g['id'] not in seen]
+        seen.update(g['id'] for g in recent)
+        found.extend(recent)
+        if min(released for _, released in games) < today - timedelta(days=1) or not recent:
+            break
+    return found
+
+
+def spread(games, start, end):
+    """Give each game a moment between "start" and "end": the list is newest first, so the first is the latest."""
+    span = (end - start).total_seconds()
+    for k, game in enumerate(games):
+        game['t'] = int((end - timedelta(seconds=span * (k + .5) / len(games))).timestamp())
+
+
+def main():
+    folder = sys.argv[1] if len(sys.argv) > 1 else 'lists'
+    os.makedirs(folder, exist_ok=True)
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    oldest = (now - timedelta(days=KEEP_DAYS - 1)).strftime('%Y-%m-%d')
+
+    days, index = {}, {}
+    for path in glob.glob(os.path.join(folder, '[0-9]*.json')):
+        day = os.path.basename(path)[:-5]
+        if day < oldest:
+            os.remove(path)                              # older than a week
+            continue
+        with open(path, encoding='utf-8') as f:
+            days[day] = json.load(f)['games']
+    try:
+        with open(os.path.join(folder, 'index.json'), encoding='utf-8') as f:
+            index = json.load(f)
+    except (OSError, ValueError):
+        pass
+    known = {site: {g['id'] for games in days.values() for g in games if g['s'] == site} for site in ('itch', 'steam')}
+    known['steam'].update(index.get('steam_before', []))   # the games Steam had when the list began
+
+    last = datetime.fromtimestamp(index['read'], timezone.utc) if index.get('read') else None
+    starting = last is None
+    itch, pages, reached = new_on_itch(known['itch'], ITCH_FIRST if starting else ITCH_MOST)
+    adult = adult_on_itch() if itch else set()
+    steam = new_on_steam(known['steam'], now.date())
+    print('itch.io   %s new games in %d pages' % (format(len(itch), ','), pages))
+    print('Steam     %s new games' % format(len(steam), ','))
+    if starting and not itch:
+        print('Nothing could be read, so no list was begun.')
+        return 1
+    if not starting and not pages and not steam:
+        print('Nothing could be read: the files stay as they were.')
+        return 0
+    if not starting and pages and not reached:
+        print('   The read did not get down to the games of the last run (%s): some in between are missing.' % last.strftime('%d %b %H:%M UTC'))
+    for game in itch:
+        if game['id'] in adult:
+            game['a'] = 1
+            game.pop('c', None)
+            game.pop('x', None)
+
+    since = last
+    if starting:                                         # no earlier read: how long ago did the oldest of these arrive?
+        a_day = 3300                                     # (count.py's last "all_day" says how many come in 24 hours)
+        try:
+            with open(CSV, encoding='utf-8', newline='') as f:
+                a_day = [int(r['all_day']) for r in csv.DictReader(f) if (r.get('all_day') or '').isdigit()][-1]
+        except (OSError, IndexError):
+            pass
+        since = now - timedelta(hours=24.0 * len(itch) / a_day)
+        index = {'first_read': int(now.timestamp()), 'from': int(since.timestamp()), 'steam_before': sorted(g['id'] for g in steam)}
+        steam = []                                       # Steam's games of before the first read: known, not listed
+
+    for games in (itch, steam):
+        if games:
+            spread(games, since, now)
+    for game in itch + steam:
+        days.setdefault(datetime.fromtimestamp(game['t'], timezone.utc).strftime('%Y-%m-%d'), []).append(game)
+    for day, games in days.items():
+        games.sort(key=lambda g: g['t'])
+        with open(os.path.join(folder, day + '.json'), 'w', encoding='utf-8', newline='\n') as f:
+            json.dump({'day': day, 'games': games}, f, ensure_ascii=False, separators=(',', ':'))
+    young = now.timestamp() - (index.get('first_read') or 0) < 3 * 86400
+    index = {
+        'read': int(now.timestamp()),                    # when the lists were last read
+        'from': index.get('from'),                       # the moment the list begins at
+        'first_read': index.get('first_read'),           # the first read: the hours of its games are worked out, not seen
+        'steam_before': index.get('steam_before', []) if young else [],
+        'days': [{'day': day, 'games': len(days[day])} for day in sorted(days)],
+    }
+    with open(os.path.join(folder, 'index.json'), 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(index, f, separators=(',', ':'))
+    print('Kept in %s: %s' % (folder, ', '.join('%s (%s)' % (d['day'], format(d['games'], ',')) for d in index['days'])))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

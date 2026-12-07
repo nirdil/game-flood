@@ -1,6 +1,12 @@
 # where the one-off Steam read was up to (backfill-steam.py)
 data/steam-backfill-state.json
 
+# the posting plan (drafts, days, which account): kept on this computer, shown by Compass's plan page
+posting/
+
+# pages of Reddit saved by hand, for reading a group's rules before posting there
+reddit/
+
 # settings that belong to one computer
 .claude/
 
@@ -9,3 +15,6 @@ __pycache__/
 *.pyc
 Thumbs.db
 .DS_Store
+
+# the lists of games (games.py): they live on the branch "lists", not here
+lists/

@@ -3,7 +3,7 @@
     python count.py
 
 It runs once a day by itself (GitHub Actions, see .github/workflows/count.yml), and the page (index.html)
-draws what it has gathered. It needs only Python 3, no packages. About fifteen public pages are read, a second
+draws what it has gathered. It needs only Python 3, no packages. About fifteen public pages are read, a few seconds
 apart, and nothing is sent. Once a day is plenty; please do not run it in a loop.
 
 If a page cannot be fetched, or the number is not where it used to be, that cell stays empty and the script says
@@ -54,7 +54,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, 'data')
 CSV = os.path.join(DATA, 'new-games.csv')
 STEAM_DAYS = os.path.join(DATA, 'steam-days.csv')
-WAIT = 1.0                                              # seconds between two pages
+WAIT = 3.0                                              # seconds between two pages (itch.io refuses many pages in a row)
 WHO = 'Mozilla/5.0 (compatible; new-games-counter)'     # how the script names itself. Nothing personal in it.
 
 # ---- itch.io: the columns, and the page each one is read from

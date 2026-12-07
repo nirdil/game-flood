@@ -65,9 +65,40 @@
   .key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 7px; }
   .key.line { width: 18px; height: 2px; border-radius: 0; vertical-align: middle; }
   #clock { font: 13px var(--mono); color: var(--soft); min-height: 20px; }
+  #field { position: relative; }
+  #field canvas.games { cursor: pointer; outline: none; touch-action: pan-y; }
+  #field canvas.games:focus-visible { outline: 2px solid var(--web); outline-offset: 3px; border-radius: 4px; }
+  #field-days { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  #field-days[hidden] { display: none; }
+  #field-days button { font: 13px var(--mono); color: var(--soft); background: none; border: 1px solid var(--edge); border-radius: 99px; padding: 4px 12px; cursor: pointer; }
+  #field-days button:hover { color: var(--text); border-color: var(--axis); }
+  #field-days button[aria-pressed="true"] { color: var(--text); border-color: var(--web); background: rgba(51, 140, 237, .16); }
+  #field-days + #field { margin-top: 10px; }
+  /* the card of the game under the pointer */
+  .card { position: absolute; z-index: 3; width: 236px; pointer-events: none; background: #141c30; border: 1px solid var(--axis); border-radius: 10px;
+          overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, .6); font-size: 14px; }
+  .card.held { pointer-events: auto; }
+  .card img { display: block; width: 100%; height: auto; max-height: 190px; object-fit: cover; background: #0e1424; }
+  .card .in { padding: 9px 12px 11px; }
+  .card .name { font-weight: 650; color: var(--text); line-height: 1.25; overflow-wrap: anywhere; }
+  .card .by { color: var(--soft); font-size: 13px; margin-top: 2px; overflow-wrap: anywhere; }
+  .card .line { color: var(--soft); font-size: 13px; margin-top: 6px; line-height: 1.35; overflow-wrap: anywhere; }
+  .card .meta { color: var(--dim); font: 12px var(--mono); margin-top: 7px; }
+  .card a { display: inline-block; margin-top: 8px; color: #7db7f5; font-size: 13px; }
 
   /* the parts of the page */
   section { margin-top: 64px; }
+  #ours { margin-top: 40px; border: 1px solid var(--edge); border-radius: 14px; padding: 18px 20px; background: rgba(14, 20, 36, .72);
+          display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+  #ours p { margin: 0; font-size: clamp(17px, 2.4vw, 20px); color: var(--text); }
+  .play { display: inline-block; font-weight: 650; color: #fff; background: var(--web); border-radius: 99px; padding: 9px 20px; text-decoration: none; white-space: nowrap; }
+  .play:hover { filter: brightness(1.12); }
+  /* what is folded away until someone asks for it */
+  .fold { margin-top: 40px; border-top: 1px solid var(--edge); }
+  .fold + .fold { margin-top: 0; }
+  .fold > summary { padding: 16px 0; font-size: 18px; font-weight: 600; color: var(--text); }
+  .fold[open] { padding-bottom: 26px; }
+  .fold p { color: var(--soft); max-width: 46em; }
   h2 { margin: 0 0 6px; font-size: clamp(22px, 3.6vw, 30px); letter-spacing: -.01em; }
   h3 { margin: 30px 0 4px; font-size: 18px; }
 
@@ -113,8 +144,9 @@
   SINGULARITY WATCH: GAMES  --  how many new games are published every day.
 
   The page reads two files that sit next to it: data/new-games.csv (one row per daily count, written by count.py)
-  and data/steam-days.csv (Steam's releases per day since 2022). Everything is drawn here, by the script at the
-  bottom. Nothing is loaded from anywhere else.
+  and data/steam-days.csv (Steam's releases per day since 2022), and the lists of games in lists/ (written by
+  games.py). Everything is drawn here, by the script at the bottom. The one thing loaded from anywhere else is a
+  game's cover picture, from itch.io or Steam, when someone points at that game's square.
 
   To look at it on your own computer: python -m http.server, then open http://127.0.0.1:8000
   (a page opened straight from the disk is not allowed to read a file).
@@ -135,56 +167,64 @@
       <div id="big">0</div>
       <p id="rate"></p>
       <p id="since"></p>
-      <p class="note" id="parts"></p>
+      <div id="field-days" hidden></div>
       <div id="field"></div>
       <div class="legend" id="field-legend"></div>
       <div id="clock"></div>
-      <p class="note">Each square is one game. The count is real; the moment each game arrived within the day is not known, so the replay spreads them evenly.</p>
+      <p class="note" id="field-note">Each square is one game.</p>
+    </section>
+
+    <section id="ours">
+      <p>We made one of them too: <b>Oinkwell</b>, a game invented by a six-year-old.</p>
+      <a class="play" href="https://mishmishgames.itch.io/oinkwell">Play Oinkwell</a>
     </section>
 
     <section id="steam">
       <h2>Steam, month by month</h2>
-      <p>New games released on Steam each month since 2022. Steam is the one place whose past can be read, because every game there carries its release date.</p>
+      <p>New games released on Steam each month since 2022.</p>
       <div class="chart" id="steam-months"></div>
-      <div class="tiles" id="steam-years"></div>
-      <p class="note">Games that were later taken off Steam are not in its list, so older months read a little low. The paler bar is the month that is not over yet.</p>
-      <h3>Steam, day by day</h3>
-      <p class="note">The last 90 days. Few games come out at weekends.</p>
-      <div class="chart" id="steam-days"></div>
     </section>
 
-    <section id="itch">
-      <h2>itch.io, day by day</h2>
-      <p>New games on itch.io in the 24 hours before each daily count. itch.io keeps no history that can be read, so these lines start on <span id="began"></span>, the day the counting began, and grow by one point a day.</p>
-      <div class="legend" id="itch-legend"></div>
-      <div class="chart" id="itch-days"></div>
-      <div class="tiles" id="itch-tiles"></div>
-    </section>
+    <details class="fold" id="more">
+      <summary>More numbers</summary>
+      <div id="steam-more">
+        <h3>Steam, year by year</h3>
+        <div class="tiles" id="steam-years"></div>
+        <h3>Steam, day by day</h3>
+        <p class="note">The last 90 days. Few games come out at weekends.</p>
+        <div class="chart" id="steam-days"></div>
+      </div>
+      <div id="itch">
+        <h3>itch.io, day by day</h3>
+        <p>New games on itch.io in the 24 hours before each daily count. itch.io keeps no history that can be read, so these lines start on <span id="began"></span>, the day the counting began, and grow by one point a day.</p>
+        <div class="legend" id="itch-legend"></div>
+        <div class="chart" id="itch-days"></div>
+        <div class="tiles" id="itch-tiles"></div>
+      </div>
+      <div id="others">
+        <h3>Other places</h3>
+        <p>Two big sites for browser games, and the two phone stores. The phone stores' numbers are for <b>all apps, not only games</b>, and are 42matters' statistics (<a href="https://42matters.com/google-play-statistics-and-trends">Google Play</a>, <a href="https://42matters.com/ios-apple-app-store-statistics-and-trends">App Store</a>), copied from their public pages.</p>
+        <div class="tiles" id="other-tiles"></div>
+      </div>
+    </details>
 
-    <section id="others">
-      <h2>Other places</h2>
-      <p>Two big sites for browser games, and the two phone stores. The phone stores' numbers are for <b>all apps, not only games</b>, and are 42matters' statistics (<a href="https://42matters.com/google-play-statistics-and-trends">Google Play</a>, <a href="https://42matters.com/ios-apple-app-store-statistics-and-trends">App Store</a>), copied from their public pages.</p>
-      <div class="tiles" id="other-tiles"></div>
-    </section>
-
-    <section id="honest">
-      <h2>What this shows, and what it does not</h2>
+    <details class="fold" id="how">
+      <summary>How this is counted</summary>
+      <p id="status-more"></p>
+      <p id="parts"></p>
+      <p id="field-more">The count is real; the moment each game arrived within the day is not known, so the replay spreads them evenly.</p>
+      <h3>What this shows, and what it does not</h3>
       <ul>
         <li><b>It counts how many games arrive. It does not say why.</b> Nothing here measures who used AI, or what else changed.</li>
         <li><b>"A game" is a listing.</b> Prototypes, jam entries and demos count like finished games. A game published in two places is counted in both.</li>
         <li><b>itch.io's day</b> is the 24 hours before the count. It also takes in a few older games that have just announced a new version.</li>
-        <li><b>Steam's day</b> is a calendar day, by the release date Steam shows.</li>
-        <li><b>The big number</b> adds itch.io's last day and Steam's last full day. <b>"One every … seconds"</b>, the counter under it and the replay are estimates worked out from that number. They are not a live feed.</li>
+        <li><b>Steam's day</b> is a calendar day, by the release date Steam shows. Games that were later taken off Steam are not in its list, so older months read a little low. The paler bar is the month that is not over yet.</li>
+        <li><b>The big number</b> adds itch.io's last day and Steam's last full day. <b>"One every … seconds"</b> and the counter under it are estimates worked out from that number. They are not a live feed.</li>
+        <li><b>The squares</b> are the games this page saw arrive. Every half hour it reads the top of itch.io's list of newest games and of Steam's newest releases. A game's hour is the hour it was first seen there. When a read fails, or more games arrive than one read takes in, some are missed; the line under the squares then says how many of the day's games are shown.</li>
+        <li><b>Nobody here has played or checked these games.</b> The name, the line of description and the picture on a square's card are the game's own. The picture is loaded from itch.io or Steam when you point at the square. Games marked as adult are listed without picture and description.</li>
         <li><b>Poki and CrazyGames</b> give no dates. "New" there means: listed today, and not listed at the count before.</li>
       </ul>
-      <details>
-        <summary>Every daily count, as a table</summary>
-        <div class="scroll"><table id="table"></table></div>
-      </details>
-    </section>
-
-    <section id="sources">
-      <h2>Where the numbers come from</h2>
+      <h3>Where the numbers come from</h3>
       <ul>
         <li><a href="https://itch.io/games/newest">itch.io</a>: the number of results its browse pages show, for browser games, Windows games and all games.</li>
         <li><a href="https://store.steampowered.com/search/?sort_by=Released_DESC&category1=998">Steam</a>: its own search, newest first, with each game's release date.</li>
@@ -192,7 +232,11 @@
         <li><a href="https://42matters.com/google-play-statistics-and-trends">42matters, Google Play statistics</a> and <a href="https://42matters.com/ios-apple-app-store-statistics-and-trends">42matters, App Store statistics</a>: apps published last week and last month.</li>
       </ul>
       <p style="margin-top: 14px">A small script reads about fifteen public pages once a day and adds one row. The numbers are open: <a href="data/new-games.csv">new-games.csv</a>, <a href="data/steam-days.csv">steam-days.csv</a>. The script and this page: <a href="https://github.com/nirdil/game-flood">github.com/nirdil/game-flood</a>.</p>
-    </section>
+      <details>
+        <summary>Every daily count, as a table</summary>
+        <div class="scroll"><table id="table"></table></div>
+      </details>
+    </details>
 
     <footer>
       <p>From the makers of <a href="https://mishmishgames.itch.io/oinkwell">Oinkwell</a>, a game invented by a six-year-old.</p>
@@ -303,7 +347,7 @@ function tile(parent, what, n, more, trail, color) {
 const trail = (rows, name) => rows.map(r => ({ t: r.t, v: r[name] }));
 
 // ---- the big number, and the day replayed as squares ----
-function today(rows) {
+function today(rows, lists) {
   const itch = newest(rows, 'all_day'), steam = newest(rows, 'steam_day');
   const parts = [];
   if (itch && itch.web_day != null && itch.web_day <= itch.all_day) {
@@ -325,7 +369,7 @@ function today(rows) {
   const opened = Date.now(), since = $('since');
   since.textContent = 'Since you opened this page: about ';
   const n = make(since, 'b', {}, '0');
-  since.appendChild(document.createTextNode(' more. (An estimate, at that rate.)'));
+  since.appendChild(document.createTextNode(' more.'));
   setInterval(() => {
     const now = Math.floor((Date.now() - opened) / 1000 / every);
     if (String(now) === n.textContent) return;
@@ -333,20 +377,27 @@ function today(rows) {
     if (!STILL) { n.classList.remove('ping'); void n.offsetWidth; n.classList.add('ping'); }
   }, 500);
 
+  if (lists && lists.games.length) return gameDays(lists, total);
+  legend(parts);
+  field($('field'), parts, total, (itch || steam).t);
+}
+function legend(parts) {
+  $('field-legend').textContent = '';
   for (const p of parts) {
     const item = make($('field-legend'), 'span');
     make(item, 'span', { class: 'key', style: 'background:' + p.color });
     item.appendChild(document.createTextNode(p.name));
     make(item, 'b', {}, nice(p.n));
   }
-  field($('field'), parts, total, (itch || steam).t);
+}
+function shuffler(seed) {                              // a shuffle that comes out the same every time for the same "seed"
+  const random = () => { seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
+  return list => { for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; } return list; };
 }
 
 function field(box, parts, total, end) {
   // which game is which kind, and which square each one lands on: shuffled, but the same shuffle every time
-  let seed = total;
-  const random = () => { seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
-  const shuffle = list => { for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; } return list; };
+  const shuffle = shuffler(total);
   const kind = shuffle(parts.flatMap((p, i) => Array(p.n).fill(i)));
   const place = shuffle([...Array(total).keys()]);
   const canvas = make(box, 'canvas', { role: 'img', 'aria-label': nice(total) + ' squares, one for each new game of the day.' });
@@ -388,6 +439,180 @@ function field(box, parts, total, end) {
   size();
   window.addEventListener('resize', () => { size(); if (STILL) draw(total, 1); });
   if (STILL) { draw(total, 1); $('clock').textContent = 'all ' + nice(total) + ' of the day'; return; }
+  if ('IntersectionObserver' in window) new IntersectionObserver(seen => { watching = seen[0].isIntersecting; }).observe(canvas);
+  requestAnimationFrame(frame);
+}
+
+// ---- the squares as real games: point at one to see it, click to open it ----
+// lists/ (written by games.py, every half hour) holds each game seen in the last week: name, address, maker, one line,
+// and the address of its picture. Everything read from there is put on the page as plain text, and an address is
+// only used if it is an address of itch.io or of Steam.
+const KINDS = [
+  { name: 'itch.io, browser games', color: COLOR.web },
+  { name: 'itch.io, other games', color: COLOR.all },
+  { name: 'Steam', color: COLOR.steam },
+];
+const kindOf = g => g.s === 'steam' ? 2 : (g.p || []).includes('web') ? 0 : 1;
+function address(g) {                                  // where the game lives
+  if (g.s === 'steam') return /^\d+$/.test(String(g.id)) ? 'https://store.steampowered.com/app/' + g.id + '/' : null;
+  return /^https:\/\/[a-z0-9-]+\.itch\.io\/[\w.~%-]+$/.test(g.u || '') ? g.u : null;
+}
+function picture(g) {                                  // its cover, which stays on the site it belongs to
+  const from = g.s === 'steam' ? /^https:\/\/[a-z0-9.-]+\.steamstatic\.com\// : /^https:\/\/img\.itch\.zone\//;
+  return !g.a && from.test(g.c || '') ? g.c : null;
+}
+function readLists() {                                 // { read, from, first_read, days: [{ day, games }], games: [...] }, or null
+  return get('lists/index.json').then(JSON.parse).then(index => {
+    if (!index || !index.read || !Array.isArray(index.days)) return null;
+    const wanted = index.days.filter(d => when(d.day) + DAY > index.read * 1000 - DAY).map(d => d.day);
+    return Promise.all(wanted.map(d => get('lists/' + d + '.json').then(JSON.parse).then(f => f.games || []).catch(() => [])))
+      .then(files => Object.assign(index, { games: [].concat(...files) }));
+  }).catch(() => null);
+}
+
+function gameDays(lists, counted) {                    // the last 24 hours, and a button for each day that is kept ("counted": the big number)
+  const read = lists.read * 1000, began = (lists.from || 0) * 1000, firstRead = (lists.first_read || 0) * 1000;
+  const bar = $('field-days');
+  const show = (games, from, to, button, whole) => {
+    for (const b of bar.children) b.setAttribute('aria-pressed', b === button);
+    games = games.filter(g => g && g.n && g.t * 1000 >= from && g.t * 1000 <= to).sort((a, b) => a.t - b.t);
+    legend(KINDS.map((k, i) => ({ name: k.name, color: k.color, n: games.filter(g => kindOf(g) === i).length })).filter(p => p.n));
+    // fewer squares than the count: say so, and why
+    const short = whole && games.length < counted * .95 ? ' Showing ' + nice(games.length) + ' of about ' + nice(counted)
+      + (began > from ? ' so far: the list began on ' + day(began) + ' at ' + clock(began) + ' UTC.' : ': the rest came faster than the page could read.') : '';
+    $('field-note').textContent = 'Each square is a real game. Point at one to see it, click to open it.' + short;
+    const note = [];
+    if (began > from) note.push('The list of games began on ' + day(began) + ' at ' + clock(began) + ' UTC, so games from before that are not here.');
+    note.push('A game\'s hour is the hour this page first saw it.');
+    if (firstRead > from && began < to) note.push('Before ' + clock(firstRead) + ' UTC on ' + day(firstRead) + ' the hours are worked out, not seen.');
+    $('field-more').textContent = note.join(' ');
+    gameField($('field'), games, Math.max(from, began), to);
+  };
+  const last = make(bar, 'button', { type: 'button' }, 'last 24 hours');
+  last.addEventListener('click', () => show(lists.games, read - DAY, read, last, true));
+  if (lists.days.length > 1) {
+    bar.hidden = false;
+    for (const d of lists.days.slice().reverse()) {
+      const button = make(bar, 'button', { type: 'button' }, day(when(d.day)));
+      button.addEventListener('click', () => get('lists/' + d.day + '.json').then(JSON.parse)
+        .then(f => show(f.games || [], when(d.day), Math.min(when(d.day) + DAY, read), button)).catch(() => {}));
+    }
+  }
+  show(lists.games, read - DAY, read, last, true);
+}
+
+let fieldRun = 0;                                      // which drawing of the squares is the one on show (an older one stops itself)
+function gameField(box, games, from, to) {
+  const run = ++fieldRun, total = games.length;
+  box.textContent = '';
+  if (!total) { $('clock').textContent = 'no games listed for these hours'; return; }
+  const place = shuffler(total)([...Array(total).keys()]), at = [];     // game k sits on square place[k]; square p holds game at[p]
+  place.forEach((p, k) => { at[p] = k; });
+  const kind = games.map(kindOf), times = games.map(g => g.t * 1000);
+  const canvas = make(box, 'canvas', { class: 'games', tabindex: 0, role: 'application',
+    'aria-label': nice(total) + ' squares, one for each new game. The arrow keys go from game to game, Enter opens the game.' });
+  const card = make(box, 'div', { class: 'card', 'aria-live': 'polite', hidden: '' });
+  const ctx = canvas.getContext('2d');
+  const FILL = 40000, HOLD = 9000;                     // the stretch goes by in 40 seconds, then the full field stays a while
+  let cols = 1, cell = 8, start = performance.now(), watching = true;
+  let chosen = -1, held = false, touch = false, waitPicture = 0;      // the game being looked at; "held": its card stays, and can be clicked
+
+  function size() {
+    const W = box.clientWidth, dpr = window.devicePixelRatio || 1;
+    cell = Math.max(4, Math.min(22, Math.sqrt(W * Math.min(340, W * .9) / total)));
+    cols = Math.max(1, Math.floor(W / cell));
+    cell = W / cols;
+    const H = Math.ceil(total / cols) * cell;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function draw(lit, fresh) {                           // "lit" games have arrived; the last "fresh" of them only just
+    const s = Math.max(1.5, cell - (cell > 7 ? 2 : 1)), off = (cell - s) / 2;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const square = (k, grow) => { const p = place[k]; ctx.fillRect((p % cols) * cell + off - grow, Math.floor(p / cols) * cell + off - grow, s + 2 * grow, s + 2 * grow); };
+    ctx.fillStyle = '#141b2d';
+    for (let k = lit; k < total; k++) square(k, 0);
+    KINDS.forEach((kd, i) => { ctx.fillStyle = kd.color; for (let k = 0; k < lit; k++) if (kind[k] === i) square(k, 0); });
+    ctx.fillStyle = '#ffffff';
+    for (let k = Math.max(0, lit - fresh); k < lit; k++) { ctx.globalAlpha = 1 - (lit - k) / fresh; square(k, 1); }
+    ctx.globalAlpha = 1;
+    if (chosen >= 0) {                                  // the game being looked at: a little bigger, with a white edge
+      const p = place[chosen], x = (p % cols) * cell + off - 2, y = Math.floor(p / cols) * cell + off - 2;
+      ctx.fillStyle = KINDS[kind[chosen]].color; ctx.fillRect(x, y, s + 4, s + 4);
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.strokeRect(x, y, s + 4, s + 4);
+    }
+  }
+  function frame(now) {
+    if (run !== fieldRun) return;
+    if (watching && !document.hidden) {
+      if (STILL) {                                      // someone who asked for no movement: all the games, lit
+        draw(total, 1);
+        $('clock').textContent = 'all ' + nice(total) + ' games';
+      } else {
+        const t = (now - start) % (FILL + HOLD), k = Math.min(1, t / FILL), until = from + k * (to - from);
+        let lit = 0, end = total;
+        while (lit < end) { const mid = lit + end >> 1; if (times[mid] <= until) lit = mid + 1; else end = mid; }
+        draw(lit, k < 1 ? Math.max(3, Math.ceil(total * 700 / FILL)) : 1);
+        $('clock').textContent = k < 1 ? 'replay  ' + day(until) + ' ' + clock(until) + ' UTC   ' + nice(lit) + ' / ' + nice(total) : 'all ' + nice(total) + ' games';
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function choose(k, hold) {                            // show the card of game k (-1: none)
+    hold = !!hold && k >= 0;
+    if (k === chosen && hold === held) return;
+    chosen = k; held = hold;
+    clearTimeout(waitPicture);
+    card.textContent = ''; card.hidden = k < 0; card.classList.toggle('held', held);
+    if (k < 0) return;
+    const g = games[k], src = picture(g), href = address(g), site = g.s === 'steam' ? 'Steam' : 'itch.io';
+    if (src) {
+      const img = make(card, 'img', { alt: '', referrerpolicy: 'no-referrer', width: g.s === 'steam' ? 231 : 315, height: g.s === 'steam' ? 87 : 250 });
+      img.addEventListener('error', () => img.remove());
+      waitPicture = setTimeout(() => { img.src = src; }, 140);      // asked for only when the pointer rests on the square
+    }
+    const inside = make(card, 'div', { class: 'in' });
+    make(inside, 'div', { class: 'name' }, g.n);
+    const by = [g.m && 'by ' + g.m, g.g].filter(Boolean).join(' · ');
+    if (by) make(inside, 'div', { class: 'by' }, by);
+    if (g.x && !g.a) make(inside, 'div', { class: 'line' }, g.x);
+    make(inside, 'div', { class: 'meta' }, site + (kind[k] === 0 ? ' · plays in the browser' : '') + ' · ' + day(times[k]) + ', about ' + clock(times[k]) + ' UTC');
+    if (href && held) make(inside, 'a', { href, target: '_blank', rel: 'noopener noreferrer' }, 'Open on ' + site + ' ↗');
+    const p = place[k], x = (p % cols) * cell + cell / 2, y = Math.floor(p / cols) * cell, W = box.clientWidth, H = canvas.clientHeight, w = 236;
+    card.style.left = Math.max(0, Math.min(W - w, x - w / 2)) + 'px';
+    const top = canvas.getBoundingClientRect().top + y, below = window.innerHeight - top - cell;     // room on the screen above and below
+    if (below < 340 && top > below) { card.style.top = ''; card.style.bottom = (box.clientHeight - y + 8) + 'px'; }
+    else { card.style.bottom = ''; card.style.top = (y + cell + 8) + 'px'; }
+  }
+  const under = ev => {                                 // the game under the pointer
+    const r = canvas.getBoundingClientRect(), col = Math.floor((ev.clientX - r.left) / cell), row = Math.floor((ev.clientY - r.top) / cell);
+    return col >= 0 && col < cols && row >= 0 && row * cols + col < total ? at[row * cols + col] : -1;
+  };
+  const open = k => { const href = k >= 0 && address(games[k]); if (href) window.open(href, '_blank', 'noopener,noreferrer'); };
+
+  canvas.addEventListener('pointerdown', ev => { touch = ev.pointerType !== 'mouse'; });
+  canvas.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse' && !held) choose(under(ev)); });
+  canvas.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse' && !held) choose(-1); });
+  canvas.addEventListener('click', ev => {              // a mouse opens the game; a finger first gets the card, with a link on it
+    const k = under(ev);
+    if (touch) choose(k === chosen ? -1 : k, true); else { held = false; choose(k); open(k); }
+  });
+  canvas.addEventListener('keydown', ev => {
+    if (ev.key === 'Enter') { ev.preventDefault(); return open(chosen); }
+    if (ev.key === 'Escape') return choose(-1);
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[ev.key];
+    if (!step) return;
+    ev.preventDefault();
+    const p = chosen < 0 ? 0 : place[chosen] + step;
+    if (p >= 0 && p < total) choose(at[p], true);
+  });
+  canvas.addEventListener('blur', ev => { if (!card.contains(ev.relatedTarget)) choose(-1); });
+  document.addEventListener('pointerdown', ev => { if (run === fieldRun && held && !box.contains(ev.target)) choose(-1); });
+
+  size();
+  window.addEventListener('resize', () => { if (run === fieldRun) { choose(-1); size(); } });
   if ('IntersectionObserver' in window) new IntersectionObserver(seen => { watching = seen[0].isIntersecting; }).observe(canvas);
   requestAnimationFrame(frame);
 }
@@ -476,7 +701,7 @@ function bars(box, items, color, unit, about) {
 }
 
 function steamCharts(days) {
-  if (days.length < 60) { $('steam').hidden = true; return; }       // (a few days are not a history: wait for the long list)
+  if (days.length < 60) { $('steam').hidden = $('steam-more').hidden = true; return; }       // (a few days are not a history: wait for the long list)
   const last = days[days.length - 1].t, months = new Map(), years = new Map();
   for (const d of days) {
     const date = new Date(d.t), key = date.getUTCFullYear() * 12 + date.getUTCMonth();
@@ -599,10 +824,13 @@ function table(rows) {                                 // every count, the newes
   }
 }
 
-function status(rows) {
+function status(rows, lists) {
   const last = rows[rows.length - 1].t, hours = Math.round((Date.now() - last) / 3600000);
   const ago = hours < 1 ? 'just now' : hours < 48 ? hours + (hours === 1 ? ' hour ago' : ' hours ago') : Math.round(hours / 24) + ' days ago';
-  $('status-text').textContent = 'counted once a day · last count ' + dayYear(last) + ', ' + clock(last) + ' UTC (' + ago + ')';
+  const latest = Math.max(last, lists ? lists.read * 1000 : 0);
+  $('status-text').textContent = 'updated ' + day(latest) + ', ' + clock(latest) + ' UTC';
+  $('status-more').textContent = 'The numbers are counted once a day: last on ' + dayYear(last) + ' at ' + clock(last) + ' UTC (' + ago + ').'
+    + (lists ? ' The games are listed every half hour: last at ' + clock(lists.read * 1000) + ' UTC on ' + day(lists.read * 1000) + '.' : '');
 }
 
 function get(file) {
@@ -611,27 +839,29 @@ function get(file) {
 if (location.protocol === 'file:') {
   problem('This page was opened straight from the disk, and then it may not read its numbers. Run "python -m http.server" in its folder and open http://127.0.0.1:8000');
 } else {
-  Promise.all([get('data/new-games.csv'), get('data/steam-days.csv').catch(() => '')]).then(([counts, steam]) => {
+  Promise.all([get('data/new-games.csv'), get('data/steam-days.csv').catch(() => ''), readLists()]).then(([counts, steam, lists]) => {
     const rows = readCounts(counts), days = readSteam(steam);
     if (!rows.length) return problem('There are no counts yet.');
     $('main').hidden = false;
-    status(rows);
-    today(rows);
+    status(rows, lists);
+    today(rows, lists);
     itch(rows);
     others(rows);
     table(rows);
     steamCharts(days);
-    let wait = 0, width = window.innerWidth;            // a window of another width: draw the charts again to fit
+    const again = () => {                               // draw the charts again, to fit the width they have now
+      $('steam-years').textContent = '';
+      steamCharts(days);
+      linesChart($('itch-days'), perDay(rows), ITCH, 'New games on itch.io in the 24 hours before each daily count.');
+    };
+    let wait = 0, width = window.innerWidth;
     window.addEventListener('resize', () => {
       if (window.innerWidth === width) return;
       width = window.innerWidth;
       clearTimeout(wait);
-      wait = setTimeout(() => {
-        $('steam-years').textContent = '';
-        steamCharts(days);
-        linesChart($('itch-days'), perDay(rows), ITCH, 'New games on itch.io in the 24 hours before each daily count.');
-      }, 150);
+      wait = setTimeout(again, 150);
     });
+    $('more').addEventListener('toggle', () => { if ($('more').open) again(); });     // (folded away, a chart has no width to fit)
   }).catch(() => problem('The numbers could not be read. Try again in a minute.'));
 }
 </script>
