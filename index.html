@@ -469,7 +469,7 @@ function bars(box, items, color, unit, about) {
 }
 
 function steamCharts(days) {
-  if (!days.length) { $('steam').hidden = true; return; }
+  if (days.length < 60) { $('steam').hidden = true; return; }       // (a few days are not a history: wait for the long list)
   const last = days[days.length - 1].t, months = new Map(), years = new Map();
   for (const d of days) {
     const date = new Date(d.t), key = date.getUTCFullYear() * 12 + date.getUTCMonth();
