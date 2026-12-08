@@ -29,7 +29,9 @@ order the site lists them in, spread evenly. (For the first run's games the stre
 of count.py's last day.)
 
 Games that itch.io tags "adult", that Steam tags as sexual, or whose name or description uses such a word are
-still listed and counted, but without picture and description.
+still listed and counted, but without picture and description. itch.io's tag is read from its list of the newest
+adult games, at every run. When that list does not come, the next run that gets it reads further down it, and also
+takes the picture and description off the games that the runs before it kept.
 
 Needs Python 3 and nothing else. It names itself to the sites as count.py does.
 """
@@ -48,7 +50,11 @@ from count import AGAIN, CSV, WAIT, fetch
 
 KEEP_DAYS = 7
 ITCH = 'https://itch.io/games/newest?page=%d&format=json'        # {"page": 2, "num_items": 36, "content": "<div ...>"}
-ITCH_ADULT = 'https://itch.io/games/newest/tag-adult?format=json'   # the newest games itch.io itself tags "adult"
+ITCH_ADULT = 'https://itch.io/games/newest/tag-adult?page=%d&format=json'   # the newest games itch.io itself tags "adult"
+ADULT_BEHIND = 2                # pages of that list to read when the run before could not read it (else one)
+# (On 2026-12-08 none of the 108 newest games on that list was among the 3,296 games kept from the plain "newest" list,
+# though their numbers are as new: it seems itch.io leaves adult games out of the plain list for a visitor who is not
+# signed in. The list is still read, in case that changes.)
 ITCH_MOST = 12                  # pages in one run: 432 games. Every half hour, that is room for about 20,000 a day.
 ITCH_FIRST = 5                  # pages in the first run
 PAUSE = 6.0                     # seconds between two pages of itch.io (a second apart, it refuses the tenth)
@@ -180,10 +186,18 @@ def new_on_itch(known, most):
     return found, most, False
 
 
-def adult_on_itch():
-    """The numbers of the newest games that itch.io itself tags "adult" (one page)."""
-    time.sleep(PAUSE)
-    return {g['id'] for g in itch_page_again(1, ITCH_ADULT) or []}
+def adult_on_itch(pages):
+    """The numbers of the newest games that itch.io itself tags "adult", from that many pages; and: did they all come?"""
+    found = set()
+    for page in range(1, pages + 1):
+        time.sleep(PAUSE)
+        games = itch_page_again(page, ITCH_ADULT % page)
+        if games is None:
+            return found, False
+        found.update(g['id'] for g in games)
+        if not games:
+            break
+    return found, True
 
 
 def new_on_steam(known, today):
@@ -234,7 +248,8 @@ def main():
     last = datetime.fromtimestamp(index['read'], timezone.utc) if index.get('read') else None
     starting = last is None
     itch, pages, reached = new_on_itch(known['itch'], ITCH_FIRST if starting else ITCH_MOST)
-    adult = adult_on_itch() if itch else set()
+    behind = index.get('adult_read') != index.get('read')    # the run before could not read which games are tagged "adult"
+    adult, adult_came = adult_on_itch(ADULT_BEHIND if behind else 1) if pages else (set(), False)
     steam = new_on_steam(known['steam'], now.date())
     print('itch.io   %s new games in %d pages' % (format(len(itch), ','), pages))
     print('Steam     %s new games' % format(len(steam), ','))
@@ -246,11 +261,16 @@ def main():
         return 0
     if not starting and pages and not reached:
         print('   The read did not get down to the games of the last run (%s): some in between are missing.' % last.strftime('%d %b %H:%M UTC'))
-    for game in itch:
-        if game['id'] in adult:
-            game['a'] = 1
-            game.pop('c', None)
-            game.pop('x', None)
+    # the games itch.io tags "adult": those of this run, and those a run before kept when it could not read the tag
+    earlier = [g for games in days.values() for g in games if g['s'] == 'itch' and g['id'] in adult and not g.get('a')]
+    for game in [g for g in itch if g['id'] in adult] + earlier:
+        game['a'] = 1
+        game.pop('c', None)
+        game.pop('x', None)
+    if earlier:
+        print('   %d games of earlier runs are tagged "adult": their pictures and descriptions are taken off.' % len(earlier))
+    if pages and not adult_came:
+        print('   The list of games tagged "adult" did not come%s. The next run reads further down it.' % (' whole' if adult else ''))
 
     since = last
     if starting:                                         # no earlier read: how long ago did the oldest of these arrive?
@@ -276,6 +296,7 @@ def main():
     young = now.timestamp() - (index.get('first_read') or 0) < 3 * 86400
     index = {
         'read': int(now.timestamp()),                    # when the lists were last read
+        'adult_read': int(now.timestamp()) if adult_came else index.get('adult_read'),     # ...and itch.io's "adult" tags
         'from': index.get('from'),                       # the moment the list begins at
         'first_read': index.get('first_read'),           # the first read: the hours of its games are worked out, not seen
         'steam_before': index.get('steam_before', []) if young else [],
