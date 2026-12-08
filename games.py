@@ -234,11 +234,16 @@ def new_on_steam(known, today):
 
 
 def close_gap(gap, kept, allowed):
-    """Games an earlier run missed. On itch.io's list they lie right below the games kept since that run's last
-    read (gap['from']) and above the games kept before it. "kept": every game of itch.io that is in the lists.
-    Gives (the missed games that were found, newest first; is that all of them?; how many pages were read).
-    A long gap takes several runs: each finds the next part. When nothing is found, gap['off'] says where the
-    next run should begin. OSError: itch.io refused a page."""
+    """Games an earlier run missed. On itch.io's list they lie below the games kept since that run's last read
+    (gap['from']) and above the games kept before it. "kept": every game of itch.io that is in the lists.
+    Gives (the missed games that were found, newest first; other games not kept that lie higher up, each with the
+    moment of the kept game below it; is the gap closed?; how many pages were read).
+    A long gap takes several runs: each finds the next part. When nothing is found, gap['off'] says where the next
+    run should begin. OSError: itch.io refused a page.
+
+    The list is newest first, but not strictly: a few games turn up late among older ones, and now and then an old
+    game sits among new ones. So "after the gap" and "before the gap" are told by most of the kept games near a
+    place, never by a single one."""
     when = {g['id']: g['t'] for g in kept}
     above = sum(1 for t in when.values() if t > gap['from'])     # as far as is known, so many games lie above the gap
     first = last = max(1, (above + gap.get('off', 0)) // PER_PAGE + 1)
@@ -254,20 +259,18 @@ def close_gap(gap, kept, allowed):
         read[n] = games
         return True
 
-    def side(game):                                      # True: kept, from after the gap. False: from before it. None: not kept
-        return None if game['id'] not in when else when[game['id']] > gap['from']
-
-    def higher():                                        # next time: begin one page higher
-        gap['off'] = (first - 2) * PER_PAGE - above
-        return [], False, len(read)
+    def most(games):                                     # True: most kept games here are from after the gap. False: from before. None: none kept
+        sides = [when[g['id']] > gap['from'] for g in games if g['id'] in when]
+        return None if not sides else sum(sides) * 2 > len(sides) or (sum(sides) * 2 == len(sides) and sides[0])
 
     if not page(first):
-        return [], False, 0
-    while not any(side(g) is True for g in read[first]):     # up, to a page that has a game from after the gap
+        return [], [], False, 0
+    while most(read[first]) is not True:                 # up, to a page that is mostly from after the gap
         if first == 1 or not page(first - 1):
-            return higher()
+            gap['off'] = (first - 2) * PER_PAGE - above   # next time: begin one page higher
+            return [], [], False, len(read)
         first -= 1
-    while read[last] and not any(side(g) is False for g in read[last]):      # down, to a page that has a game from before it
+    while read[last] and most(read[last]) is not False:  # down, to a page that is mostly from before it
         if not page(last + 1):
             break
         last += 1
@@ -277,16 +280,24 @@ def close_gap(gap, kept, allowed):
             if game['id'] not in seen:
                 seen.add(game['id'])
                 row.append(game)
-    sides = [side(g) for g in row]
-    whole = False in sides
-    end = sides.index(False) if whole else len(row)      # the first game from before the gap (or as far as was read)...
-    start = max((i for i in range(end) if sides[i] is True), default=None)     # ...and the last from after it, above that one
-    if start is None:
-        return higher()
-    found = [g for g, kept_side in zip(row[start + 1:end], sides[start + 1:end]) if kept_side is None]
-    if not found and not whole:
-        gap['off'] = last * PER_PAGE - above              # only games from after the gap so far. Next time: begin one page lower
-    return found, whole, len(read)
+    missed, others, open_end = [], [], False
+    for i, game in enumerate(row):
+        if game['id'] in when:
+            continue
+        up = most([g for g in reversed(row[:i]) if g['id'] in when][:5])
+        below = [g for g in row[i + 1:] if g['id'] in when][:5]
+        down = most(below)
+        if up is False:                                  # below the gap: it belongs to an older stretch, which has its own turn
+            continue
+        if down is True:                                 # above the gap, among games kept later: it turned up late
+            others.append(dict(game, t=when[below[0]['id']]))
+        else:
+            missed.append(game)
+            open_end = down is None                      # (nothing kept below it in these pages: the gap goes on)
+    whole = most(read[last]) is False and not open_end
+    if not missed and not others and not whole:
+        gap['off'] = last * PER_PAGE - above              # only kept games so far. Next time: begin one page lower
+    return missed, others, whole, len(read)
 
 
 def spread(games, start, end):
@@ -376,7 +387,7 @@ def main():
                 break
             start, end = (datetime.fromtimestamp(gap[key], timezone.utc) for key in ('from', 'to'))
             try:
-                missed, whole, used = close_gap(gap, kept, allowed)
+                missed, others, whole, used = close_gap(gap, kept, allowed)
             except OSError as why:
                 print('   %s: the gaps wait for another run.' % why)
                 break
@@ -384,13 +395,15 @@ def main():
             if missed:                                   # They arrived in the same stretch as the games that run did keep:
                 there = sorted((g for g in kept if gap['from'] < g['t'] <= gap['to']), key=lambda g: -g['t'])
                 spread(there + missed, start, end)       # share the stretch out among all of them.
-                kept.extend(missed)
-                days.setdefault(end.strftime('%Y-%m-%d'), []).extend(missed)
+            kept.extend(missed + others)
+            days.setdefault(end.strftime('%Y-%m-%d'), []).extend(missed + others)
+            if others:
+                print('   %d games that turned up late, higher in the list, are kept too.' % len(others))
             if whole:
                 gaps.remove(gap)
                 print('   Closed the gap of %s: %d games, in %d pages.' % (end.strftime('%d %b %H:%M UTC'), len(missed), used))
                 continue
-            if missed:
+            if missed or others:
                 print('   The gap of %s: %d of its games found in %d pages. The next run goes on from there.' % (end.strftime('%d %b %H:%M UTC'), len(missed), used))
             else:
                 gap['tries'] = gap.get('tries', 0) + 1
