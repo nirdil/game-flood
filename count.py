@@ -7,7 +7,8 @@ draws what it has gathered. It needs only Python 3, no packages. About fifteen p
 apart, and nothing is sent. Once a day is plenty; please do not run it in a loop.
 
 If a page cannot be fetched, or the number is not where it used to be, that cell stays empty and the script says
-so. It never guesses. If nothing at all could be read (no internet), no row is added.
+so. It never guesses. If nothing at all could be read (no internet), no row is added. A page that itch.io would
+not give is asked for once more, after itch.io has been left alone for a minute.
 
 WHAT IS COUNTED, AND WHERE IT COMES FROM
 
@@ -37,7 +38,9 @@ WHAT IS COUNTED, AND WHERE IT COMES FROM
               "new" is so since the LAST RUN, whenever that was.
 
 A site may answer a data centre (where GitHub runs this) differently than a home computer. If a column that
-used to be full comes back empty, that is the first thing to suspect.
+used to be full comes back empty, that is the first thing to suspect. (On 2026-12-08, the first count from there,
+itch.io answered "429 Too Many Requests" for four of its nine pages, read three seconds apart. Since then its
+pages are read six seconds apart, and a refused page is asked for once more.)
 """
 import csv
 import gzip
@@ -54,7 +57,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, 'data')
 CSV = os.path.join(DATA, 'new-games.csv')
 STEAM_DAYS = os.path.join(DATA, 'steam-days.csv')
-WAIT = 3.0                                              # seconds between two pages (itch.io refuses many pages in a row)
+WAIT = 3.0                                              # seconds between two pages
+ITCH_WAIT = 6.0                                         # ...and between two of itch.io's, which refuses many pages in a row
+AGAIN = 60.0                                            # how long itch.io is left alone before a refused page is asked for once more
 WHO = 'Mozilla/5.0 (compatible; new-games-counter)'     # how the script names itself. Nothing personal in it.
 
 # ---- itch.io: the columns, and the page each one is read from
@@ -111,17 +116,30 @@ def number(text):
     return int(text.replace(',', '').replace('.', ''))
 
 
-def itch():
+def itch(pages=ITCH_PAGES):
     """The number in the heading of each of itch's browse pages."""
     out = {}
-    for i, (name, page) in enumerate(ITCH_PAGES):
-        if i:
-            time.sleep(WAIT)
+
+    def read(name, page):                               # True if the page came (with or without a number in it)
         text = fetch(ITCH + page)
         found = ITCH_COUNT.search(text) if text else None
         if text and not found:
             print('   no "(N results)" in the heading of %s. Has itch changed the page?' % (ITCH + page))
         out[name] = number(found.group(1)) if found else None
+        return text is not None
+
+    refused = []
+    for i, (name, page) in enumerate(pages):
+        if i:
+            time.sleep(ITCH_WAIT)
+        if not read(name, page):
+            refused.append((name, page))
+    if refused:                                         # once more, a minute later; the day's numbers first (the page's big number rests on them)
+        print('   itch.io: %d of %d pages did not come. Asking once more in %d seconds.' % (len(refused), len(pages), AGAIN))
+        refused.sort(key=lambda p: '/last-day' not in p[1])
+        for i, (name, page) in enumerate(refused):
+            time.sleep(ITCH_WAIT if i else AGAIN)
+            read(name, page)
     return out
 
 
