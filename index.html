@@ -73,6 +73,7 @@
   #field-days button { font: 13px var(--mono); color: var(--soft); background: none; border: 1px solid var(--edge); border-radius: 99px; padding: 4px 12px; cursor: pointer; }
   #field-days button:hover { color: var(--text); border-color: var(--axis); }
   #field-days button[aria-pressed="true"] { color: var(--text); border-color: var(--web); background: rgba(51, 140, 237, .16); }
+  #field-days #as-picture { margin-left: auto; }
   #field-days + #field { margin-top: 10px; }
   /* the card of the game under the pointer */
   .card { position: absolute; z-index: 3; width: 236px; pointer-events: none; background: #141c30; border: 1px solid var(--axis); border-radius: 10px;
@@ -239,7 +240,7 @@
     </details>
 
     <footer>
-      <p>From the makers of <a href="https://mishmishgames.itch.io/oinkwell">Oinkwell</a>, a game invented by a six-year-old.</p>
+      <p>Made by <a href="https://x.com/nir_dil">Nir Dil</a>.</p>
     </footer>
   </main>
 </div>
@@ -448,9 +449,9 @@ function field(box, parts, total, end) {
 // and the address of its picture. Everything read from there is put on the page as plain text, and an address is
 // only used if it is an address of itch.io or of Steam.
 const KINDS = [
-  { name: 'itch.io, browser games', color: COLOR.web },
-  { name: 'itch.io, other games', color: COLOR.all },
-  { name: 'Steam', color: COLOR.steam },
+  { name: 'itch.io, browser games', color: COLOR.web, picture: '#2b78e4' },     // "picture": the colours of Oinkwell's icon,
+  { name: 'itch.io, other games', color: COLOR.all, picture: '#ffa8c4' },       // worn while the squares draw its pig
+  { name: 'Steam', color: COLOR.steam, picture: '#fffdf4' },
 ];
 const kindOf = g => g.s === 'steam' ? 2 : (g.p || []).includes('web') ? 0 : 1;
 function address(g) {                                  // where the game lives
@@ -477,9 +478,11 @@ function gameDays(lists, counted) {                    // the last 24 hours, and
   bar.textContent = '';                                // (this runs again whenever newer lists arrive)
   const show = (games, from, to, button, whole) => {
     VIEW = whole ? 'last' : 'day';
-    for (const b of bar.children) b.setAttribute('aria-pressed', b === button);
+    for (const b of bar.children) if (b.id !== 'as-picture') b.setAttribute('aria-pressed', b === button);
     games = games.filter(g => g && g.n && g.t * 1000 >= from && g.t * 1000 <= to).sort((a, b) => a.t - b.t);
-    legend(KINDS.map((k, i) => ({ name: k.name, color: k.color, n: games.filter(g => kindOf(g) === i).length })).filter(p => p.n));
+    const counts = KINDS.map((k, i) => games.filter(g => kindOf(g) === i).length);
+    redrawLegend = () => legend(KINDS.map((k, i) => ({ name: k.name, color: hue(i, PICTURE), n: counts[i] })).filter(p => p.n));
+    redrawLegend();
     // fewer squares than the count: say so, and why
     const short = whole && games.length < counted * .95 ? ' Showing ' + nice(games.length) + ' of about ' + nice(counted)
       + (began > from ? ' so far: the list began on ' + day(began) + ' at ' + clock(began) + ' UTC.' : ': the rest came faster than the page could read.') : '';
@@ -501,7 +504,186 @@ function gameDays(lists, counted) {                    // the last 24 hours, and
         .then(f => show(f.games || [], when(d.day), Math.min(when(d.day) + DAY, read), button)).catch(() => {}));
     }
   }
+  bar.hidden = false;
+  const picture = make(bar, 'button', { type: 'button', id: 'as-picture', 'aria-pressed': PICTURE }, 'as a picture');
+  picture.addEventListener('click', () => { PICTURE = !PICTURE; picture.setAttribute('aria-pressed', PICTURE); turnPicture(); redrawLegend(); });
   show(lists.games, read - DAY, read, last, true);
+}
+
+// ---- the squares as a picture: the same games, moved so that their colours draw Oinkwell's pig ----
+// Nothing is added and nothing is left out: every square is still one game, and a game's colour still says which kind
+// it is (in the picture the three kinds wear the icon's colours). The pig is as big as the day's games of the second
+// kind allow; what is over becomes ground, and the third kind is eyes, snout and tail first, then outline and clouds.
+let PICTURE = /[?&]picture\b/.test(location.search);    // is the picture on show? (a link ending in ?picture opens with it)
+let turnPicture = () => {}, redrawLegend = () => {};     // set by whichever drawing of the squares is on show
+const hue = (i, picture) => picture ? KINDS[i].picture : KINDS[i].color;
+function blend(a, b, t) {                              // a colour on the way from one "#rrggbb" to another
+  const parts = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), from = parts(a), to = parts(b);
+  return 'rgb(' + from.map((v, i) => Math.round(v + (to[i] - v) * t)).join(',') + ')';
+}
+// Oinkwell's icon, 2 of its pixels per letter: . sky, P body, W outline, E the white of an eye, U pupil, S snout, T tail
+const PIG = [
+'.........................................WWWWWW...................................',
+'......................................WWWWWWWWWW........................WWWWW.....',
+'....................................WWWWWWWWWWWW....................WWWWWWWWWW....',
+'...................................WWWWWWPPPPPWWW..................WWWWWWWWWWW....',
+'..................................WWWWPPPPPPPPWWW................WWWWWWWPPPPWW....',
+'.................................WWWWPPPPPPPPPPWWW..............WWWWWPPPPPPPWWW...',
+'................................WWWPPPPPPPPPPPPPWW.............WWWWPPPPPPPPPWWW...',
+'...............................WWWPPPPPPPPPPPPPPWWW...........WWWWPPPPPPPPPPWWW...',
+'...............................WWWPPPPPPPPPPPPPPWWW..........WWWPPPPPPPPPPPPWWW...',
+'..............................WWWPPPPPPPPPPPPPPPPWW.........WWWWPPPPPPPPPPPPWWW...',
+'.............................WWWPPPPPPPPPPPPPPPPPWWW........WWWPPPPPPPPPPPPPWWW...',
+'.............................WWWPPPPPPPPPPPPPPPPPWWW.......WWWPPPPPPPPPPPPPPWWW...',
+'.............................WWWPPPPPPPPPPPPPPPPPWWW.......WWWPPPPPPPPPPPPPPWWW...',
+'............................WWWPPPPPPPPPPPPPPPPPPWWW.......WWPPPPPPPPPPPPPPPWWW...',
+'............................WWWPPPPPPPPPPPPPPPPPPPWWP.....WWWPPPPPPPPPPPPPPWWW....',
+'............................WWWPPPPPPPPPPPPPPPPPPPWW......WWWPPPPPPPPPPPPPPWWW....',
+'............................WWWPPPPPPPPPPPPPPPPPPPWWWWW...WWWPPPPPPPPPPPPPPWWW....',
+'............................WWWPPPPPPPPPPPPPPPPPPPWWWWWWWWWWPPPPPPPPPPPPPPPWWW....',
+'...........................WWWWPPPPPPPPPPPPPPPPPPPWWWWWWWWWWPPPPPPPPPPPPPPWWW.....',
+'.........................WWWWWWPPPPPPPPPPPPPPPPPPPWWPPPWWWWWWWPPPPPPPPPPPPWWW.....',
+'.......................WWWWWWWWPPPPPPPPPPPPPPPPPPPWWPPPPPWWWWWWPPPPPPPPPPPWW......',
+'......................WWWWWPWWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPWWWWWWPPPPPPPPWWW......',
+'....................PWWWWPPPWWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPWWWWWPPPPPPPWWW......',
+'...................WWWWWPPPPPWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPWWWWPPPPPWWW.......',
+'..................WWWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPWWWWPPPPWWW.......',
+'.................WWWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPWWWWPPPWW........',
+'....TTT.........WWWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPWWWWP...........',
+'..TTTTTTT.......WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPWWWW...........',
+'.TTTTTTTTT.....WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPWWW...........',
+'.TTT...TTTT...WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPEEEE..........',
+'.TT.....TTT..WWWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPEEEPPPPPPPPPPPPPEEEEEEE.........',
+'TTT......TT..WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPEEEEEPPPPPPPPPPPPEEEUUUE.........',
+'TTT.....TTT.WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPEEEEUUEPPPPPPPPPPEEEUUUUEE........',
+'.TT.....TTT.WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPEEEUUUUEPPPPPPPPPEEEEUUUEE........',
+'.TTTT.TTTT.WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPEEEEUUUUEPPPPPPPPPEEEEEUEEEE.......',
+'.TTTTTTTTT.TWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPEEEEEUUEEPPPPPPPPPEEEEEEEEEE.......',
+'.TTTTTTTT..TWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPEEEEEEEEEPPPPPPPPPEEEEEEEPEEE......',
+'..TTTT....TTWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPEEEEEEEEEPPPPPPPPPEEEEEEEPEEE......',
+'...TTT....TTWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPEEEEEEEEEPPPPPPPPPPEEEEEEPEEE......',
+'...TTTT...TTWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPEEEEEEEEPPPPPPPPPPEEEEEPPPEEE.....',
+'....TTTTTPTTPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPEEEEEEEPPPPPPPPPPPPPEEPPPPEEU.....',
+'.....TTTTTTTPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPEEEEEPPPPPPPPPPPPPPPPPPPPPEP.....',
+'.......TTTTTPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPEEEPPPPPPPPPPPPPSSSSSSSSSSS.....',
+'.........TTTPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPSSSSSSSSSSSSS.....',
+'.........TTTPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPSSSSSSSSSSSSSSS....',
+'.........TTTPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPSSSSSPPPPPPPSSSSS...',
+'.........TTTPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPSSSSPPPPPPPPPPPSSSS..',
+'.........TTTPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPSSSPPPPPPPPPPPPPPSSS..',
+'.........WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPSSSSPPPPPPPPPPPPPPPSSS.',
+'.........WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPSSSPPPPSPPPPPPSPPPPSSS.',
+'.........WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPSSSPPPSSSPPPPSSSPPPPSS.',
+'..........WWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPSSSPPPSSSPPPPSSSPPPPSS.',
+'..........WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPSSSPPPSSSPPPPSSSPPPPSSP',
+'..........WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPSSSPPPPSSPPPPSSPPPPSSS.',
+'..........WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPSSSPPPPPPPPPPPPPPPPSSS.',
+'...........WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPSSSPPPPPPPPPPPPPPPSSS.',
+'...........WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPSSSSPPPPPPPPPPPPPSSS..',
+'............WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPSSSSPPPPPPPPPPSSSS...',
+'............WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPSSSSSSPPPPSSSSSS....',
+'.............WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPSSSSSSSSSSSSSS.....',
+'.............WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPSSSSSSSSSS.......',
+'..............WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPSPPPPPPPPSSSSP.........',
+'...............WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPWWPPPPPPPWWWW..........',
+'...............WWWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPWWWPPPWWWWW...........',
+'................WWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPWWWWWWWWW............',
+'.................WWWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPWWWWWW.............',
+'..................WWWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPWWWWW.............',
+'..................WWWWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPWWWWWW.............',
+'..................WWWWWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPWWWWWWW.............',
+'..................WWWWWWWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPWWWWWPWWW.............',
+'...................WWPPWWWWWPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPWWWWWWPPWWW.............',
+'...................WWWPPWWWWWWPPPPPPPPPPPPPPPPPPPPPPPPPPWWWWWWPPPPWWW.............',
+'...................WWWPPPPWWWWWWWPPPPPPPPPPPPPPPPPPPPWWWWWWWPPPPPPWWW.............',
+'...................WWWPPPPPPWWWWWWWWWWPPPPPPPPPPPWWWWWWWWWWWPPPPPPPWW.............',
+'...................WWWPPPPPPWWWWWWWWWWWWWWWWWWWWWWWWWWWW..WWPPPPPPPWWW............',
+'...................WWWPPPPPPWWWPPWWWWWWWWWWWWWWWWWWWWWW...WWWPPPPPPWWW............',
+'...................WWWPPPPPPWWWPPPPPPWWWWWWWWWWWWPPPWW....WWWPPPPPPWWW............',
+'....................WWPPPPPPWWWPPPPPPWWW..WWWPPPPPPWWW....WWWPPPPPPWWW............',
+'....................WWPPPPPPWWWWPPPPWWWW...WWWPPPPWWWW....WWWPPPPPPWWW............',
+'....................WWWPPPPPPWWWWWWWWWW....WWWWWWWWWW.....WWWPPPPPPWWW............',
+'....................WWWPPPPPWWWWWWWWWW......WWWWWWWW......WWWWPPPPPWWW............',
+'.....................WWWWPPWWWWWWWWW..........WWWWW........WWWWPPWWWW.............'
+];
+const pigSizes = new Map();
+function pigCells(S) {                                 // the pig, S squares high: [{ x, y, c }], c as in PIG without the sky
+  if (pigSizes.has(S)) return pigSizes.get(S);
+  const u = PIG.length / S, wide = Math.ceil(PIG[0].length / u), cells = [];
+  for (let y = 0; y < S; y++) for (let x = 0; x < wide; x++) {
+    const n = { '.': 0, P: 0, W: 0, E: 0, U: 0, S: 0, T: 0 };
+    for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) {
+      const row = PIG[Math.floor((y + (j + .5) / 4) * u)];
+      n[row && row[Math.floor((x + (i + .5) / 4) * u)] || '.']++;
+    }
+    let c = null;
+    if (n.T >= 5) c = 'T';
+    else if (16 - n['.'] - n.T >= 8) c = n.U >= 5 ? 'U' : n.E >= 6 ? 'E' : n.S >= 6 ? 'S' : n.W >= n.P + n.E + n.S ? 'W' : 'P';
+    if (c) cells.push({ x, y, c });
+  }
+  cells.wide = wide;
+  pigSizes.set(S, cells);
+  return cells;
+}
+function scene(cols, total, n) {                       // which kind each square should hold. n: how many games of each kind there are
+  const BLUE = 0, PINK = 1, WHITE = 2;
+  const rows = Math.ceil(total / cols), want = new Int8Array(total).fill(-1), left = n.slice();
+  const free = (x, y) => x >= 0 && x < cols && y >= 0 && y * cols + x < total && want[y * cols + x] < 0;
+  const put = (x, y, k) => { if (!free(x, y) || left[k] <= 0) return false; want[y * cols + x] = k; left[k]--; return true; };
+  const short = total % cols;                          // squares in the last row, when it is not a full one
+
+  // as big a pig as the pink squares allow, and as many of them as fit side by side; what is over becomes ground
+  let pick = null;
+  for (let S = Math.min(rows - 3, 64); S >= 8; S--) {
+    const cells = pigCells(S), wide = cells.wide;
+    const body = cells.filter(c => c.c === 'P').length, pale = cells.filter(c => 'WEST'.includes(c.c)).length;
+    for (let N = Math.floor((cols - 1) / (wide + 1)); N >= 1; N--) {
+      const pink = N * (body + pale) - Math.min(n[WHITE], N * pale);
+      if (pink > n[PINK]) continue;
+      const over = n[PINK] - pink;
+      let ground = 0, room = 0;
+      while (room < over || (!ground && short)) { ground++; room += ground === 1 && short ? short : cols; }
+      if (S + ground + 1 <= rows && (!pick || over < pick.over)) pick = { S, N, cells, wide, over, ground };
+      break;
+    }
+    if (pick && pick.over <= cols * 1.5) break;
+  }
+
+  let centres = [cols / 2], ground = 0;
+  if (pick) {
+    const { S, N, cells, wide } = pick, gap = (cols - N * wide) / (N + 1);
+    ground = pick.ground;
+    const top = rows - ground - S, pigs = [...Array(N).keys()].map(i => Math.round(gap + i * (wide + gap)));
+    centres = pigs.map(x => x + wide / 2);
+    for (const x0 of pigs) for (const c of cells) {
+      if (c.c === 'P') put(x0 + c.x, top + c.y, PINK);
+      if (c.c === 'U') put(x0 + c.x, top + c.y, BLUE);
+    }
+    // the pale parts, the most telling first: eyes, snouts, tails, then the outline from the top left round
+    const tier = { E: 0, S: 1, T: 2, W: 3 }, pale = [];
+    for (const x0 of pigs) for (const c of cells) if (c.c in tier) pale.push({ x: x0 + c.x, y: top + c.y, key: tier[c.c] * 10 + (c.x + 1.3 * c.y) / S });
+    pale.sort((a, b) => a.key - b.key);
+    for (const c of pale) put(c.x, c.y, WHITE) || put(c.x, c.y, PINK) || put(c.x, c.y, BLUE);
+  }
+  const near = x => Math.min(...centres.map(c => Math.abs(x + .5 - c)));
+  const open = () => { const list = []; for (let p = 0; p < total; p++) if (want[p] < 0) list.push({ x: p % cols, y: Math.floor(p / cols) }); return list; };
+
+  // the pink that is over: ground under the pigs' feet, from the middle of each pig outwards
+  const floor = rows - ground;
+  for (const c of open().map(c => Object.assign(c, { key: c.y >= floor ? (c.y - floor) * 1000 + near(c.x) : 1e6 + (rows - c.y) * 1000 + near(c.x) })).sort((a, b) => a.key - b.key)) {
+    if (!left[PINK]) break;
+    put(c.x, c.y, PINK);
+  }
+  // the white that is over: clouds, between the pigs and at the sides
+  const gaps = [0, ...centres, cols].map((c, i, all) => i ? (all[i - 1] + c) / 2 : null).filter(c => c !== null);
+  const cloud = c => Math.min(...gaps.map((g, i) => Math.hypot((c.x + .5 - g) / 2.4, (c.y - 3 - i % 2 * 2) * (c.y > 3 + i % 2 * 2 ? 1.8 : 1))));
+  for (const c of open().map(c => Object.assign(c, { key: cloud(c) })).sort((a, b) => a.key - b.key)) {
+    if (!left[WHITE]) break;
+    put(c.x, c.y, WHITE);
+  }
+  // the rest is sky (and whatever does not add up goes wherever there is room, so every game keeps a square)
+  for (let p = 0; p < total; p++) if (want[p] < 0) { const k = left[BLUE] > 0 ? BLUE : left[PINK] > 0 ? PINK : WHITE; want[p] = k; left[k]--; }
+  return want;
 }
 
 let fieldRun = 0;                                      // which drawing of the squares is the one on show (an older one stops itself)
@@ -509,9 +691,26 @@ function gameField(box, games, from, to) {
   const run = ++fieldRun, total = games.length;
   box.textContent = '';
   if (!total) { $('clock').textContent = 'no games listed for these hours'; return; }
-  const place = shuffler(total)([...Array(total).keys()]), at = [];     // game k sits on square place[k]; square p holds game at[p]
-  place.forEach((p, k) => { at[p] = k; });
+  const mixed = shuffler(total)([...Array(total).keys()]), atMixed = [];   // game k sits on square mixed[k]; square p holds game atMixed[p]
+  mixed.forEach((p, k) => { atMixed[p] = k; });
   const kind = games.map(kindOf), times = games.map(g => g.t * 1000);
+  let painted = mixed, atPainted = atMixed;            // the same games, placed so that their colours make the picture
+  let place = mixed, at = atMixed;                     // where the games are now: mixed, or painted
+  let moveFrom = null, moveStart = 0;                  // while the squares slide from one to the other: where from, and since when
+  const MOVE = 1500;
+  function paint() {                                    // work the picture out (again: it depends on how many squares fit in a row)
+    const want = scene(cols, total, KINDS.map((kd, i) => kind.filter(x => x === i).length));
+    const free = KINDS.map((kd, i) => shuffler(total + i)([...Array(total).keys()].filter(p => want[p] === i)));
+    painted = kind.map(i => free[i].pop()); atPainted = [];
+    painted.forEach((p, k) => { atPainted[p] = k; });
+    if (PICTURE) { place = painted; at = atPainted; }
+  }
+  turnPicture = () => {                                 // the button: every square slides to its other place
+    if (run !== fieldRun) return;
+    choose(-1);
+    moveFrom = STILL ? null : place; moveStart = performance.now();
+    place = PICTURE ? painted : mixed; at = PICTURE ? atPainted : atMixed;
+  };
   const canvas = make(box, 'canvas', { class: 'games', tabindex: 0, role: 'application',
     'aria-label': nice(total) + ' squares, one for each new game. The arrow keys go from game to game, Enter opens the game.' });
   const card = make(box, 'div', { class: 'card', 'aria-live': 'polite', hidden: '' });
@@ -529,20 +728,31 @@ function gameField(box, games, from, to) {
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     canvas.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    paint();
   }
   function draw(lit, fresh) {                           // "lit" games have arrived; the last "fresh" of them only just
     const s = Math.max(1.5, cell - (cell > 7 ? 2 : 1)), off = (cell - s) / 2;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const square = (k, grow) => { const p = place[k]; ctx.fillRect((p % cols) * cell + off - grow, Math.floor(p / cols) * cell + off - grow, s + 2 * grow, s + 2 * grow); };
+    let going = moveFrom ? (performance.now() - moveStart) / MOVE : 1;      // how far the slide has come, 0 to 1
+    if (going >= 1) { going = 1; moveFrom = null; }
+    const square = (k, grow) => {
+      const p = place[k]; let x = p % cols, y = Math.floor(p / cols);
+      if (moveFrom) {                                   // on its way: each square leaves a little after the one before, and slows down as it arrives
+        const q = moveFrom[k], wait = (k * .618034 % 1) * .45, m = Math.max(0, Math.min(1, (going - wait) / .55)), e = 1 - Math.pow(1 - m, 3);
+        x = q % cols + (x - q % cols) * e; y = Math.floor(q / cols) + (y - Math.floor(q / cols)) * e;
+      }
+      ctx.fillRect(x * cell + off - grow, y * cell + off - grow, s + 2 * grow, s + 2 * grow);
+    };
+    const shade = i => moveFrom ? blend(hue(i, !PICTURE), hue(i, PICTURE), going) : hue(i, PICTURE);
     ctx.fillStyle = '#141b2d';
     for (let k = lit; k < total; k++) square(k, 0);
-    KINDS.forEach((kd, i) => { ctx.fillStyle = kd.color; for (let k = 0; k < lit; k++) if (kind[k] === i) square(k, 0); });
-    ctx.fillStyle = '#ffffff';
+    KINDS.forEach((kd, i) => { ctx.fillStyle = shade(i); for (let k = 0; k < lit; k++) if (kind[k] === i) square(k, 0); });
+    ctx.fillStyle = PICTURE ? '#ffe98a' : '#ffffff';    // a game that has only just arrived (in the picture white is a kind of game, so: yellow)
     for (let k = Math.max(0, lit - fresh); k < lit; k++) { ctx.globalAlpha = 1 - (lit - k) / fresh; square(k, 1); }
     ctx.globalAlpha = 1;
     if (chosen >= 0) {                                  // the game being looked at: a little bigger, with a white edge
       const p = place[chosen], x = (p % cols) * cell + off - 2, y = Math.floor(p / cols) * cell + off - 2;
-      ctx.fillStyle = KINDS[kind[chosen]].color; ctx.fillRect(x, y, s + 4, s + 4);
+      ctx.fillStyle = shade(kind[chosen]); ctx.fillRect(x, y, s + 4, s + 4);
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.strokeRect(x, y, s + 4, s + 4);
     }
   }
