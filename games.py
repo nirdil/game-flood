@@ -12,8 +12,10 @@ Steam's newest releases, as far down as the games it already knows, and keeps ev
 
 A day's file is kept for a week. It is meant to run every half hour: then it reads two or three pages of itch.io
 (up to twelve when many games came) and one of Steam. itch.io answers "429 Too Many Requests" after about ten pages a second
-apart, and that is respected: a run never reads more than ITCH_MOST pages, waits PAUSE seconds between them, and
-stops at the first page that is refused. So after a gap of many hours some games are missed, and the script says so.
+apart, and that is respected: a run never reads more than ITCH_MOST pages and waits PAUSE seconds between them.
+A page that is refused is asked for once more after itch.io has been left alone for a minute (ITCH_AGAIN times in a
+run at most); if it does not come then either, the run stops there. So when itch.io keeps refusing, or after a gap
+of many hours, some games are missed, and the script says so.
 
 The very first run has nothing to compare with. It lists only the top few pages of itch.io (the last hour or so)
 and only remembers which games Steam has, without listing them. From the second run on, every game listed is one
@@ -42,7 +44,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 
-from count import CSV, WAIT, fetch
+from count import AGAIN, CSV, WAIT, fetch
 
 KEEP_DAYS = 7
 ITCH = 'https://itch.io/games/newest?page=%d&format=json'        # {"page": 2, "num_items": 36, "content": "<div ...>"}
@@ -50,6 +52,7 @@ ITCH_ADULT = 'https://itch.io/games/newest/tag-adult?format=json'   # the newest
 ITCH_MOST = 12                  # pages in one run: 432 games. Every half hour, that is room for about 20,000 a day.
 ITCH_FIRST = 5                  # pages in the first run
 PAUSE = 6.0                     # seconds between two pages of itch.io (a second apart, it refuses the tenth)
+ITCH_AGAIN = 2                  # how many times in one run a page that did not come is asked for once more, AGAIN seconds later
 STEAM = ('https://store.steampowered.com/search/results/?query&start=%d&count=100'
          '&sort_by=Released_DESC&category1=998&infinite=1&l=english')
 STEAM_MOST = 6
@@ -111,6 +114,21 @@ def itch_page(page, address=None):
     return games
 
 
+again_left = ITCH_AGAIN
+
+
+def itch_page_again(page, address=None):
+    """itch_page, and when the page does not come: leave itch.io alone for a while, then ask once more."""
+    global again_left
+    games = itch_page(page, address)
+    if games is None and again_left > 0:
+        again_left -= 1
+        print('   Asking once more in %d seconds.' % AGAIN)
+        time.sleep(AGAIN)
+        games = itch_page(page, address)
+    return games
+
+
 def steam_page(page):
     """The games on one page of Steam's newest releases: (game, release day). None if it could not be read."""
     text = fetch(STEAM % (page * 100))
@@ -151,8 +169,8 @@ def new_on_itch(known, most):
     for page in range(1, most + 1):
         if page > 1:
             time.sleep(PAUSE)
-        games = itch_page(page)
-        if games is None:                                # refused, or not answering: leave the rest for the next run
+        games = itch_page_again(page)
+        if games is None:                                # refused twice, or not answering: leave the rest for the next run
             return found, page - 1, False
         fresh = [g for g in games if g['id'] not in seen]
         seen.update(g['id'] for g in fresh)
@@ -165,7 +183,7 @@ def new_on_itch(known, most):
 def adult_on_itch():
     """The numbers of the newest games that itch.io itself tags "adult" (one page)."""
     time.sleep(PAUSE)
-    return {g['id'] for g in itch_page(1, ITCH_ADULT) or []}
+    return {g['id'] for g in itch_page_again(1, ITCH_ADULT) or []}
 
 
 def new_on_steam(known, today):
