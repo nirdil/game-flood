@@ -55,6 +55,7 @@ ADULT_BEHIND = 2                # pages of that list to read when the run before
 # (On 2026-12-08 none of the 108 newest games on that list was among the 3,296 games kept from the plain "newest" list,
 # though their numbers are as new: it seems itch.io leaves adult games out of the plain list for a visitor who is not
 # signed in. The list is still read, in case that changes.)
+ITCH_FEED = 'https://itch.io/games/newest.xml'                     # the same list as RSS: see try_feed
 ITCH_MOST = 12                  # pages in one run: 432 games. Every half hour, that is room for about 20,000 a day.
 ITCH_FIRST = 5                  # pages in the first run
 PAUSE = 6.0                     # seconds between two pages of itch.io (a second apart, it refuses the tenth)
@@ -135,6 +136,14 @@ def itch_page_again(page, address=None):
     return games
 
 
+def try_feed():
+    """A trial, begun on 2026-12-08: when itch.io refuses a page of the list, does it still give the list as RSS?
+    One asking, and only the answer goes into the log. Nothing is read from the feed yet."""
+    time.sleep(PAUSE)
+    text = fetch(ITCH_FEED)
+    print('   Trial: the RSS form of the list %s.' % ('came, with %d games' % text.count('<item>') if text else 'did not come either'))
+
+
 def steam_page(page):
     """The games on one page of Steam's newest releases: (game, release day). None if it could not be read."""
     text = fetch(STEAM % (page * 100))
@@ -177,6 +186,7 @@ def new_on_itch(known, most):
             time.sleep(PAUSE)
         games = itch_page_again(page)
         if games is None:                                # refused twice, or not answering: leave the rest for the next run
+            try_feed()
             return found, page - 1, False
         fresh = [g for g in games if g['id'] not in seen]
         seen.update(g['id'] for g in fresh)
