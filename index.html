@@ -177,7 +177,7 @@
 
     <section id="ours">
       <p>We made one of them too: <b>Oinkwell</b>, a game invented by a six-year-old.</p>
-      <a class="play" href="https://mishmishgames.itch.io/oinkwell">Play Oinkwell</a>
+      <a class="play" href="https://mishmishgames.itch.io/oinkwell" data-goatcounter-click="oinkwell-clicked">Play Oinkwell</a>
     </section>
 
     <section id="steam">
@@ -224,6 +224,7 @@
         <li><b>The squares</b> are the games this page saw arrive. Every half hour it reads the top of itch.io's list of newest games and of Steam's newest releases. A game's hour is the hour it was first seen there. When a read fails, or more games arrive than one read takes in, some are missed; the line under the squares then says how many of the day's games are shown.</li>
         <li><b>Nobody here has played or checked these games.</b> The name, the line of description and the picture on a square's card are the game's own. The picture is loaded from itch.io or Steam when you point at the square. Games marked as adult are listed without picture and description.</li>
         <li><b>Poki and CrazyGames</b> give no dates. "New" there means: listed today, and not listed at the count before.</li>
+        <li><b>This page counts its own visits</b> with <a href="https://www.goatcounter.com">GoatCounter</a>. No cookies.</li>
       </ul>
       <h3>Where the numbers come from</h3>
       <ul>
@@ -247,6 +248,12 @@
 
 <script>
 'use strict';
+
+// The page counts its own visits with GoatCounter (the script at the end of the page). "tell" adds one click to
+// that count by name. It does nothing when the counter was blocked or has not loaded: the page works without it.
+const tell = name => {
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, event: true }); } catch (e) { /* no count */ }
+};
 
 const COLOR = { web: '#338ced', steam: '#e76624', all: '#00a888', windows: '#d28e05', bg: '#0a0e18' };
 // The columns of new-games.csv that hold numbers, and what the table calls them.
@@ -506,7 +513,7 @@ function gameDays(lists, counted) {                    // the last 24 hours, and
   }
   bar.hidden = false;
   const picture = make(bar, 'button', { type: 'button', id: 'as-picture', 'aria-pressed': PICTURE }, 'as a picture');
-  picture.addEventListener('click', () => { PICTURE = !PICTURE; picture.setAttribute('aria-pressed', PICTURE); turnPicture(); redrawLegend(); });
+  picture.addEventListener('click', () => { PICTURE = !PICTURE; picture.setAttribute('aria-pressed', PICTURE); turnPicture(); redrawLegend(); if (PICTURE) tell('picture-on'); });
   show(lists.games, read - DAY, read, last, true);
 }
 
@@ -803,7 +810,7 @@ function gameField(box, games, from, to) {
     const r = canvas.getBoundingClientRect(), col = Math.floor((ev.clientX - r.left) / cell), row = Math.floor((ev.clientY - r.top) / cell);
     return col >= 0 && col < cols && row >= 0 && row * cols + col < total ? at[row * cols + col] : -1;
   };
-  const open = k => { const href = k >= 0 && address(games[k]); if (href) window.open(href, '_blank', 'noopener,noreferrer'); };
+  const open = k => { const href = k >= 0 && address(games[k]); if (href) { window.open(href, '_blank', 'noopener,noreferrer'); tell('game-opened'); } };
 
   canvas.addEventListener('pointerdown', ev => { touch = ev.pointerType !== 'mouse'; });
   canvas.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse' && !held) choose(under(ev)); });
@@ -1098,5 +1105,7 @@ if (location.protocol === 'file:') {
   }).catch(() => problem('The numbers could not be read. Try again in a minute.'));
 }
 </script>
+<!-- Counts visits to this page, without cookies: https://www.goatcounter.com -->
+<script data-goatcounter="https://gameflood.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

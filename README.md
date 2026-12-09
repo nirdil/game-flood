@@ -8,7 +8,7 @@ Everyone can make a game now. This counts how many do, every day.
 
 | File | What it is |
 |---|---|
-| `index.html` | The page. One file, no libraries; it reads the two CSV files and the lists of games, and draws everything itself. |
+| `index.html` | The page. One file, no libraries; it reads the two CSV files and the lists of games, and draws everything itself. The only outside script is GoatCounter's, which counts visits without cookies. |
 | `count.py` | The daily count. Reads about fifteen public pages, a few seconds apart, and adds one row to `data/new-games.csv`. Python 3, no packages. |
 | `data/new-games.csv` | One row per count: itch.io, Steam, Poki, CrazyGames, and the two phone stores. An empty cell means that page could not be read that day. |
 | `data/steam-days.csv` | New games on Steam on each day since 2022. |
