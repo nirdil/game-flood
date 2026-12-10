@@ -87,7 +87,7 @@ jobs:
       - name: Only the page, its numbers and its lists
         run: |
           mkdir -p site/lists
-          cp index.html share.png site/
+          cp index.html share.png favicon.svg favicon-32.png apple-touch-icon.png site/
           cp -r data site/data
           rm -f site/data/seen-*.txt
           if git fetch --depth=1 origin lists; then git archive FETCH_HEAD | tar -x -C site/lists; fi
