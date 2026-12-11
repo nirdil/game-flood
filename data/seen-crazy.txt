@@ -269,6 +269,7 @@ https://www.crazygames.com/game/bank-robbery-3
 https://www.crazygames.com/game/bank-robbery-escape
 https://www.crazygames.com/game/banner-brawl
 https://www.crazygames.com/game/bannerlings
+https://www.crazygames.com/game/bao-pile-sort-the-shop
 https://www.crazygames.com/game/bar-master
 https://www.crazygames.com/game/bar-rumble
 https://www.crazygames.com/game/barry-s-prison-escape-obby
@@ -390,6 +391,7 @@ https://www.crazygames.com/game/black-light-escape
 https://www.crazygames.com/game/blackchain
 https://www.crazygames.com/game/blackriver-mystery-hidden-objects
 https://www.crazygames.com/game/blacktop-3s-ppy
+https://www.crazygames.com/game/blade-clicker
 https://www.crazygames.com/game/blade-merge
 https://www.crazygames.com/game/bladeblast-io
 https://www.crazygames.com/game/bladeorbit-io
@@ -550,12 +552,14 @@ https://www.crazygames.com/game/break-the-glass
 https://www.crazygames.com/game/break-the-noob-completely
 https://www.crazygames.com/game/breaking-fall-epic-bone-blast
 https://www.crazygames.com/game/breaking-the-silent-lies
+https://www.crazygames.com/game/breaking-wall
 https://www.crazygames.com/game/breakshoot-idle
 https://www.crazygames.com/game/breakstoneball
 https://www.crazygames.com/game/brick-bash-saga
 https://www.crazygames.com/game/brick-bounce-idle
 https://www.crazygames.com/game/bricks-breaker
 https://www.crazygames.com/game/bridge-builder-eoi
+https://www.crazygames.com/game/bridge-disaster
 https://www.crazygames.com/game/bridge-race
 https://www.crazygames.com/game/bring-back-the-lake
 https://www.crazygames.com/game/bring-it-down-sandbox
@@ -652,6 +656,7 @@ https://www.crazygames.com/game/capy-cafe
 https://www.crazygames.com/game/capybara-block-shot
 https://www.crazygames.com/game/capybara-clicker
 https://www.crazygames.com/game/capybara-clicker-2
+https://www.crazygames.com/game/capybara-diggers-clicker
 https://www.crazygames.com/game/capybara-merge-evolution
 https://www.crazygames.com/game/capybara-merge-rkn
 https://www.crazygames.com/game/capybara-spa-tycoon
@@ -757,6 +762,7 @@ https://www.crazygames.com/game/cell-to-singularity-mesozoic-valley
 https://www.crazygames.com/game/celldom
 https://www.crazygames.com/game/celtic-mahjong-solitaire
 https://www.crazygames.com/game/cemetery-warrior-4
+https://www.crazygames.com/game/central-hospital-tycoon
 https://www.crazygames.com/game/cg-fc-24
 https://www.crazygames.com/game/chainsaw-dance
 https://www.crazygames.com/game/chair-force-buzz
@@ -863,6 +869,7 @@ https://www.crazygames.com/game/clock-clicker
 https://www.crazygames.com/game/clone2048
 https://www.crazygames.com/game/cloudy-with-a-chance-of-kittens
 https://www.crazygames.com/game/club-tycoon-idle-clicker
+https://www.crazygames.com/game/cluckonomics
 https://www.crazygames.com/game/clutch-soccer
 https://www.crazygames.com/game/coastfall-drone-strike-ypa
 https://www.crazygames.com/game/coconut-tycoon
@@ -906,7 +913,6 @@ https://www.crazygames.com/game/coloring-by-numbers-pixel-house
 https://www.crazygames.com/game/coloring-by-numbers-pixel-room
 https://www.crazygames.com/game/coloring-mosaic-by-symbols
 https://www.crazygames.com/game/colortris-demo
-https://www.crazygames.com/game/combat-online-2
 https://www.crazygames.com/game/combo-critters
 https://www.crazygames.com/game/command-strike-fps-iqh
 https://www.crazygames.com/game/commando-myk
@@ -1191,6 +1197,7 @@ https://www.crazygames.com/game/diepio
 https://www.crazygames.com/game/dig-a-hole-in-russia
 https://www.crazygames.com/game/dig-a-hole-jav
 https://www.crazygames.com/game/dig-and-discover
+https://www.crazygames.com/game/dig-dairy
 https://www.crazygames.com/game/dig-drop-merge
 https://www.crazygames.com/game/dig-for-the-lost-drive
 https://www.crazygames.com/game/dig-or-die-prison-escape-simulator
@@ -1321,6 +1328,7 @@ https://www.crazygames.com/game/drive-quest---car-game
 https://www.crazygames.com/game/drive-taxi
 https://www.crazygames.com/game/driver-club-highway-racing
 https://www.crazygames.com/game/drivetown
+https://www.crazygames.com/game/driving-school-get-your-license-jcw
 https://www.crazygames.com/game/driving-school-simulator
 https://www.crazygames.com/game/driving-test-simulator-3d
 https://www.crazygames.com/game/droll-world-cup-zze
@@ -1614,6 +1622,7 @@ https://www.crazygames.com/game/fish-story-rkj
 https://www.crazygames.com/game/fisherman-life
 https://www.crazygames.com/game/fishing-anomaly
 https://www.crazygames.com/game/fishing-clicker-3d
+https://www.crazygames.com/game/fishing-empire-ino
 https://www.crazygames.com/game/fishing-io
 https://www.crazygames.com/game/fishing-trip
 https://www.crazygames.com/game/fitness-club-3d
@@ -1765,6 +1774,7 @@ https://www.crazygames.com/game/gearshift-one
 https://www.crazygames.com/game/gem-refiner
 https://www.crazygames.com/game/genius-car-2
 https://www.crazygames.com/game/genius-mechanic
+https://www.crazygames.com/game/geography-arena
 https://www.crazygames.com/game/geometry-dash-meltdown
 https://www.crazygames.com/game/geometry-dash-online
 https://www.crazygames.com/game/geometry-dash-open-world
@@ -2088,6 +2098,7 @@ https://www.crazygames.com/game/hungry-frog-zot
 https://www.crazygames.com/game/hungry-ocean-eat-feed-and-grow-fish
 https://www.crazygames.com/game/hungry-pet-mania
 https://www.crazygames.com/game/hungry-pit
+https://www.crazygames.com/game/hungry-swarm-jhl
 https://www.crazygames.com/game/hunter-hitman
 https://www.crazygames.com/game/hustle-drift-in-zil
 https://www.crazygames.com/game/hydraulic-press-2d-asmr
@@ -2314,6 +2325,7 @@ https://www.crazygames.com/game/just-one-more-roll
 https://www.crazygames.com/game/just-park-it-12
 https://www.crazygames.com/game/just-slide-remastered
 https://www.crazygames.com/game/k-pop-halloween-dress-up
+https://www.crazygames.com/game/k-pop-idol-dress-up
 https://www.crazygames.com/game/k-sniper-challenge-3d
 https://www.crazygames.com/game/kaboom-kingdoms
 https://www.crazygames.com/game/kaboom-town
@@ -2397,10 +2409,12 @@ https://www.crazygames.com/game/krash-karts
 https://www.crazygames.com/game/krater
 https://www.crazygames.com/game/krewio
 https://www.crazygames.com/game/ks-z
+https://www.crazygames.com/game/kubop
 https://www.crazygames.com/game/kuja
 https://www.crazygames.com/game/kuzbass-horror
 https://www.crazygames.com/game/labyrinth-puzzles
 https://www.crazygames.com/game/ladder-to-brainhot-climb
+https://www.crazygames.com/game/lady-popular-fashion-arena
 https://www.crazygames.com/game/lamplighter-merge-magic
 https://www.crazygames.com/game/land-explorers-merge-build
 https://www.crazygames.com/game/landfill-sim
@@ -2812,6 +2826,7 @@ https://www.crazygames.com/game/mirage-survivors
 https://www.crazygames.com/game/mirror-room-escape
 https://www.crazygames.com/game/mirror-wizard
 https://www.crazygames.com/game/mirrorland
+https://www.crazygames.com/game/missile-attack-zzb
 https://www.crazygames.com/game/mister-mine
 https://www.crazygames.com/game/mk48-io
 https://www.crazygames.com/game/mma-manager-2
@@ -2872,6 +2887,7 @@ https://www.crazygames.com/game/monster-world-fight-arena
 https://www.crazygames.com/game/monsterella-fantasy-makeup
 https://www.crazygames.com/game/monsters-tactics
 https://www.crazygames.com/game/monsters-wheels-special
+https://www.crazygames.com/game/moo-snatch
 https://www.crazygames.com/game/moon-clash-heroes
 https://www.crazygames.com/game/moon-rabbit-qfv
 https://www.crazygames.com/game/mopeio
@@ -2880,6 +2896,7 @@ https://www.crazygames.com/game/more-ore
 https://www.crazygames.com/game/mortal-kombat-karnage
 https://www.crazygames.com/game/mortar-squad
 https://www.crazygames.com/game/moscow-metro-driver-3d
+https://www.crazygames.com/game/mosquito-smash-arq
 https://www.crazygames.com/game/moss-mountain
 https://www.crazygames.com/game/mother-life-simulator-prank
 https://www.crazygames.com/game/motherload
@@ -2913,6 +2930,7 @@ https://www.crazygames.com/game/mr-racer-stunt-mania
 https://www.crazygames.com/game/mr-throw
 https://www.crazygames.com/game/multi-level-restaurant
 https://www.crazygames.com/game/multiplayer-quick-tag
+https://www.crazygames.com/game/munch-mob-hxk
 https://www.crazygames.com/game/murder-mafia
 https://www.crazygames.com/game/murderer
 https://www.crazygames.com/game/muscle-gun-io
@@ -3259,6 +3277,7 @@ https://www.crazygames.com/game/parking-race-drift-master
 https://www.crazygames.com/game/parking-space
 https://www.crazygames.com/game/parkinglot-rescue
 https://www.crazygames.com/game/parkour-first-person
+https://www.crazygames.com/game/parkour-go-2
 https://www.crazygames.com/game/parkour-go-gly
 https://www.crazygames.com/game/parkour-master
 https://www.crazygames.com/game/parkour-master-2
@@ -3561,6 +3580,7 @@ https://www.crazygames.com/game/rat-with-a-gun-xje
 https://www.crazygames.com/game/raven-estate
 https://www.crazygames.com/game/rcc-city-racing
 https://www.crazygames.com/game/rcc-stunt-cars
+https://www.crazygames.com/game/reactor-118
 https://www.crazygames.com/game/real-car-driving
 https://www.crazygames.com/game/real-car-parking
 https://www.crazygames.com/game/real-cars-epic-stunts
@@ -3690,6 +3710,7 @@ https://www.crazygames.com/game/rooms-home-escape
 https://www.crazygames.com/game/root-to-core
 https://www.crazygames.com/game/root-vegetables-co
 https://www.crazygames.com/game/rope-color-sort-3d
+https://www.crazygames.com/game/rope-it-apart
 https://www.crazygames.com/game/rope-rescue
 https://www.crazygames.com/game/rope-stitch-puzzle
 https://www.crazygames.com/game/rotate
@@ -3724,6 +3745,7 @@ https://www.crazygames.com/game/russian-uaz-4x4-driving-simulator
 https://www.crazygames.com/game/rustlight-zqy
 https://www.crazygames.com/game/rusty-roadtrip
 https://www.crazygames.com/game/safe-trip
+https://www.crazygames.com/game/salt-sulfur
 https://www.crazygames.com/game/saltyseas-io
 https://www.crazygames.com/game/salvage-corps-fuz
 https://www.crazygames.com/game/same-game
@@ -3847,6 +3869,7 @@ https://www.crazygames.com/game/simplyup-io
 https://www.crazygames.com/game/single-line-drawing-puzzle
 https://www.crazygames.com/game/sitebreak
 https://www.crazygames.com/game/sizzle-street-burger-simulator
+https://www.crazygames.com/game/skate-1-speed
 https://www.crazygames.com/game/skeleton-simulator
 https://www.crazygames.com/game/sketchi
 https://www.crazygames.com/game/sketchy-towers
@@ -3865,6 +3888,7 @@ https://www.crazygames.com/game/sky-isles-flight-sim-3d
 https://www.crazygames.com/game/sky-racer-extreme
 https://www.crazygames.com/game/sky-raft-survival
 https://www.crazygames.com/game/sky-riders-buk
+https://www.crazygames.com/game/sky-stunt-race
 https://www.crazygames.com/game/skyblock-survive-with-noob
 https://www.crazygames.com/game/skydom
 https://www.crazygames.com/game/skydom-reforged
@@ -3929,6 +3953,7 @@ https://www.crazygames.com/game/smileys-family-tree-emoji
 https://www.crazygames.com/game/snake-attack-shooter
 https://www.crazygames.com/game/snake-blockade
 https://www.crazygames.com/game/snake-clash-io
+https://www.crazygames.com/game/snake-eat-or-run
 https://www.crazygames.com/game/snake-fit
 https://www.crazygames.com/game/snake-io
 https://www.crazygames.com/game/snake-lite-worm-snake-game
@@ -4202,6 +4227,7 @@ https://www.crazygames.com/game/stuck-in-time
 https://www.crazygames.com/game/stunt-horizon
 https://www.crazygames.com/game/stunt-mania-3d
 https://www.crazygames.com/game/stunt-paradise
+https://www.crazygames.com/game/stunt-race-rec
 https://www.crazygames.com/game/stunt-racer
 https://www.crazygames.com/game/stupid-zombies-ybg
 https://www.crazygames.com/game/stupidity-test
@@ -4478,6 +4504,7 @@ https://www.crazygames.com/game/tileman-io
 https://www.crazygames.com/game/tiles-of-the-simpsons
 https://www.crazygames.com/game/tilo
 https://www.crazygames.com/game/timber-clicker-rng
+https://www.crazygames.com/game/timber-trek-idle-lumberjack
 https://www.crazygames.com/game/time-control
 https://www.crazygames.com/game/time-shooter
 https://www.crazygames.com/game/time-shooter-2
@@ -4493,11 +4520,14 @@ https://www.crazygames.com/game/tiny-sails
 https://www.crazygames.com/game/tiny-tribes
 https://www.crazygames.com/game/tinytornado
 https://www.crazygames.com/game/tinywind
+https://www.crazygames.com/game/titan-breaker
 https://www.crazygames.com/game/titan-soul-action-rpg-offline
 https://www.crazygames.com/game/tnt-bomber
 https://www.crazygames.com/game/tnt-boom-world
+https://www.crazygames.com/game/tnt-demolition-pzy
 https://www.crazygames.com/game/tnt-voxel
 https://www.crazygames.com/game/tntcraft
+https://www.crazygames.com/game/toast-to-the-moon-uri
 https://www.crazygames.com/game/toilet-rush---draw-puzzle
 https://www.crazygames.com/game/toilets-worms-shooter
 https://www.crazygames.com/game/toll-road-empire
@@ -4690,6 +4720,7 @@ https://www.crazygames.com/game/wacky-flip
 https://www.crazygames.com/game/waddle-s-quest
 https://www.crazygames.com/game/waffle-words
 https://www.crazygames.com/game/wall-wars
+https://www.crazygames.com/game/wallcrusher-jailbreak
 https://www.crazygames.com/game/war-brokers-io
 https://www.crazygames.com/game/war-groups
 https://www.crazygames.com/game/war-lands
