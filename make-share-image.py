@@ -3,17 +3,21 @@
     python make-share-image.py
 
 It reads the two files in data/, so the picture carries real numbers: the newest day's count, with its date,
-and Steam's bars month by month. Run it again whenever the picture should catch up, then commit share.png.
+and Steam's bars month by month. The morning count runs it (.github/workflows/count.yml), so the picture
+follows the page; it can be run by hand too.
 (Places that show link pictures keep their own copy for days, so a new picture takes a while to appear.)
 
-It needs Edge or Chrome on this computer: the picture is a small page, drawn here, that the browser turns
-into a PNG without opening a window. Nothing is loaded from the web.
+It needs Edge or Chrome: the picture is a small page, drawn here, that the browser turns into a PNG without
+opening a window. Nothing is loaded from the web. The fonts are this computer's: Segoe UI and Cascadia Mono
+on Windows, Inter and Cascadia Code on GitHub's machines (the workflow installs them).
 """
 import csv
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -30,12 +34,12 @@ MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 
 PAGE = '''<!doctype html><meta charset="utf-8">
 <style>
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
-  body { color: #e9eefb; font-family: "Segoe UI", system-ui, sans-serif; position: relative; background:
+  body { color: #e9eefb; font-family: "Segoe UI", Inter, system-ui, sans-serif; position: relative; background:
       radial-gradient(900px 420px at 30%% -120px, rgba(51, 140, 237, .30), transparent 70%%),
       linear-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px) 0 0 / 100%% 42px,
       linear-gradient(90deg, rgba(255, 255, 255, .03) 1px, transparent 1px) 0 0 / 42px 100%%,
       #0a0e18; }
-  .mono { font-family: "Cascadia Mono", Consolas, monospace; }
+  .mono { font-family: "Cascadia Mono", "Cascadia Code", Consolas, monospace; }
   #top { position: absolute; left: 64px; top: 50px; }
   .eyebrow { font-size: 19px; font-weight: 600; letter-spacing: .22em; color: #93a0bd; text-transform: uppercase; }
   h1 { margin: 8px 0 0; font-size: 78px; line-height: 1.05; letter-spacing: -.02em; font-weight: 750; }
@@ -96,18 +100,23 @@ def main():
         'bars': '<svg width="%d" height="%d">%s</svg>' % (W, H, bars),
         'first': name(whole[0]), 'last': name(whole[-1]),
     }
-    with tempfile.TemporaryDirectory() as folder:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         html = os.path.join(folder, 'share.html')
         with open(html, 'w', encoding='utf-8') as f:
             f.write(page)
-        if os.path.exists(OUT):
-            os.remove(OUT)
+        new = os.path.join(folder, 'share.png')                           # (the old picture stays until the new one is there)
         subprocess.run([browser, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
-                        '--window-size=1200,630', '--user-data-dir=' + os.path.join(folder, 'profile'),
-                        '--screenshot=' + OUT, 'file:///' + html.replace('\\', '/')],
+                        '--window-size=1200,630', '--user-data-dir=' + os.path.join(folder, 'profile')]
+                       + (['--no-sandbox'] if sys.platform.startswith('linux') else [])      # (a page written here, on a machine used once)
+                       + ['--screenshot=' + new, 'file:///' + html.replace('\\', '/')],
                        check=True, timeout=120, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    if not os.path.exists(OUT):
-        raise SystemExit('The browser made no picture.')
+        for _ in range(40):                                               # (the browser may come back before the file is all there)
+            if os.path.exists(new) and os.path.getsize(new) > 10000:
+                break
+            time.sleep(.5)
+        else:
+            raise SystemExit('The browser made no picture.')
+        shutil.copyfile(new, OUT)
     print('Wrote %s (%s, %s)' % (OUT, page.split('id="n" class="mono">')[1].split('<')[0], when.isoformat()))
 
 

@@ -1,4 +1,5 @@
-# Once a day: count the new games (count.py) and keep the new row in the repository.
+# Once a day: count the new games (count.py), draw the picture for posted links again (make-share-image.py), and keep
+# the new row and the picture in the repository.
 # Every half hour: note which games are new (games.py) and keep their lists on the branch "lists".
 # After either, put the page up again. A change pushed by hand only puts the page up again.
 #
@@ -15,7 +16,7 @@ on:
       what:
         description: What to run
         type: choice
-        options: [both, count, games]
+        options: [both, count, games, picture]      # "picture" only draws the link picture again and puts the page up
         default: both
   push:
     branches: [main]
@@ -36,20 +37,31 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Count
+        if: inputs.what != 'picture'
         run: python3 count.py
-      - name: Keep the new row
+      # The picture that shows when the page's link is posted carries the day's number, so it is drawn again after
+      # each count. If it cannot be drawn, the count is kept all the same and the picture of the day before stays.
+      - name: Fonts for the picture
+        continue-on-error: true
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter fonts-cascadia-code
+      - name: Draw the picture
+        continue-on-error: true
+        run: python3 make-share-image.py
+      - name: Keep the new row and the picture
+        env:
+          WHAT: ${{ inputs.what == 'picture' && 'Picture' || 'Count' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          git diff --cached --quiet || git commit -m "Count of $(date -u +%F)"
+          git add data share.png
+          git diff --cached --quiet || git commit -m "$WHAT of $(date -u +%F)"
           git push
 
   # The lists change every half hour and are only worth a week, so they do not go into main's history. They live on a
   # branch of their own, "lists", that holds one commit: each run replaces it.
   games:
     needs: count
-    if: always() && github.event_name == 'workflow_dispatch' && inputs.what != 'count'
+    if: always() && github.event_name == 'workflow_dispatch' && inputs.what != 'count' && inputs.what != 'picture'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
