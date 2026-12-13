@@ -15,8 +15,9 @@ A day's file is kept for a week. It is meant to run every half hour: then it rea
 apart, and that is respected: a run never reads more than ITCH_MOST pages and waits PAUSE seconds between them.
 A page that is refused is asked for once more after itch.io has been left alone for five minutes (ITCH_AGAIN times in a
 run at most); if it does not come then either, the run stops there, keeps the games it got, and notes that it
-left a gap: the games between those and the ones of the run before. A later run that is refused nothing goes back
-for them. It works out how far down the list the gap now lies, reads from there (GAP_MOST pages a run at most), and
+left a gap: the games between those and the ones of the run before. A later run whose own pages all came, at the
+first or the second asking, goes back for them (until 13 December 2026 only a run that was refused nothing did, and
+when itch.io refused in three runs of four the gaps piled up). A page refused while going back ends that for the run. It works out how far down the list the gap now lies, reads from there (GAP_MOST pages a run at most), and
 gives the games it finds a moment in the stretch they arrived in. A gap that cannot be found in GAP_TRIES runs, or
 is GAP_KEEP old, is given up, and the script says so.
 
@@ -378,11 +379,11 @@ def main():
     for game in itch + steam:
         days.setdefault(datetime.fromtimestamp(game['t'], timezone.utc).strftime('%Y-%m-%d'), []).append(game)
 
-    # The gaps that earlier runs left. When itch.io refused nothing this time: go back for their games, the newest gap first.
+    # The gaps that earlier runs left. When all of this run's own pages came in the end: go back for their games, the newest gap first.
     for gap in [g for g in gaps if now.timestamp() - g['to'] > GAP_KEEP or g.get('tries', 0) >= GAP_TRIES]:
         gaps.remove(gap)
         print('   The gap of %s is given up: its games stay missing.' % datetime.fromtimestamp(gap['to'], timezone.utc).strftime('%d %b %H:%M UTC'))
-    if gaps and reached and adult_came and again_left == ITCH_AGAIN:
+    if gaps and reached and adult_came:
         kept = [g for games in days.values() for g in games if g['s'] == 'itch']
         allowed = GAP_MOST
         for gap in sorted(gaps, key=lambda g: -g['from']):
