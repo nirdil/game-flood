@@ -8,7 +8,8 @@ apart, and nothing is sent. Once a day is plenty; please do not run it in a loop
 
 If a page cannot be fetched, or the number is not where it used to be, that cell stays empty and the script says
 so. It never guesses. If nothing at all could be read (no internet), no row is added. A page that itch.io would
-not give is asked for once more, after itch.io has been left alone for a minute.
+not give is asked for once more, after itch.io has been left alone for five minutes (longer if itch.io asks for
+longer: see again_in).
 
 WHAT IS COUNTED, AND WHERE IT COMES FROM
 
@@ -40,7 +41,8 @@ WHAT IS COUNTED, AND WHERE IT COMES FROM
 A site may answer a data centre (where GitHub runs this) differently than a home computer. If a column that
 used to be full comes back empty, that is the first thing to suspect. (On 2026-12-08, the first count from there,
 itch.io answered "429 Too Many Requests" for four of its nine pages, read three seconds apart. Since then its
-pages are read six seconds apart, and a refused page is asked for once more.)
+pages are read six seconds apart, and a refused page is asked for once more. From 11 December 2026 it refused far
+more often, and a minute's wait got the page only 37 times of 131; since 13 December the wait is five minutes.)
 """
 import csv
 import gzip
@@ -52,6 +54,7 @@ import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, 'data')
@@ -59,7 +62,8 @@ CSV = os.path.join(DATA, 'new-games.csv')
 STEAM_DAYS = os.path.join(DATA, 'steam-days.csv')
 WAIT = 3.0                                              # seconds between two pages
 ITCH_WAIT = 6.0                                         # ...and between two of itch.io's, which refuses many pages in a row
-AGAIN = 60.0                                            # how long itch.io is left alone before a refused page is asked for once more
+AGAIN = 300.0                                           # how long itch.io is left alone before a refused page is asked for once more
+AGAIN_MOST = 600.0                                      # ...at most, when itch.io itself asks for longer (see again_in)
 WHO = 'Mozilla/5.0 (compatible; new-games-counter)'     # how the script names itself. Nothing personal in it.
 
 # ---- itch.io: the columns, and the page each one is read from
@@ -98,8 +102,18 @@ COLUMNS = (['date', 'time_utc'] + [name for name, _ in ITCH_PAGES]
               'poki_total', 'poki_new', 'crazy_total', 'crazy_new'])
 
 
+asked_to_wait = None            # seconds the last refusal asked us to stay away (its "Retry-After"); None if it did not say
+
+
+def again_in():
+    """How long to leave itch.io alone before a refused page is asked for once more: AGAIN, or as long as itch.io
+    asked for if that is longer, but never more than AGAIN_MOST (a run must be over before the one after next)."""
+    return int(max(AGAIN, min(asked_to_wait or 0, AGAIN_MOST)))
+
+
 def fetch(url):
     """The page as text, or None (and a line on the console saying why)."""
+    global asked_to_wait
     try:
         ask = urllib.request.Request(url, headers={'User-Agent': WHO, 'Accept-Language': 'en-US,en', 'Accept-Encoding': 'gzip'})
         with urllib.request.urlopen(ask, timeout=60) as answer:
@@ -108,7 +122,19 @@ def fetch(url):
             data = gzip.decompress(data)
         return data.decode('utf-8', 'replace')
     except (urllib.error.URLError, OSError, EOFError) as why:      # (no internet, a time-out, or the site said no)
-        print('   could not fetch %s: %s' % (url, why))
+        said = ''
+        if isinstance(why, urllib.error.HTTPError) and why.code in (429, 503):
+            asked_to_wait = None                        # A refusal may say when to come back: seconds, or a date.
+            after = (why.headers.get('Retry-After') or '').strip() if why.headers else ''
+            try:
+                asked_to_wait = max(0.0, float(after))
+            except ValueError:
+                try:
+                    asked_to_wait = max(0.0, (parsedate_to_datetime(after) - datetime.now(timezone.utc)).total_seconds())
+                except (TypeError, ValueError):
+                    pass
+            said = ' (it says: come back in %d seconds)' % asked_to_wait if asked_to_wait is not None else ' (it does not say when to come back)'
+        print('   could not fetch %s: %s%s' % (url, why, said))
         return None
 
 
@@ -134,11 +160,12 @@ def itch(pages=ITCH_PAGES):
             time.sleep(ITCH_WAIT)
         if not read(name, page):
             refused.append((name, page))
-    if refused:                                         # once more, a minute later; the day's numbers first (the page's big number rests on them)
-        print('   itch.io: %d of %d pages did not come. Asking once more in %d seconds.' % (len(refused), len(pages), AGAIN))
+    if refused:                                         # once more, some minutes later; the day's numbers first (the page's big number rests on them)
+        wait = again_in()
+        print('   itch.io: %d of %d pages did not come. Asking once more in %d seconds.' % (len(refused), len(pages), wait))
         refused.sort(key=lambda p: '/last-day' not in p[1])
         for i, (name, page) in enumerate(refused):
-            time.sleep(ITCH_WAIT if i else AGAIN)
+            time.sleep(ITCH_WAIT if i else wait)
             read(name, page)
     return out
 

@@ -13,7 +13,7 @@ Steam's newest releases, as far down as the games it already knows, and keeps ev
 A day's file is kept for a week. It is meant to run every half hour: then it reads two or three pages of itch.io
 (up to twelve when many games came) and one of Steam. itch.io answers "429 Too Many Requests" after about ten pages a second
 apart, and that is respected: a run never reads more than ITCH_MOST pages and waits PAUSE seconds between them.
-A page that is refused is asked for once more after itch.io has been left alone for a minute (ITCH_AGAIN times in a
+A page that is refused is asked for once more after itch.io has been left alone for five minutes (ITCH_AGAIN times in a
 run at most); if it does not come then either, the run stops there, keeps the games it got, and notes that it
 left a gap: the games between those and the ones of the run before. A later run that is refused nothing goes back
 for them. It works out how far down the list the gap now lies, reads from there (GAP_MOST pages a run at most), and
@@ -49,7 +49,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 
-from count import AGAIN, CSV, WAIT, fetch
+from count import CSV, WAIT, again_in, fetch
 
 KEEP_DAYS = 7
 ITCH = 'https://itch.io/games/newest?page=%d&format=json'        # {"page": 2, "num_items": 36, "content": "<div ...>"}
@@ -64,9 +64,11 @@ ITCH_FIRST = 5                  # pages in the first run
 PER_PAGE = 36                   # games on one page of itch.io's list
 GAP_MOST = 6                    # pages a run may read to close gaps that earlier runs left
 GAP_TRIES = 8                   # runs that may look for one gap
-GAP_KEEP = 3 * 86400            # seconds after which a gap is given up
+GAP_KEEP = 5 * 86400            # seconds after which a gap is given up. (Not longer: a gap's lower edge is told by the games
+                                # kept from before it, and the lists keep a week. Three days until 13 December 2026; then itch.io
+                                # refused so often that gaps were given up before a run without a refusal came round to them.)
 PAUSE = 6.0                     # seconds between two pages of itch.io (a second apart, it refuses the tenth)
-ITCH_AGAIN = 2                  # how many times in one run a page that did not come is asked for once more, AGAIN seconds later
+ITCH_AGAIN = 2                  # how many times in one run a page that did not come is asked for once more, some minutes later
 STEAM = ('https://store.steampowered.com/search/results/?query&start=%d&count=100'
          '&sort_by=Released_DESC&category1=998&infinite=1&l=english')
 STEAM_MOST = 6
@@ -137,8 +139,9 @@ def itch_page_again(page, address=None):
     games = itch_page(page, address)
     if games is None and again_left > 0:
         again_left -= 1
-        print('   Asking once more in %d seconds.' % AGAIN)
-        time.sleep(AGAIN)
+        wait = again_in()
+        print('   Asking once more in %d seconds.' % wait)
+        time.sleep(wait)
         games = itch_page(page, address)
     return games
 
