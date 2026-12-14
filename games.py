@@ -59,7 +59,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 
-from count import CSV, WAIT, again_in, fetch
+from count import AGAIN_WAITS, CSV, WAIT, again_in, fetch
 
 KEEP_DAYS = 7
 ITCH = 'https://itch.io/games/newest?page=%d&format=json'        # {"page": 2, "num_items": 36, "content": "<div ...>"}
@@ -78,8 +78,8 @@ GAP_JUMPS = 4                   # ...of which so many to find the page a gap beg
 GAP_TRIES = 8                   # runs that may look for one gap
 GAP_KEEP = 2 * 86400            # seconds after which a gap is given up. (By then it lies below ITCH_DEEPEST on any day so far.)
 PAUSE = 6.0                     # seconds between two pages of itch.io (a second apart, it refuses the tenth)
-AGAIN_WAITS = (60, 120)         # seconds itch.io is left alone before a refused page is asked for a second and a third time
-AGAIN_ROOM = 600                # seconds one run may wait like that in all (it must be over well before the next one starts)
+AGAIN_ROOM = 600                # seconds one run may wait in all before asking again for refused pages (count.py's AGAIN_WAITS
+                                # says how long each time). It must be over well before the next run starts.
 STEAM = ('https://store.steampowered.com/search/results/?query&start=%d&count=100'
          '&sort_by=Released_DESC&category1=998&infinite=1&l=english')
 STEAM_MOST = 6

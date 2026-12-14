@@ -8,8 +8,8 @@ apart, and nothing is sent. Once a day is plenty; please do not run it in a loop
 
 If a page cannot be fetched, or the number is not where it used to be, that cell stays empty and the script says
 so. It never guesses. If nothing at all could be read (no internet), no row is added. A page that itch.io would
-not give is asked for once more, after itch.io has been left alone for five minutes (longer if itch.io asks for
-longer: see again_in).
+not give is asked for again after itch.io has been left alone for a minute, and a third time two minutes after
+that (longer if itch.io asks for longer: see again_in). The day's numbers are asked for first each time.
 
 WHAT IS COUNTED, AND WHERE IT COMES FROM
 
@@ -42,8 +42,9 @@ A site may answer a data centre (where GitHub runs this) differently than a home
 used to be full comes back empty, that is the first thing to suspect. (On 2026-12-08, the first count from there,
 itch.io answered "429 Too Many Requests" for four of its nine pages, read three seconds apart. Since then its
 pages are read six seconds apart, and a refused page is asked for once more. From 11 December 2026 it refused far
-more often; since 13 December the wait before asking again is five minutes here. The logs of the half-hourly lists
-showed a day later that the wait matters little: games.py now asks three times, a minute and two minutes apart.)
+more often, and on 14 December the count got only two of its nine numbers. The logs of the half-hourly lists
+showed that a request comes about three times in four on an ordinary day, as often after one minute as after
+five: so three askings, a minute and two minutes apart, here and in games.py.)
 """
 import csv
 import gzip
@@ -63,7 +64,7 @@ CSV = os.path.join(DATA, 'new-games.csv')
 STEAM_DAYS = os.path.join(DATA, 'steam-days.csv')
 WAIT = 3.0                                              # seconds between two pages
 ITCH_WAIT = 6.0                                         # ...and between two of itch.io's, which refuses many pages in a row
-AGAIN = 300.0                                           # how long itch.io is left alone before a refused page is asked for once more
+AGAIN_WAITS = (60, 120)                                 # seconds itch.io is left alone before refused pages are asked for a second and a third time
 AGAIN_MOST = 600.0                                      # ...at most, when itch.io itself asks for longer (see again_in)
 WHO = 'Mozilla/5.0 (compatible; new-games-counter)'     # how the script names itself. Nothing personal in it.
 
@@ -106,7 +107,7 @@ COLUMNS = (['date', 'time_utc'] + [name for name, _ in ITCH_PAGES]
 asked_to_wait = None            # seconds the last refusal asked us to stay away (its "Retry-After"); None if it did not say
 
 
-def again_in(least=AGAIN):
+def again_in(least):
     """How long to leave itch.io alone before a refused page is asked for once more: "least", or as long as itch.io
     asked for if that is longer, but never more than AGAIN_MOST (a run must be over before the one after next)."""
     return int(max(least, min(asked_to_wait or 0, AGAIN_MOST)))
@@ -161,13 +162,18 @@ def itch(pages=ITCH_PAGES):
             time.sleep(ITCH_WAIT)
         if not read(name, page):
             refused.append((name, page))
-    if refused:                                         # once more, some minutes later; the day's numbers first (the page's big number rests on them)
-        wait = again_in()
+    for least in AGAIN_WAITS:                           # twice more, some minutes apart; the day's numbers first (the page's big number rests on them)
+        if not refused:
+            break
+        wait = again_in(least)
         print('   itch.io: %d of %d pages did not come. Asking once more in %d seconds.' % (len(refused), len(pages), wait))
         refused.sort(key=lambda p: '/last-day' not in p[1])
+        still = []
         for i, (name, page) in enumerate(refused):
             time.sleep(ITCH_WAIT if i else wait)
-            read(name, page)
+            if not read(name, page):
+                still.append((name, page))
+        refused = still
     return out
 
 
