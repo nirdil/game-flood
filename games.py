@@ -13,13 +13,22 @@ Steam's newest releases, as far down as the games it already knows, and keeps ev
 A day's file is kept for a week. It is meant to run every half hour: then it reads two or three pages of itch.io
 (up to twelve when many games came) and one of Steam. itch.io answers "429 Too Many Requests" after about ten pages a second
 apart, and that is respected: a run never reads more than ITCH_MOST pages and waits PAUSE seconds between them.
-A page that is refused is asked for once more after itch.io has been left alone for five minutes (ITCH_AGAIN times in a
-run at most); if it does not come then either, the run stops there, keeps the games it got, and notes that it
-left a gap: the games between those and the ones of the run before. A later run whose own pages all came, at the
-first or the second asking, goes back for them (until 13 December 2026 only a run that was refused nothing did, and
-when itch.io refused in three runs of four the gaps piled up). A page refused while going back ends that for the run. It works out how far down the list the gap now lies, reads from there (GAP_MOST pages a run at most), and
-gives the games it finds a moment in the stretch they arrived in. A gap that cannot be found in GAP_TRIES runs, or
-is GAP_KEEP old, is given up, and the script says so.
+A page that is refused is asked for again after a minute, and a third time two minutes after that (a run waits
+AGAIN_ROOM seconds like this at most); if it does not come then either, the run stops there, keeps the games it
+got, and notes that it left a gap: the games between those and the ones of the run before. A later run whose own
+pages all came goes back for them. A page that stays refused while going back ends that for the run.
+
+Going back: the run works out which page the gap now begins on, from how many games it has kept since, asks for
+that page, and tells from the moments of the kept games on it how much higher or lower to ask next (GAP_JUMPS
+times at most). Then it reads down through the gap (GAP_MOST pages a run in all) and gives the games it finds a
+moment in the stretch they arrived in. itch.io serves the list only so far down (ITCH_DEEPEST pages, about a day
+of games): a gap that has sunk below that is given up at once, and so is one that cannot be found in GAP_TRIES
+runs or is GAP_KEEP old. The script says so.
+
+(How this came about. Until 13 December 2026 a refused page was asked for once more after a minute, twice a run,
+and only a run that was refused nothing went back for gaps; itch.io then refused in three runs of four and the
+gaps piled up. The logs of 189 runs showed on 14 December that a request comes about three times in four on an
+ordinary day whatever came before it, and as often after one minute as after five: so three askings, short waits.)
 
 The very first run has nothing to compare with. It lists only the top few pages of itch.io (the last hour or so)
 and only remembers which games Steam has, without listing them. From the second run on, every game listed is one
@@ -63,13 +72,14 @@ ITCH_FEED = 'https://itch.io/games/newest.xml'                     # the same li
 ITCH_MOST = 12                  # pages in one run: 432 games. Every half hour, that is room for about 20,000 a day.
 ITCH_FIRST = 5                  # pages in the first run
 PER_PAGE = 36                   # games on one page of itch.io's list
+ITCH_DEEPEST = 121              # the last page of the list that itch.io serves (seen on 14 December 2026: page 122 comes empty)
 GAP_MOST = 6                    # pages a run may read to close gaps that earlier runs left
+GAP_JUMPS = 4                   # ...of which so many to find the page a gap begins on
 GAP_TRIES = 8                   # runs that may look for one gap
-GAP_KEEP = 5 * 86400            # seconds after which a gap is given up. (Not longer: a gap's lower edge is told by the games
-                                # kept from before it, and the lists keep a week. Three days until 13 December 2026; then itch.io
-                                # refused so often that gaps were given up before a run without a refusal came round to them.)
+GAP_KEEP = 2 * 86400            # seconds after which a gap is given up. (By then it lies below ITCH_DEEPEST on any day so far.)
 PAUSE = 6.0                     # seconds between two pages of itch.io (a second apart, it refuses the tenth)
-ITCH_AGAIN = 2                  # how many times in one run a page that did not come is asked for once more, some minutes later
+AGAIN_WAITS = (60, 120)         # seconds itch.io is left alone before a refused page is asked for a second and a third time
+AGAIN_ROOM = 600                # seconds one run may wait like that in all (it must be over well before the next one starts)
 STEAM = ('https://store.steampowered.com/search/results/?query&start=%d&count=100'
          '&sort_by=Released_DESC&category1=998&infinite=1&l=english')
 STEAM_MOST = 6
@@ -131,16 +141,20 @@ def itch_page(page, address=None):
     return games
 
 
-again_left = ITCH_AGAIN
+again_room = AGAIN_ROOM
 
 
 def itch_page_again(page, address=None):
-    """itch_page, and when the page does not come: leave itch.io alone for a while, then ask once more."""
-    global again_left
+    """itch_page, and when the page does not come: leave itch.io alone for a while and ask once more, twice at most."""
+    global again_room
     games = itch_page(page, address)
-    if games is None and again_left > 0:
-        again_left -= 1
-        wait = again_in()
+    for least in AGAIN_WAITS:
+        if games is not None:
+            break
+        wait = again_in(least)
+        if wait > again_room:                            # this run has waited long enough
+            break
+        again_room -= wait
         print('   Asking once more in %d seconds.' % wait)
         time.sleep(wait)
         games = itch_page(page, address)
@@ -196,7 +210,7 @@ def new_on_itch(known, most):
         if page > 1:
             time.sleep(PAUSE)
         games = itch_page_again(page)
-        if games is None:                                # refused twice, or not answering: leave the rest for the next run
+        if games is None:                                # refused every time, or not answering: leave the rest for the next run
             try_feed()
             return found, page - 1, False
         fresh = [g for g in games if g['id'] not in seen]
@@ -237,27 +251,32 @@ def new_on_steam(known, today):
     return found
 
 
-def close_gap(gap, kept, allowed):
+def close_gap(gap, kept, allowed, now):
     """Games an earlier run missed. On itch.io's list they lie below the games kept since that run's last read
-    (gap['from']) and above the games kept before it. "kept": every game of itch.io that is in the lists.
+    (gap['from']) and above the games kept before it. "kept": every game of itch.io that is in the lists. "now":
+    this run's moment, in seconds.
     Gives (the missed games that were found, newest first; other games not kept that lie higher up, each with the
-    moment of the kept game below it; is the gap closed?; how many pages were read).
-    A long gap takes several runs: each finds the next part. When nothing is found, gap['off'] says where the next
-    run should begin. OSError: itch.io refused a page.
+    moment of the kept game below it; is the gap closed?; how many pages were read; has the gap sunk below the last
+    page that itch.io serves?).
+    A long gap takes several runs: each finds the next part. gap['off'] says where the next run should begin to
+    look. OSError: itch.io refused a page.
 
     The list is newest first, but not strictly: a few games turn up late among older ones, and now and then an old
     game sits among new ones. So "after the gap" and "before the gap" are told by most of the kept games near a
     place, never by a single one."""
     when = {g['id']: g['t'] for g in kept}
     above = sum(1 for t in when.values() if t > gap['from'])     # as far as is known, so many games lie above the gap
-    first = last = max(1, (above + gap.get('off', 0)) // PER_PAGE + 1)
+    if above // PER_PAGE + 1 > ITCH_DEEPEST:                     # (missed games lie above it too: it is deeper still)
+        return [], [], False, 0, True
     read = {}
 
     def page(n):                                         # False: this run may read no more pages
+        if n in read:
+            return True
         if len(read) >= allowed:
             return False
         time.sleep(PAUSE)
-        games = itch_page(n)
+        games = itch_page_again(n)
         if games is None:
             raise OSError('itch.io did not give page %d' % n)
         read[n] = games
@@ -267,17 +286,45 @@ def close_gap(gap, kept, allowed):
         sides = [when[g['id']] > gap['from'] for g in games if g['id'] in when]
         return None if not sides else sum(sides) * 2 > len(sides) or (sum(sides) * 2 == len(sides) and sides[0])
 
-    if not page(first):
-        return [], [], False, 0
-    while most(read[first]) is not True:                 # up, to a page that is mostly from after the gap
-        if first == 1 or not page(first - 1):
-            gap['off'] = (first - 2) * PER_PAGE - above   # next time: begin one page higher
-            return [], [], False, len(read)
-        first -= 1
-    while read[last] and most(read[last]) is not False:  # down, to a page that is mostly from before it
+    def moment(games, after):                            # of the kept games on a page: the oldest from after the gap began, or the newest from before
+        times = [when[g['id']] for g in games if g['id'] in when and (when[g['id']] > gap['from']) == after]
+        return (min(times) if after else max(times)) if times else None
+
+    # 1. Which page does the gap begin on? Above it the pages are mostly games kept since. "lo": the lowest such page
+    #    seen. "hi": the highest page seen that is not one (games from before the gap, games not kept, or no games
+    #    at all: the end of the list). Each page read says how much higher or lower the next should be.
+    lo, lo_t, hi, hi_t = 0, None, ITCH_DEEPEST + 1, None
+    guess = (above + gap.get('off', 0)) // PER_PAGE + 1
+    jumps = 0
+    while hi - lo > 3 and jumps < GAP_JUMPS:              # (two pages between them or fewer: reading down gets there as fast)
+        guess = min(max(guess, lo + 1), hi - 1)
+        if not page(guess):
+            break
+        jumps += 1
+        if most(read[guess]) is True:
+            lo, lo_t = guess, moment(read[guess], True)
+        else:
+            hi, hi_t = guess, moment(read[guess], False)
+        age = max(1.0, now - gap['from'])
+        if lo and hi_t is not None:                      # between two pages whose moments are known: in proportion
+            guess = lo + round((hi - lo) * (lo_t - gap['from']) / max(1.0, lo_t - hi_t))
+        elif lo:                                         # the list grows evenly: so many pages for so much time
+            guess = int(lo * age / max(60.0, now - lo_t)) + 1
+        elif hi_t is not None:
+            guess = int(hi * age / max(60.0, now - hi_t))
+        else:                                            # a page without a kept game, and none above it seen yet: a little higher
+            guess = hi - 3
+    gap['off'] = (min(max(guess, lo, 1), max(hi - 1, 1)) - 1) * PER_PAGE - above     # the next run begins to look there
+    if not lo or hi - lo - 1 > allowed - len(read):      # not found yet, or too far above it to read down to it in this run
+        return [], [], False, len(read), False
+
+    # 2. Down from there, to a page that is mostly from before the gap.
+    first = last = lo
+    while read[last] and most(read[last]) is not False:
         if not page(last + 1):
             break
         last += 1
+    gone = not read[last]                                # an empty page: the list ends here, the rest of the gap lies beyond it
     row, seen = [], set()                                # those pages as one row (the list moves while it is read: no game twice)
     for n in range(first, last + 1):
         for game in read[n]:
@@ -299,9 +346,11 @@ def close_gap(gap, kept, allowed):
             missed.append(game)
             open_end = down is None                      # (nothing kept below it in these pages: the gap goes on)
     whole = most(read[last]) is False and not open_end
+    if gone:                                             # (games not kept on the last page may as well be newer ones that
+        missed = []                                      # were never kept: without a kept game below them, nothing tells)
     if not missed and not others and not whole:
         gap['off'] = last * PER_PAGE - above              # only kept games so far. Next time: begin one page lower
-    return missed, others, whole, len(read)
+    return missed, others, whole, len(read), gone
 
 
 def spread(games, start, end):
@@ -380,18 +429,26 @@ def main():
         days.setdefault(datetime.fromtimestamp(game['t'], timezone.utc).strftime('%Y-%m-%d'), []).append(game)
 
     # The gaps that earlier runs left. When all of this run's own pages came in the end: go back for their games, the newest gap first.
+    # (An older gap waits until the newer one is closed: a page without a kept game is then its own, or an older gap's.)
     for gap in [g for g in gaps if now.timestamp() - g['to'] > GAP_KEEP or g.get('tries', 0) >= GAP_TRIES]:
         gaps.remove(gap)
         print('   The gap of %s is given up: its games stay missing.' % datetime.fromtimestamp(gap['to'], timezone.utc).strftime('%d %b %H:%M UTC'))
+    kept = [g for games in days.values() for g in games if g['s'] == 'itch']
+    sunk = [g for g in gaps if sum(1 for k in kept if k['t'] > g['from']) // PER_PAGE + 1 > ITCH_DEEPEST]
+    for gap in sunk:                                     # (so many games kept since: it lies below the last page)
+        gaps.remove(gap)
+    if sunk:
+        newest = datetime.fromtimestamp(max(g['to'] for g in sunk), timezone.utc).strftime('%d %b %H:%M UTC')
+        print('   The gap of %s is given up: it lies below the last page that itch.io serves.' % newest if len(sunk) == 1 else
+              '   %d gaps, the newest of %s, are given up: they lie below the last page that itch.io serves.' % (len(sunk), newest))
     if gaps and reached and adult_came:
-        kept = [g for games in days.values() for g in games if g['s'] == 'itch']
         allowed = GAP_MOST
         for gap in sorted(gaps, key=lambda g: -g['from']):
             if allowed <= 0:
                 break
             start, end = (datetime.fromtimestamp(gap[key], timezone.utc) for key in ('from', 'to'))
             try:
-                missed, others, whole, used = close_gap(gap, kept, allowed)
+                missed, others, whole, used, gone = close_gap(gap, kept, allowed, now.timestamp())
             except OSError as why:
                 print('   %s: the gaps wait for another run.' % why)
                 break
@@ -403,6 +460,13 @@ def main():
             days.setdefault(end.strftime('%Y-%m-%d'), []).extend(missed + others)
             if others:
                 print('   %d games that turned up late, higher in the list, are kept too.' % len(others))
+            if gone:                                     # itch.io serves the list no further down: this gap and every older one
+                sunk = [g for g in gaps if g['from'] <= gap['from']]
+                for old in sunk:
+                    gaps.remove(old)
+                print('   The gap of %s is given up: it lies below the last page that itch.io serves.%s'
+                      % (end.strftime('%d %b %H:%M UTC'), ' %d older gaps go with it.' % (len(sunk) - 1) if len(sunk) > 1 else ''))
+                break
             if whole:
                 gaps.remove(gap)
                 print('   Closed the gap of %s: %d games, in %d pages.' % (end.strftime('%d %b %H:%M UTC'), len(missed), used))
@@ -412,7 +476,7 @@ def main():
             else:
                 gap['tries'] = gap.get('tries', 0) + 1
                 print('   The gap of %s was not found in %d pages. The next run looks from there.' % (end.strftime('%d %b %H:%M UTC'), used))
-            break                                        # (an older gap waits until this one is closed: its place is counted from here)
+            break                                        # (an older gap waits until this one is closed)
     if not starting and pages and not reached:               # (the gap this run left itself)
         gaps.append({'from': int(last.timestamp()), 'to': int(now.timestamp())})
 

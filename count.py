@@ -42,7 +42,8 @@ A site may answer a data centre (where GitHub runs this) differently than a home
 used to be full comes back empty, that is the first thing to suspect. (On 2026-12-08, the first count from there,
 itch.io answered "429 Too Many Requests" for four of its nine pages, read three seconds apart. Since then its
 pages are read six seconds apart, and a refused page is asked for once more. From 11 December 2026 it refused far
-more often, and a minute's wait got the page only 37 times of 131; since 13 December the wait is five minutes.)
+more often; since 13 December the wait before asking again is five minutes here. The logs of the half-hourly lists
+showed a day later that the wait matters little: games.py now asks three times, a minute and two minutes apart.)
 """
 import csv
 import gzip
@@ -105,10 +106,10 @@ COLUMNS = (['date', 'time_utc'] + [name for name, _ in ITCH_PAGES]
 asked_to_wait = None            # seconds the last refusal asked us to stay away (its "Retry-After"); None if it did not say
 
 
-def again_in():
-    """How long to leave itch.io alone before a refused page is asked for once more: AGAIN, or as long as itch.io
+def again_in(least=AGAIN):
+    """How long to leave itch.io alone before a refused page is asked for once more: "least", or as long as itch.io
     asked for if that is longer, but never more than AGAIN_MOST (a run must be over before the one after next)."""
-    return int(max(AGAIN, min(asked_to_wait or 0, AGAIN_MOST)))
+    return int(max(least, min(asked_to_wait or 0, AGAIN_MOST)))
 
 
 def fetch(url):
