@@ -8,7 +8,8 @@ Does on a computer of our own what GitHub's machines did: the morning count and 
     python runner.py check      say what would be done, and whether this computer is ready for it; change nothing
     ... --no-push               do the work, but keep it here (to try it out)
 
-It is meant to be started every half hour, at :05 and :35 (Windows: Task Scheduler; elsewhere: cron).
+It is meant to be started every half hour, at :05 and :35 UTC (Windows: Task Scheduler, with pythonw.exe so that no
+window opens; elsewhere: cron). Where the clock is a whole number of hours off UTC, that is :05 and :35 local time too.
 
 WHY. From 11 December 2026 itch.io refused most requests from GitHub's machines (on the afternoon of 14 December, 93
 of 100), and the lists behind the page's squares got a fraction of the games. GitHub's machines share their addresses
@@ -48,6 +49,8 @@ MARK = 'runner.json'                        # in the lists: when this computer l
 COUNT_FROM, COUNT_TO = (9, 0), (9, 15)      # UTC: a run in this stretch does the morning count (GitHub's starts at 09:17)
 LOCK_STALE = 3600                           # seconds after which a lock left by a run that died is cleared
 NO_REPLY = 'users.noreply.github.com'
+QUIET = {'creationflags': 0x08000000} if os.name == 'nt' else {}   # Windows: no console window for git and the scripts
+                                                                   # (when Task Scheduler starts this with pythonw)
 
 log = None
 
@@ -66,7 +69,7 @@ def say(text=''):
 
 
 def git(*args, cwd=HERE, check=True):
-    done = subprocess.run(['git'] + list(args), cwd=cwd, capture_output=True, text=True, encoding='utf-8', errors='replace')
+    done = subprocess.run(['git'] + list(args), cwd=cwd, capture_output=True, text=True, encoding='utf-8', errors='replace', **QUIET)
     if check and done.returncode:
         raise RuntimeError('git %s: %s' % (' '.join(args), (done.stderr or done.stdout).strip()))
     return (done.stdout or '').strip()
@@ -76,7 +79,7 @@ def script(name, *args):
     """Run one of the repository's scripts; everything it says goes into the log. True if it ended well."""
     env = dict(os.environ, PYTHONIOENCODING='utf-8')
     done = subprocess.run([sys.executable, os.path.join(HERE, name)] + list(args), cwd=HERE, env=env,
-                          capture_output=True, text=True, encoding='utf-8', errors='replace')
+                          capture_output=True, text=True, encoding='utf-8', errors='replace', **QUIET)
     say((done.stdout or '') + (done.stderr or ''))
     if done.returncode:
         say('%s ended with %d.' % (name, done.returncode))
@@ -147,9 +150,9 @@ def games(push):
     name, email = who()
     work = tempfile.mkdtemp(prefix='game-flood-lists-')
     try:
-        if subprocess.run(['git', 'fetch', '-q', 'origin', 'lists'], cwd=HERE).returncode == 0:      # (one commit)
+        if subprocess.run(['git', 'fetch', '-q', 'origin', 'lists'], cwd=HERE, capture_output=True, **QUIET).returncode == 0:   # (one commit)
             for file in git('ls-tree', '--name-only', 'FETCH_HEAD').splitlines():
-                data = subprocess.run(['git', 'show', 'FETCH_HEAD:' + file], cwd=HERE, capture_output=True, check=True).stdout
+                data = subprocess.run(['git', 'show', 'FETCH_HEAD:' + file], cwd=HERE, capture_output=True, check=True, **QUIET).stdout
                 with open(os.path.join(work, file), 'wb') as f:
                     f.write(data)
         index = os.path.join(work, 'index.json')
