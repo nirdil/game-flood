@@ -7,6 +7,10 @@
 # Cloudflare Worker (the folder "trigger") asks for them on time: "count" at 09:17 UTC every day (itch's "last day" is
 # the 24 hours before the run, so keep the hour) and "games" at :02 and :32, a quarter of an hour away from the count
 # (itch.io refuses many pages at once). With one starter, a day cannot be counted twice.
+#
+# Since 15 December 2026 a computer of our own does the reading (runner.py: itch.io refused most of GitHub's requests).
+# So these runs look first, and read only what it has not: no count when today's row is there, no lists when it read
+# them in the last 40 minutes (lists/runner.json). Either way they put the page up. When it is off, they read as before.
 
 name: Count new games
 
@@ -36,15 +40,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Counted already?
+        id: done
+        run: |
+          if [ "$(tail -n 1 data/new-games.csv | cut -d, -f1)" = "$(date -u +%F)" ]; then
+            echo "Today's row is there already (runner.py counted): only the page is put up."
+            echo "today=yes" >> "$GITHUB_OUTPUT"
+          fi
       - name: Count
-        if: inputs.what != 'picture'
+        if: inputs.what != 'picture' && steps.done.outputs.today != 'yes'
         run: python3 count.py
       # The picture that shows when the page's link is posted carries the day's number, so it is drawn again after
       # each count. If it cannot be drawn, the count is kept all the same and the picture of the day before stays.
       - name: Fonts for the picture
+        if: inputs.what == 'picture' || steps.done.outputs.today != 'yes'
         continue-on-error: true
         run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter fonts-cascadia-code
       - name: Draw the picture
+        if: inputs.what == 'picture' || steps.done.outputs.today != 'yes'
         continue-on-error: true
         run: python3 make-share-image.py
       - name: Keep the new row and the picture
@@ -71,9 +84,26 @@ jobs:
         run: |
           mkdir lists
           if git fetch --depth=1 origin lists; then git archive FETCH_HEAD | tar -x -C lists; fi
+      - name: Read already?
+        id: fresh
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'END'
+          import json, sys, time
+          try:
+              read = json.load(open('lists/runner.json')).get('read') or 0
+          except (OSError, ValueError):
+              read = 0
+          minutes = (time.time() - read) / 60
+          fresh = minutes < 40
+          print('runner.py read the lists %s%s.' % ('%d minutes ago' % minutes if read else 'never',
+                ': only the page is put up' if fresh else ': they are read here'), file=sys.stderr)
+          print('fresh=%s' % ('yes' if fresh else 'no'))
+          END
       - name: Which games are new
+        if: steps.fresh.outputs.fresh != 'yes'
         run: python3 games.py lists
       - name: Keep the lists
+        if: steps.fresh.outputs.fresh != 'yes'
         env:
           TOKEN: ${{ github.token }}
         run: |
