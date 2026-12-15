@@ -374,6 +374,7 @@ https://poki.com/en/g/dino-miner
 https://poki.com/en/g/dino-quake
 https://poki.com/en/g/dino-run
 https://poki.com/en/g/dino-simulator
+https://poki.com/en/g/dino-survivor
 https://poki.com/en/g/dinosaur-game
 https://poki.com/en/g/dirtnap-sandbox
 https://poki.com/en/g/disaster-arena
@@ -874,7 +875,6 @@ https://poki.com/en/g/moto-x3m
 https://poki.com/en/g/moto-x3m-4-winter
 https://poki.com/en/g/moto-x3m-5-pool-party
 https://poki.com/en/g/moto-x3m-spooky-land
-https://poki.com/en/g/mountain-climb-stunt
 https://poki.com/en/g/mouse-mouse-climb-the-house
 https://poki.com/en/g/moving-blocks
 https://poki.com/en/g/moving-truck
@@ -1160,6 +1160,7 @@ https://poki.com/en/g/sharkosaurus-rampage
 https://poki.com/en/g/shenzhen-mahjong
 https://poki.com/en/g/shift-to-drift
 https://poki.com/en/g/shipo-io
+https://poki.com/en/g/shopping-cat-jam
 https://poki.com/en/g/short-life
 https://poki.com/en/g/short-life-2
 https://poki.com/en/g/short-ride

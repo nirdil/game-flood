@@ -230,6 +230,7 @@ https://www.crazygames.com/game/autumn-glam-gala
 https://www.crazygames.com/game/avatar-make-up
 https://www.crazygames.com/game/avatarstar-web
 https://www.crazygames.com/game/ave-castle
+https://www.crazygames.com/game/avoid-water
 https://www.crazygames.com/game/axe-through
 https://www.crazygames.com/game/axis-football-league
 https://www.crazygames.com/game/axy-snake-3d
@@ -1113,12 +1114,17 @@ https://www.crazygames.com/game/cybershark
 https://www.crazygames.com/game/cycle-extreme
 https://www.crazygames.com/game/cypher---code-breaker
 https://www.crazygames.com/game/daddy-rabbit
+https://www.crazygames.com/game/daily-arrows
+https://www.crazygames.com/game/daily-blocks
 https://www.crazygames.com/game/daily-emoji-hunt
 https://www.crazygames.com/game/daily-kitchen-escape
 https://www.crazygames.com/game/daily-puzzle
 https://www.crazygames.com/game/daily-room-escape
+https://www.crazygames.com/game/daily-solitaire
 https://www.crazygames.com/game/daily-solitaire-challenge
 https://www.crazygames.com/game/daily-timeline
+https://www.crazygames.com/game/daily-word-search
+https://www.crazygames.com/game/daily-word-wheel
 https://www.crazygames.com/game/dalgona-candy-honeycomb-cookie-kam
 https://www.crazygames.com/game/dalgona-game
 https://www.crazygames.com/game/dalkom-cafe-vzm
@@ -1813,6 +1819,7 @@ https://www.crazygames.com/game/gin-rummy-zal
 https://www.crazygames.com/game/girl-coloring-dress-up-games
 https://www.crazygames.com/game/girl-dress-up-games-online
 https://www.crazygames.com/game/girlfriend-from-hell
+https://www.crazygames.com/game/girls-makeup-games-makeover-studio
 https://www.crazygames.com/game/girls-nail-salon---nail-games
 https://www.crazygames.com/game/gladiator---true-story
 https://www.crazygames.com/game/gladiator-fights
@@ -2234,6 +2241,7 @@ https://www.crazygames.com/game/idle-zoo-lua
 https://www.crazygames.com/game/idle-zoo-pcr
 https://www.crazygames.com/game/idlegun
 https://www.crazygames.com/game/idol-livestream-fashion-game
+https://www.crazygames.com/game/il-gioco-della-scopa
 https://www.crazygames.com/game/image-crossword-far
 https://www.crazygames.com/game/imagine-island
 https://www.crazygames.com/game/immortal-dark-slayer
@@ -2259,6 +2267,7 @@ https://www.crazygames.com/game/infinity-toower
 https://www.crazygames.com/game/injustice-gods-among-us
 https://www.crazygames.com/game/ink-rivals
 https://www.crazygames.com/game/ink-shop-dress-tattoo-games
+https://www.crazygames.com/game/inkblitz-omt
 https://www.crazygames.com/game/interior-designer-unpacking-house
 https://www.crazygames.com/game/international-cup-football-2026
 https://www.crazygames.com/game/international-super-animal-soccer
@@ -2916,6 +2925,7 @@ https://www.crazygames.com/game/monsters-tactics
 https://www.crazygames.com/game/monsters-wheels-special
 https://www.crazygames.com/game/moo-snatch
 https://www.crazygames.com/game/moon-clash-heroes
+https://www.crazygames.com/game/moon-cleaner-cpc
 https://www.crazygames.com/game/moon-rabbit-qfv
 https://www.crazygames.com/game/mopeio
 https://www.crazygames.com/game/more-bloons
@@ -3580,6 +3590,7 @@ https://www.crazygames.com/game/ragdoll-realm
 https://www.crazygames.com/game/ragdoll-ronin-bkp
 https://www.crazygames.com/game/ragdoll-soccer-2-players
 https://www.crazygames.com/game/ragdoll-throw-challenge
+https://www.crazygames.com/game/rage-maze-master-sfi
 https://www.crazygames.com/game/raid-heroes-dark-side
 https://www.crazygames.com/game/raid-heroes-dragon-age
 https://www.crazygames.com/game/raid-heroes-sword-and-magic-bbm
@@ -3607,6 +3618,7 @@ https://www.crazygames.com/game/random-cards-tower-defense
 https://www.crazygames.com/game/random-wars
 https://www.crazygames.com/game/rare-pets-fki
 https://www.crazygames.com/game/rat-s-house---nonogram
+https://www.crazygames.com/game/rat-sniper
 https://www.crazygames.com/game/rat-with-a-gun-xje
 https://www.crazygames.com/game/raven-estate
 https://www.crazygames.com/game/rcc-city-racing
@@ -3650,6 +3662,7 @@ https://www.crazygames.com/game/reel-rich-idle-fishing
 https://www.crazygames.com/game/relic-splatter
 https://www.crazygames.com/game/rental-life-tenant-stories-vpe
 https://www.crazygames.com/game/reply-run
+https://www.crazygames.com/game/rescue-agent
 https://www.crazygames.com/game/rescue-throw
 https://www.crazygames.com/game/resident-zombies---horror-shooter
 https://www.crazygames.com/game/resource-clicker
@@ -4145,6 +4158,7 @@ https://www.crazygames.com/game/stack-it
 https://www.crazygames.com/game/stack-shop
 https://www.crazygames.com/game/stacktris-2048
 https://www.crazygames.com/game/stacky-bird
+https://www.crazygames.com/game/stamp-peel
 https://www.crazygames.com/game/star-digger
 https://www.crazygames.com/game/star-reign-tpd
 https://www.crazygames.com/game/star-stuff
@@ -4341,6 +4355,7 @@ https://www.crazygames.com/game/survive-ish-spl
 https://www.crazygames.com/game/survive-the-disasters-obby
 https://www.crazygames.com/game/survivor-idle-run
 https://www.crazygames.com/game/survivor-space-battle
+https://www.crazygames.com/game/survivors-of-nightfall-online-doo
 https://www.crazygames.com/game/sushi-break-dash
 https://www.crazygames.com/game/sushi-drop
 https://www.crazygames.com/game/sushi-factory
