@@ -90,7 +90,6 @@ https://poki.com/en/g/battleships-armada
 https://poki.com/en/g/beach-boxing-simulator
 https://poki.com/en/g/bearsus
 https://poki.com/en/g/beast-barber
-https://poki.com/en/g/beat-builder
 https://poki.com/en/g/beauty-salon
 https://poki.com/en/g/beauty-superstar
 https://poki.com/en/g/become-a-dentist
@@ -114,6 +113,7 @@ https://poki.com/en/g/block-sandbox
 https://poki.com/en/g/block-spin
 https://poki.com/en/g/block-the-pig
 https://poki.com/en/g/blockheads
+https://poki.com/en/g/blocklifeio
 https://poki.com/en/g/blockpost
 https://poki.com/en/g/blockpost-2-0
 https://poki.com/en/g/blockpost-legacy
@@ -1383,7 +1383,6 @@ https://poki.com/en/g/the-final-earth-2
 https://poki.com/en/g/the-impossible-quiz
 https://poki.com/en/g/the-impossible-quiz-2
 https://poki.com/en/g/the-impossible-quizmas
-https://poki.com/en/g/the-last-living
 https://poki.com/en/g/the-pillar
 https://poki.com/en/g/the-real-juggle
 https://poki.com/en/g/the-sniper-code
