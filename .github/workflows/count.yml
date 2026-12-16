@@ -134,6 +134,9 @@ jobs:
           # carries the day of the newest count: a new day's picture is then fetched afresh. (Only in the copy put up.)
           day=$(tail -n 1 data/new-games.csv | cut -d, -f1)
           sed -i "s|game-flood/share.png\"|game-flood/share.png?d=${day}\"|" site/index.html
+          # For search engines: the one page, changed on the day of the newest count. (Given to Google Search Console
+          # by hand; a robots.txt naming it would have to live at the root of nirdil.github.io, another repository.)
+          printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://nirdil.github.io/game-flood/</loc><lastmod>%s</lastmod><changefreq>daily</changefreq></url>\n</urlset>\n' "$day" > site/sitemap.xml
           cp -r data site/data
           rm -f site/data/seen-*.txt
           if git fetch --depth=1 origin lists; then git archive FETCH_HEAD | tar -x -C site/lists; fi
