@@ -969,11 +969,15 @@ function linesChart(box, rows, series, about) {
   const hair = make(svg, 'line', { y1: y1 - 6, y2: y0, stroke: 'var(--axis)', 'stroke-width': 1, visibility: 'hidden' });
   const dots = [], few = rows.length <= 31;             // with many days the dots would be a caterpillar: only the last one then
   for (const s of all) {
-    let d = '';
-    s.points.forEach((p, i) => {                        // (a day with an empty cell breaks the line there)
-      const joined = i && rows.indexOf(p.r) === rows.indexOf(s.points[i - 1].r) + 1;
-      d += (joined ? 'L' : 'M') + x(p.r.t).toFixed(1) + ' ' + y(p.v).toFixed(1);
+    let d = '', across = '';
+    s.points.forEach((p, i) => {                        // across a day with an empty cell the line goes on dashed
+      const at = x(p.r.t).toFixed(1) + ' ' + y(p.v).toFixed(1);
+      const before = s.points[i - 1];
+      if (before && rows.indexOf(p.r) === rows.indexOf(before.r) + 1) { d += 'L' + at; return; }
+      if (before) across += 'M' + x(before.r.t).toFixed(1) + ' ' + y(before.v).toFixed(1) + 'L' + at;
+      d += 'M' + at;
     });
+    if (across) make(svg, 'path', { d: across, fill: 'none', stroke: s.color, 'stroke-width': 2, 'stroke-dasharray': '2 6', 'stroke-linecap': 'round', opacity: .75 });
     make(svg, 'path', { d, fill: 'none', stroke: s.color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
     s.points.forEach((p, i) => {
       const end = i === s.points.length - 1;
