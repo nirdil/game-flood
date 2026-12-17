@@ -1401,6 +1401,7 @@ https://www.crazygames.com/game/egg-folks-multiplayer
 https://www.crazygames.com/game/egg-o-matic-factory-tycoon
 https://www.crazygames.com/game/eggcavation
 https://www.crazygames.com/game/eggy-car
+https://www.crazygames.com/game/eight-billion-gifts
 https://www.crazygames.com/game/eko-elemental-knock-out
 https://www.crazygames.com/game/el-dorado-lite
 https://www.crazygames.com/game/eldritch-mob
@@ -1594,6 +1595,7 @@ https://www.crazygames.com/game/fighter-legends-duo
 https://www.crazygames.com/game/fill-the-fridge
 https://www.crazygames.com/game/fill-the-gap
 https://www.crazygames.com/game/final-barricade
+https://www.crazygames.com/game/final-checkpoint-kpv
 https://www.crazygames.com/game/final-drop
 https://www.crazygames.com/game/find-bird
 https://www.crazygames.com/game/find-brainrot
@@ -2001,6 +2003,7 @@ https://www.crazygames.com/game/heavy-duty-vehicle-zone
 https://www.crazygames.com/game/hedgies
 https://www.crazygames.com/game/heist-hop
 https://www.crazygames.com/game/heli-military-base
+https://www.crazygames.com/game/helicopter-flight-pilot-simulator
 https://www.crazygames.com/game/helicopter-flight-simulator
 https://www.crazygames.com/game/helicopter-shooting-zombie-3d
 https://www.crazygames.com/game/helix-jump
@@ -2394,7 +2397,6 @@ https://www.crazygames.com/game/king-and-socery
 https://www.crazygames.com/game/king-io-world-war
 https://www.crazygames.com/game/king-of-cash-idle-business-sim
 https://www.crazygames.com/game/king-of-spin
-https://www.crazygames.com/game/king-s-landing---arcade-idle
 https://www.crazygames.com/game/king-survivors
 https://www.crazygames.com/game/kingdom-of-pixels
 https://www.crazygames.com/game/kingdom-rush
@@ -3103,6 +3105,7 @@ https://www.crazygames.com/game/nova-town
 https://www.crazygames.com/game/nubik-vs-herobrin-s-army
 https://www.crazygames.com/game/nuclear-day
 https://www.crazygames.com/game/nugget-royale
+https://www.crazygames.com/game/nuke-boss
 https://www.crazygames.com/game/nuke-evolution
 https://www.crazygames.com/game/nullify
 https://www.crazygames.com/game/number-blast-2048
@@ -3476,10 +3479,12 @@ https://www.crazygames.com/game/pop-it-duel
 https://www.crazygames.com/game/pop-jewels
 https://www.crazygames.com/game/pop-match-3d
 https://www.crazygames.com/game/pop-the-bubble
+https://www.crazygames.com/game/pop-the-jelly-islands
 https://www.crazygames.com/game/popcorn-chef-2
 https://www.crazygames.com/game/popcorn-empire-simulator
 https://www.crazygames.com/game/popcorn-palace-cinema-tycoon-dxm
 https://www.crazygames.com/game/popit-vs-spinner
+https://www.crazygames.com/game/popstar-dress-up
 https://www.crazygames.com/game/portal-2d
 https://www.crazygames.com/game/portal-escape
 https://www.crazygames.com/game/portal-of-doom-undead-rising
@@ -3488,6 +3493,7 @@ https://www.crazygames.com/game/potato-peeler-tycoon
 https://www.crazygames.com/game/potion-merge
 https://www.crazygames.com/game/pottery-master
 https://www.crazygames.com/game/pouring-puzzle
+https://www.crazygames.com/game/powder-lab-sandbox
 https://www.crazygames.com/game/power-badminton
 https://www.crazygames.com/game/power-blocks
 https://www.crazygames.com/game/power-wash-and-restoration-inc-jjl
@@ -3616,6 +3622,7 @@ https://www.crazygames.com/game/ranch-adventures
 https://www.crazygames.com/game/random-cards-tower-defense
 https://www.crazygames.com/game/random-wars
 https://www.crazygames.com/game/rare-pets-fki
+https://www.crazygames.com/game/rarest-wins-lpa
 https://www.crazygames.com/game/rat-s-house---nonogram
 https://www.crazygames.com/game/rat-sniper
 https://www.crazygames.com/game/rat-with-a-gun-xje
@@ -3657,7 +3664,6 @@ https://www.crazygames.com/game/red-stickman-vs-monster-school-2
 https://www.crazygames.com/game/redcoats-io-rcr
 https://www.crazygames.com/game/redline-idle-front
 https://www.crazygames.com/game/reel-quest
-https://www.crazygames.com/game/reel-rich-idle-fishing
 https://www.crazygames.com/game/relic-splatter
 https://www.crazygames.com/game/rental-life-tenant-stories-vpe
 https://www.crazygames.com/game/reply-run
@@ -3693,6 +3699,7 @@ https://www.crazygames.com/game/ringo-starfish
 https://www.crazygames.com/game/rio-rex
 https://www.crazygames.com/game/riot-assassin
 https://www.crazygames.com/game/riot-escape
+https://www.crazygames.com/game/rise-of-spider-king
 https://www.crazygames.com/game/rise-of-the-blobs-ehk
 https://www.crazygames.com/game/risehero
 https://www.crazygames.com/game/rising-star
@@ -4509,6 +4516,7 @@ https://www.crazygames.com/game/the-secret-service-zvf
 https://www.crazygames.com/game/the-spear-stickman
 https://www.crazygames.com/game/the-superman-theme-is-aliens
 https://www.crazygames.com/game/the-unfair-platformer
+https://www.crazygames.com/game/the-useless-game-eww
 https://www.crazygames.com/game/the-visit
 https://www.crazygames.com/game/the-visitor
 https://www.crazygames.com/game/the-waitress
