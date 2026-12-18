@@ -190,28 +190,31 @@
       <div class="chart" id="steam-months"></div>
     </section>
 
-    <details class="fold" id="more">
-      <summary>More numbers</summary>
-      <div id="steam-more">
-        <h3>Steam, year by year</h3>
+    <div id="steam-more">
+      <section>
+        <h2>Steam, year by year</h2>
         <div class="tiles" id="steam-years"></div>
-        <h3>Steam, day by day</h3>
-        <p class="note">The last 90 days. Few games come out at weekends.</p>
+      </section>
+      <section>
+        <h2>Steam, day by day</h2>
+        <p>The last 90 days. Few games come out at weekends.</p>
         <div class="chart" id="steam-days"></div>
-      </div>
-      <div id="itch">
-        <h3>itch.io, day by day</h3>
-        <p>New games on itch.io in the 24 hours before each daily count. itch.io keeps no history that can be read, so these lines start on <span id="began"></span>, the day the counting began, and grow by one point a day.</p>
-        <div class="legend" id="itch-legend"></div>
-        <div class="chart" id="itch-days"></div>
-        <div class="tiles" id="itch-tiles"></div>
-      </div>
-      <div id="others">
-        <h3>Other places</h3>
-        <p>Two big sites for browser games, and the two phone stores. The phone stores' numbers are for <b>all apps, not only games</b>, and are 42matters' statistics (<a href="https://42matters.com/google-play-statistics-and-trends">Google Play</a>, <a href="https://42matters.com/ios-apple-app-store-statistics-and-trends">App Store</a>), copied from their public pages.</p>
-        <div class="tiles" id="other-tiles"></div>
-      </div>
-    </details>
+      </section>
+    </div>
+
+    <section id="itch">
+      <h2>itch.io, day by day</h2>
+      <p>New games on itch.io in the 24 hours before each daily count. itch.io keeps no history that can be read, so these lines start on <span id="began"></span>, the day the counting began, and grow by one point a day.</p>
+      <div class="legend" id="itch-legend"></div>
+      <div class="chart" id="itch-days"></div>
+      <div class="tiles" id="itch-tiles"></div>
+    </section>
+
+    <section id="others">
+      <h2>Other places</h2>
+      <p>Two big sites for browser games, and the two phone stores. The phone stores' numbers are for <b>all apps, not only games</b>, and are 42matters' statistics (<a href="https://42matters.com/google-play-statistics-and-trends">Google Play</a>, <a href="https://42matters.com/ios-apple-app-store-statistics-and-trends">App Store</a>), copied from their public pages.</p>
+      <div class="tiles" id="other-tiles"></div>
+    </section>
 
     <details class="fold" id="how">
       <summary>How this is counted</summary>
@@ -1089,7 +1092,6 @@ if (location.protocol === 'file:') {
       clearTimeout(wait);
       wait = setTimeout(again, 150);
     });
-    $('more').addEventListener('toggle', () => { if ($('more').open) again(); });     // (folded away, a chart has no width to fit)
 
     // New games are listed every half hour, and the numbers are counted once a day. Look for both every few minutes:
     // new games are drawn in as they are, without loading the page again; a new count loads the page again.
