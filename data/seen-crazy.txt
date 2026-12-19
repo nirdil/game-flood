@@ -205,6 +205,7 @@ https://www.crazygames.com/game/ashline-racing-born-to-burn-tmr
 https://www.crazygames.com/game/asmr-beauty-care
 https://www.crazygames.com/game/asmr-christmas-makeover
 https://www.crazygames.com/game/asmr-halloween-makeover
+https://www.crazygames.com/game/asmr-pc-building-repair
 https://www.crazygames.com/game/asmr-relaxing-mini-games
 https://www.crazygames.com/game/asphalt-rush
 https://www.crazygames.com/game/assassin-hero-infinity-blade
@@ -329,6 +330,7 @@ https://www.crazygames.com/game/battlechonk-hig
 https://www.crazygames.com/game/battlecruisers
 https://www.crazygames.com/game/battledudes-io
 https://www.crazygames.com/game/battleship
+https://www.crazygames.com/game/battleship-coolgames
 https://www.crazygames.com/game/battletabs
 https://www.crazygames.com/game/beach-ball
 https://www.crazygames.com/game/beach-business-jla
@@ -1201,7 +1203,6 @@ https://www.crazygames.com/game/detective-iq-brain-games-ekr
 https://www.crazygames.com/game/detective-loupe
 https://www.crazygames.com/game/devil-s-road
 https://www.crazygames.com/game/diamant-match-3-sky-story
-https://www.crazygames.com/game/diamond-drawing-by-numbers
 https://www.crazygames.com/game/diamond-dungeon---match-3
 https://www.crazygames.com/game/diamond-rush-2
 https://www.crazygames.com/game/dice-merge-3d
@@ -1663,6 +1664,7 @@ https://www.crazygames.com/game/fleeing-the-complex
 https://www.crazygames.com/game/fleet-battle
 https://www.crazygames.com/game/flip-bottle
 https://www.crazygames.com/game/flip-merge-throw
+https://www.crazygames.com/game/flip-pickaxe
 https://www.crazygames.com/game/flip-the-box
 https://www.crazygames.com/game/flipped-chain-dunk
 https://www.crazygames.com/game/float-for-brainrots
@@ -1704,6 +1706,7 @@ https://www.crazygames.com/game/forest-spirit-farm-fight
 https://www.crazygames.com/game/forge-and-fortune
 https://www.crazygames.com/game/forge-heat-glow
 https://www.crazygames.com/game/forge-of-gods
+https://www.crazygames.com/game/forge-smash
 https://www.crazygames.com/game/forgotten-treasure-2---match-3
 https://www.crazygames.com/game/formula-racing-championship
 https://www.crazygames.com/game/fortress-front-znc
@@ -1790,6 +1793,7 @@ https://www.crazygames.com/game/garden-tile
 https://www.crazygames.com/game/gas-monsters
 https://www.crazygames.com/game/gas-station---stick-simulator
 https://www.crazygames.com/game/gas-station-3d
+https://www.crazygames.com/game/gas-station-67
 https://www.crazygames.com/game/gas-station-dcp
 https://www.crazygames.com/game/gas-station-ooe
 https://www.crazygames.com/game/gaz-to-the-moon
@@ -1953,6 +1957,7 @@ https://www.crazygames.com/game/gym-boss
 https://www.crazygames.com/game/gym-simulator-2024
 https://www.crazygames.com/game/gyroblade
 https://www.crazygames.com/game/hacking-hero-hacker-clicker
+https://www.crazygames.com/game/hair-studio-salon-makeover
 https://www.crazygames.com/game/hair-stylist-live
 https://www.crazygames.com/game/halloween-chainsaw-massacre
 https://www.crazygames.com/game/halloween-makeup-trends
@@ -3392,6 +3397,7 @@ https://www.crazygames.com/game/pixel-blast
 https://www.crazygames.com/game/pixel-combat-zombies-strike
 https://www.crazygames.com/game/pixel-cup-26
 https://www.crazygames.com/game/pixel-force
+https://www.crazygames.com/game/pixel-front-3d-oyw
 https://www.crazygames.com/game/pixel-gun-3d
 https://www.crazygames.com/game/pixel-hero-warfare
 https://www.crazygames.com/game/pixel-jam-bus-puzzle
@@ -4271,6 +4277,7 @@ https://www.crazygames.com/game/stone-skipper-idle-waters
 https://www.crazygames.com/game/stop-time-next-vs-eggs
 https://www.crazygames.com/game/store-manager
 https://www.crazygames.com/game/storm-breach
+https://www.crazygames.com/game/stormcoil
 https://www.crazygames.com/game/stormy-kicker
 https://www.crazygames.com/game/strange-cats
 https://www.crazygames.com/game/strange-mazes
@@ -4307,6 +4314,7 @@ https://www.crazygames.com/game/sudoku-block-puzzle
 https://www.crazygames.com/game/sudoku-classic-killer
 https://www.crazygames.com/game/sudoku-szc
 https://www.crazygames.com/game/suez-canal-training-simulator
+https://www.crazygames.com/game/sugar-empire-ant-colony
 https://www.crazygames.com/game/sugar-heroes
 https://www.crazygames.com/game/sugar-rush
 https://www.crazygames.com/game/summer-aesthetics
@@ -4611,6 +4619,7 @@ https://www.crazygames.com/game/top-clash
 https://www.crazygames.com/game/top-pizza
 https://www.crazygames.com/game/torch-survivors-hos
 https://www.crazygames.com/game/tornado-madness
+https://www.crazygames.com/game/tornado-tycoon-ocx
 https://www.crazygames.com/game/toss-tame-hvk
 https://www.crazygames.com/game/toss-the-turtle
 https://www.crazygames.com/game/tot-or-trivia
