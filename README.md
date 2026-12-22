@@ -45,4 +45,4 @@ Everyone can make a game now. This counts how many do, every day.
 
 Then open http://127.0.0.1:8000 . To count once by hand: `python count.py`. To list the new games once: `python games.py` (it writes into `lists/`, which the page reads).
 
-From the makers of [Oinkwell](https://mishmishgames.itch.io/oinkwell).
+From the makers of [Oinkwell](https://www.crazygames.com/game/oinkwell).
