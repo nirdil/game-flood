@@ -362,23 +362,31 @@ function tile(parent, what, n, more, trail, color) {
 const trail = (rows, name) => rows.map(r => ({ t: r.t, v: r[name] }));
 
 // ---- the big number, and the day replayed as squares ----
-function today(rows, lists) {
-  const itch = newest(rows, 'all_day'), steam = newest(rows, 'steam_day');
+function partsOf(itch, steam) {                        // what the big number adds up: itch.io (browser and other games) and Steam
   const parts = [];
   if (itch && itch.web_day != null && itch.web_day <= itch.all_day) {
     parts.push({ name: 'itch.io, browser games', n: itch.web_day, color: COLOR.web });
     parts.push({ name: 'itch.io, other games', n: itch.all_day - itch.web_day, color: COLOR.all });
-  } else if (itch) parts.push({ name: 'itch.io', n: itch.all_day, color: COLOR.all });
-  if (steam) parts.push({ name: 'Steam', n: steam.steam_day, color: COLOR.steam });
-  const total = parts.reduce((sum, p) => sum + p.n, 0);
-  if (!total) { $('today').hidden = true; return 0; }
+  } else if (itch && itch.all_day != null) parts.push({ name: 'itch.io', n: itch.all_day, color: COLOR.all });
+  if (steam && steam.steam_day != null) parts.push({ name: 'Steam', n: steam.steam_day, color: COLOR.steam });
+  return parts;
+}
+function headline(itch, steam, total) {                // the big number, "one every … seconds", and where it comes from
   countUp($('big'), total);
   const every = 86400 / total;
   $('rate').textContent = 'About one every ' + (every >= 90 ? Math.round(every / 60) + ' minutes' : Math.round(every) + ' seconds') + '.';
   $('parts').textContent = [
-    itch && 'itch.io: ' + nice(itch.all_day) + ' in the 24 hours to ' + day(itch.t) + ', ' + clock(itch.t) + ' UTC',
-    steam && 'Steam: ' + nice(steam.steam_day) + ' on ' + day(when(steam.date) - DAY),
+    itch && itch.all_day != null && 'itch.io: ' + nice(itch.all_day) + ' in the 24 hours to ' + day(itch.t) + ', ' + clock(itch.t) + ' UTC',
+    steam && steam.steam_day != null && 'Steam: ' + nice(steam.steam_day) + ' on ' + day(when(steam.date) - DAY),
   ].filter(Boolean).join('.  ') + '.';
+  return every;
+}
+function today(rows, lists) {
+  const itch = newest(rows, 'all_day'), steam = newest(rows, 'steam_day');
+  const parts = partsOf(itch, steam);
+  const total = parts.reduce((sum, p) => sum + p.n, 0);
+  if (!total) { $('today').hidden = true; return 0; }
+  const every = headline(itch, steam, total);
 
   // "since you opened this page": the same rate, running on your clock
   const opened = Date.now(), since = $('since');
@@ -392,7 +400,7 @@ function today(rows, lists) {
     if (!STILL) { n.classList.remove('ping'); void n.offsetWidth; n.classList.add('ping'); }
   }, 500);
 
-  if (lists && lists.games.length) gameDays(lists, total);
+  if (lists && lists.games.length) gameDays(lists, total, rows);
   else { legend(parts); field($('field'), parts, total, (itch || steam).t); }
   return total;
 }
@@ -486,11 +494,14 @@ function readLists() {                                 // { read, from, first_re
 }
 
 let VIEW = 'last';                                     // what the squares show: the last 24 hours, or one day
-function gameDays(lists, counted) {                    // the last 24 hours, and a button for each day that is kept ("counted": the big number)
+// The squares of the last 24 hours, and a button for each day's count that the lists reach back to. A day's button
+// shows the same 24 hours that its count covers (to the minute of the count), so the big number, the squares and the
+// day's point in the itch.io chart are about the same games. ("counted": the big number of the newest count.)
+function gameDays(lists, counted, rows) {
   const read = lists.read * 1000, began = (lists.from || 0) * 1000, firstRead = (lists.first_read || 0) * 1000;
   const bar = $('field-days');
   bar.textContent = '';                                // (this runs again whenever newer lists arrive)
-  const show = (games, from, to, button, whole) => {
+  const show = (games, from, to, button, whole, counted) => {
     VIEW = whole ? 'last' : 'day';
     for (const b of bar.children) if (b.id !== 'as-picture') b.setAttribute('aria-pressed', b === button);
     games = games.filter(g => g && g.n && g.t * 1000 >= from && g.t * 1000 <= to).sort((a, b) => a.t - b.t);
@@ -498,7 +509,7 @@ function gameDays(lists, counted) {                    // the last 24 hours, and
     redrawLegend = () => legend(KINDS.map((k, i) => ({ name: k.name, color: hue(i, PICTURE), n: counts[i] })).filter(p => p.n));
     redrawLegend();
     // fewer squares than the count: say so, and why
-    const short = whole && games.length < counted * .95 ? ' Showing ' + nice(games.length) + ' of about ' + nice(counted)
+    const short = games.length < counted * .95 ? ' Showing ' + nice(games.length) + ' of about ' + nice(counted)
       + (began > from ? ' so far: the list began on ' + day(began) + ' at ' + clock(began) + ' UTC.' : ': the rest came faster than the page could read.') : '';
     $('field-note').textContent = 'Each square is a real game. Point at one to see it, click to open it.' + short;
     const note = [];
@@ -508,20 +519,23 @@ function gameDays(lists, counted) {                    // the last 24 hours, and
     $('field-more').textContent = note.join(' ');
     gameField($('field'), games, Math.max(from, began), to);
   };
+  const itch = newest(rows, 'all_day'), steam = newest(rows, 'steam_day');
   const last = make(bar, 'button', { type: 'button' }, 'last 24 hours');
-  last.addEventListener('click', () => show(lists.games, read - DAY, read, last, true));
-  if (lists.days.length > 1) {
-    bar.hidden = false;
-    for (const d of lists.days.slice().reverse()) {
-      const button = make(bar, 'button', { type: 'button' }, day(when(d.day)));
-      button.addEventListener('click', () => get('lists/' + d.day + '.json').then(JSON.parse)
-        .then(f => show(f.games || [], when(d.day), Math.min(when(d.day) + DAY, read), button)).catch(() => {}));
-    }
+  last.addEventListener('click', () => { headline(itch, steam, counted); show(lists.games, read - DAY, read, last, true, counted); });
+  const kept = new Set(lists.days.map(d => d.day)), date = t => new Date(t).toISOString().slice(0, 10);
+  const whole = r => kept.has(date(r.t - DAY)) && kept.has(date(r.t)) && r.t - DAY >= began;   // (the lists hold all its 24 hours)
+  const counts = perDay(rows).filter(r => r.all_day != null && whole(r)).reverse();
+  for (const r of counts) {
+    const total = partsOf(r, r).reduce((sum, p) => sum + p.n, 0);
+    const files = [...new Set([date(r.t - DAY), date(r.t)])];
+    const button = make(bar, 'button', { type: 'button' }, day(r.t));
+    button.addEventListener('click', () => Promise.all(files.map(d => get('lists/' + d + '.json').then(JSON.parse).then(f => f.games || [])))
+      .then(parts => { headline(r, r, total); show([].concat(...parts), r.t - DAY, r.t, button, false, total); }).catch(() => {}));
   }
   bar.hidden = false;
   const picture = make(bar, 'button', { type: 'button', id: 'as-picture', 'aria-pressed': PICTURE }, 'as a picture');
   picture.addEventListener('click', () => { PICTURE = !PICTURE; picture.setAttribute('aria-pressed', PICTURE); turnPicture(); redrawLegend(); if (PICTURE) tell('picture-on'); });
-  show(lists.games, read - DAY, read, last, true);
+  show(lists.games, read - DAY, read, last, true, counted);
 }
 
 // ---- the squares as a picture: the same games, moved so that their colours draw Oinkwell's pig ----
@@ -1107,7 +1121,7 @@ if (location.protocol === 'file:') {
             if (!fresh || !fresh.games.length) return;
             lists = fresh;
             status(rows, lists);
-            gameDays(lists, counted);
+            gameDays(lists, counted, rows);
           });
         });
       }).catch(() => {});
