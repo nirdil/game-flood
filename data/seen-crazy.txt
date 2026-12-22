@@ -476,6 +476,7 @@ https://www.crazygames.com/game/bloxorz
 https://www.crazygames.com/game/blue
 https://www.crazygames.com/game/bmg-ragdoll-playground
 https://www.crazygames.com/game/boat-attack
+https://www.crazygames.com/game/boat-rush-zvp
 https://www.crazygames.com/game/boba-shop-kck
 https://www.crazygames.com/game/bobb-s-world
 https://www.crazygames.com/game/bobr-turbo-craft-cars-oxs
@@ -1064,6 +1065,7 @@ https://www.crazygames.com/game/crossword-connect
 https://www.crazygames.com/game/crowd-lumberjack-stickman
 https://www.crazygames.com/game/crown-cannon
 https://www.crazygames.com/game/crown-city
+https://www.crazygames.com/game/crownforge-defender
 https://www.crazygames.com/game/cruel-fable-zsm
 https://www.crazygames.com/game/crusher-block-jwd
 https://www.crazygames.com/game/crusher-clicker
@@ -1110,6 +1112,7 @@ https://www.crazygames.com/game/cut-in-half
 https://www.crazygames.com/game/cut-in-half-please
 https://www.crazygames.com/game/cut-the-rope-2-lav
 https://www.crazygames.com/game/cut-the-rope-ebx
+https://www.crazygames.com/game/cut-the-rope-magic-aan
 https://www.crazygames.com/game/cut-the-rope-time-travel-mgu
 https://www.crazygames.com/game/cute-army-a-cat-story
 https://www.crazygames.com/game/cute-cats-match-dwy
@@ -1806,6 +1809,7 @@ https://www.crazygames.com/game/gangsters
 https://www.crazygames.com/game/gangsters-squad
 https://www.crazygames.com/game/gap-run
 https://www.crazygames.com/game/garage-parking
+https://www.crazygames.com/game/garage-tycoon-lqx
 https://www.crazygames.com/game/garden-idle
 https://www.crazygames.com/game/garden-slide
 https://www.crazygames.com/game/garden-tile
@@ -2032,6 +2036,7 @@ https://www.crazygames.com/game/heatfield
 https://www.crazygames.com/game/heatline
 https://www.crazygames.com/game/heavy-contact
 https://www.crazygames.com/game/heavy-duty-vehicle-zone
+https://www.crazygames.com/game/heavy-seas
 https://www.crazygames.com/game/hedgies
 https://www.crazygames.com/game/heist-hop
 https://www.crazygames.com/game/heli-military-base
@@ -2756,6 +2761,7 @@ https://www.crazygames.com/game/medieval-battle-2p
 https://www.crazygames.com/game/medieval-escape
 https://www.crazygames.com/game/meeland-io
 https://www.crazygames.com/game/meerkat-miner
+https://www.crazygames.com/game/mega-dragon-evolution
 https://www.crazygames.com/game/mega-droid-afu
 https://www.crazygames.com/game/mega-factory
 https://www.crazygames.com/game/mega-fall-ragdoll-simulator
@@ -3011,6 +3017,7 @@ https://www.crazygames.com/game/multiplayer-quick-tag
 https://www.crazygames.com/game/munch-mob-hxk
 https://www.crazygames.com/game/murder-mafia
 https://www.crazygames.com/game/murderer
+https://www.crazygames.com/game/muscle-car-madness-hks
 https://www.crazygames.com/game/muscle-gun-io
 https://www.crazygames.com/game/muscle-shift
 https://www.crazygames.com/game/muscle-titans-mfn
@@ -3295,6 +3302,7 @@ https://www.crazygames.com/game/orecrusher
 https://www.crazygames.com/game/orecrusher-2
 https://www.crazygames.com/game/our-bingo
 https://www.crazygames.com/game/outlets-rush
+https://www.crazygames.com/game/outpost-d-c-zombie-idle-aae
 https://www.crazygames.com/game/outpost-z-ckc
 https://www.crazygames.com/game/overgrown-yard-makeover
 https://www.crazygames.com/game/overrun-xhd
@@ -3834,6 +3842,7 @@ https://www.crazygames.com/game/runic-curse
 https://www.crazygames.com/game/runic-rampage
 https://www.crazygames.com/game/rush-hour-cafe
 https://www.crazygames.com/game/rush-hour-owq
+https://www.crazygames.com/game/rush-to-ride---car-simulator
 https://www.crazygames.com/game/russian-car-driver-zil-130
 https://www.crazygames.com/game/russian-checkers-free
 https://www.crazygames.com/game/russian-delivery-club-baikal
@@ -4039,6 +4048,7 @@ https://www.crazygames.com/game/slipper-to-starship
 https://www.crazygames.com/game/slithercraft-io
 https://www.crazygames.com/game/slop-drift
 https://www.crazygames.com/game/slope-car
+https://www.crazygames.com/game/slosh
 https://www.crazygames.com/game/slowmo-sniper
 https://www.crazygames.com/game/slurp
 https://www.crazygames.com/game/smarty-bubbles
