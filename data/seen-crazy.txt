@@ -134,6 +134,7 @@ https://www.crazygames.com/game/amazing-word-twist
 https://www.crazygames.com/game/amber-s-airline---high-hopes
 https://www.crazygames.com/game/american-truck-driver
 https://www.crazygames.com/game/amulet-knight-ydu
+https://www.crazygames.com/game/ancientcontractor
 https://www.crazygames.com/game/and-again
 https://www.crazygames.com/game/angels-pact-reversal-world-kps
 https://www.crazygames.com/game/anger-foot-3d
@@ -1445,6 +1446,7 @@ https://www.crazygames.com/game/embercry
 https://www.crazygames.com/game/emberquest-io
 https://www.crazygames.com/game/emberwars-io
 https://www.crazygames.com/game/emerald-and-amber
+https://www.crazygames.com/game/emergency-call-rescue-qac
 https://www.crazygames.com/game/emerland-solitaire-card-game
 https://www.crazygames.com/game/emerland-solitaire-endless-journey
 https://www.crazygames.com/game/emily-s-hotel-solitaire
@@ -1810,6 +1812,7 @@ https://www.crazygames.com/game/gangsters-squad
 https://www.crazygames.com/game/gap-run
 https://www.crazygames.com/game/garage-parking
 https://www.crazygames.com/game/garage-tycoon-lqx
+https://www.crazygames.com/game/garden-glow-up
 https://www.crazygames.com/game/garden-idle
 https://www.crazygames.com/game/garden-slide
 https://www.crazygames.com/game/garden-tile
@@ -1924,6 +1927,7 @@ https://www.crazygames.com/game/grand-escape-prison
 https://www.crazygames.com/game/grand-stunt-auto
 https://www.crazygames.com/game/grand-stunt-auto-2
 https://www.crazygames.com/game/grand-survival-cfk
+https://www.crazygames.com/game/grand-trade-miami
 https://www.crazygames.com/game/grand-vegas-police-simulator
 https://www.crazygames.com/game/grandfather-road-chase-realistic-shooter
 https://www.crazygames.com/game/grapple-rush-ynv
@@ -2116,6 +2120,7 @@ https://www.crazygames.com/game/home-makeover-cleaning-game
 https://www.crazygames.com/game/home-pin-2-fpx
 https://www.crazygames.com/game/home-run-superstars
 https://www.crazygames.com/game/homesteads-dream-farm-fkk
+https://www.crazygames.com/game/honey-colony
 https://www.crazygames.com/game/honeyworks
 https://www.crazygames.com/game/honk
 https://www.crazygames.com/game/hook-arena
@@ -3287,6 +3292,7 @@ https://www.crazygames.com/game/oops-delivery
 https://www.crazygames.com/game/open-100-doors
 https://www.crazygames.com/game/open-floor-plan
 https://www.crazygames.com/game/open-house
+https://www.crazygames.com/game/open-world-car-theft-simulator
 https://www.crazygames.com/game/openfront-gsw
 https://www.crazygames.com/game/openguessr
 https://www.crazygames.com/game/operation-desert-road-kck
@@ -3893,6 +3899,7 @@ https://www.crazygames.com/game/schoolboy-escape-runaway
 https://www.crazygames.com/game/scia
 https://www.crazygames.com/game/scope-showdown
 https://www.crazygames.com/game/scoring-champion
+https://www.crazygames.com/game/scrap-baron-ivr
 https://www.crazygames.com/game/scrap-wild-mfd
 https://www.crazygames.com/game/scratch-a-cat
 https://www.crazygames.com/game/scratch-card-kingdom-ufr
@@ -3900,6 +3907,7 @@ https://www.crazygames.com/game/screamals
 https://www.crazygames.com/game/screw-match-three
 https://www.crazygames.com/game/screw-out-bolts-and-nuts
 https://www.crazygames.com/game/screw-sort---fix-match-puzzle
+https://www.crazygames.com/game/screwtopia-fqn
 https://www.crazygames.com/game/scribble-road
 https://www.crazygames.com/game/scrub-shift
 https://www.crazygames.com/game/sculpture-collector
@@ -4638,6 +4646,7 @@ https://www.crazygames.com/game/time-control
 https://www.crazygames.com/game/time-shooter
 https://www.crazygames.com/game/time-shooter-2
 https://www.crazygames.com/game/time-shooter-3-swat
+https://www.crazygames.com/game/time-shooter-4
 https://www.crazygames.com/game/time-to-mine---idle-tycoon
 https://www.crazygames.com/game/time-to-park
 https://www.crazygames.com/game/timewarriors
@@ -4802,7 +4811,6 @@ https://www.crazygames.com/game/unmatched-basketball
 https://www.crazygames.com/game/unmatched-ego---soccer-action
 https://www.crazygames.com/game/unmatched-ego-2
 https://www.crazygames.com/game/uno-online
-https://www.crazygames.com/game/unochess-yvj
 https://www.crazygames.com/game/unpacking-room---dream-decor
 https://www.crazygames.com/game/unpuzzle-tap-away-puzzle-game
 https://www.crazygames.com/game/unscrambled
@@ -4918,6 +4926,7 @@ https://www.crazygames.com/game/while-we-sleep-slendrina-is-here
 https://www.crazygames.com/game/who-dies-last
 https://www.crazygames.com/game/whooo
 https://www.crazygames.com/game/whopper-clicker
+https://www.crazygames.com/game/why-shoot
 https://www.crazygames.com/game/wild-animal-zoo-city-simulator
 https://www.crazygames.com/game/wild-archer-castle-defense
 https://www.crazygames.com/game/wild-castle-td-grow-empire
