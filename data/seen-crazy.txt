@@ -193,6 +193,7 @@ https://www.crazygames.com/game/armored-robot
 https://www.crazygames.com/game/army-base-of-america
 https://www.crazygames.com/game/army-battalion-zombie-defense-fao
 https://www.crazygames.com/game/army-general-battle-tank-strategy
+https://www.crazygames.com/game/army-hero-city-strike
 https://www.crazygames.com/game/army-of-silverite
 https://www.crazygames.com/game/army-warfare
 https://www.crazygames.com/game/arrow-slide-puzzle
@@ -798,6 +799,7 @@ https://www.crazygames.com/game/chess-free
 https://www.crazygames.com/game/chess-master
 https://www.crazygames.com/game/chess-nations
 https://www.crazygames.com/game/chess-online-multiplayer-game
+https://www.crazygames.com/game/chess-pawnbound
 https://www.crazygames.com/game/chess-wars
 https://www.crazygames.com/game/chessformer
 https://www.crazygames.com/game/chest-captain-idle-rpg
@@ -1338,7 +1340,6 @@ https://www.crazygames.com/game/draw-tattoo
 https://www.crazygames.com/game/draw-to-smash
 https://www.crazygames.com/game/dream-animal-hair-salon
 https://www.crazygames.com/game/dream-cake-designer
-https://www.crazygames.com/game/dream-hospital-tycoon-doctor
 https://www.crazygames.com/game/dreamspace
 https://www.crazygames.com/game/dress-to-impress-new-year-s-party
 https://www.crazygames.com/game/dress-up---games-for-girls
@@ -1905,6 +1906,7 @@ https://www.crazygames.com/game/golf-maze-ous
 https://www.crazygames.com/game/golf-orbit
 https://www.crazygames.com/game/golf-solitaire
 https://www.crazygames.com/game/gomu-goman
+https://www.crazygames.com/game/goo-gold
 https://www.crazygames.com/game/goo-odyssey
 https://www.crazygames.com/game/goober-dash
 https://www.crazygames.com/game/goober-royale
@@ -2316,6 +2318,7 @@ https://www.crazygames.com/game/ink-shop-dress-tattoo-games
 https://www.crazygames.com/game/inkblitz-omt
 https://www.crazygames.com/game/interior-designer-unpacking-house
 https://www.crazygames.com/game/international-cup-football-2026
+https://www.crazygames.com/game/international-robo-league-rrp
 https://www.crazygames.com/game/international-super-animal-soccer
 https://www.crazygames.com/game/internet-cafe-tycoon-vjb
 https://www.crazygames.com/game/internet-gaming-cafe-simulator
@@ -2938,10 +2941,12 @@ https://www.crazygames.com/game/money-maker-idle
 https://www.crazygames.com/game/money-mountain
 https://www.crazygames.com/game/money-ping-pong-stj
 https://www.crazygames.com/game/money-printer
+https://www.crazygames.com/game/money-titans-mio
 https://www.crazygames.com/game/money-tree-2-cash-grow-game
 https://www.crazygames.com/game/mono-move
 https://www.crazygames.com/game/monochrome-looks
 https://www.crazygames.com/game/monster-adventure
+https://www.crazygames.com/game/monster-annihilation
 https://www.crazygames.com/game/monster-battle
 https://www.crazygames.com/game/monster-box-bae
 https://www.crazygames.com/game/monster-breaker-idle
@@ -2966,6 +2971,7 @@ https://www.crazygames.com/game/monster-sanctuary
 https://www.crazygames.com/game/monster-school-3
 https://www.crazygames.com/game/monster-school-herobrine-siren-head
 https://www.crazygames.com/game/monster-shooter-apocalypse
+https://www.crazygames.com/game/monster-tower-clicker
 https://www.crazygames.com/game/monster-trainer-catching-game
 https://www.crazygames.com/game/monster-truck-arena
 https://www.crazygames.com/game/monster-truck-demolition-derby
@@ -3075,6 +3081,7 @@ https://www.crazygames.com/game/mystic-escape
 https://www.crazygames.com/game/mystic-hatch
 https://www.crazygames.com/game/mystical-blade
 https://www.crazygames.com/game/nail-art-asmr-manicure-salon
+https://www.crazygames.com/game/nail-beauty-salon
 https://www.crazygames.com/game/nana-to-the-moon
 https://www.crazygames.com/game/nano-racers
 https://www.crazygames.com/game/nations-royale
@@ -4012,6 +4019,7 @@ https://www.crazygames.com/game/sky-stunt-race
 https://www.crazygames.com/game/skyblock-survive-with-noob
 https://www.crazygames.com/game/skydom
 https://www.crazygames.com/game/skydom-reforged
+https://www.crazygames.com/game/skyedge-carrier-air-combat
 https://www.crazygames.com/game/skyfang-dragon-hunters
 https://www.crazygames.com/game/slap-and-run
 https://www.crazygames.com/game/slap-castle
@@ -4189,6 +4197,7 @@ https://www.crazygames.com/game/spiner-io
 https://www.crazygames.com/game/spirit-guardians
 https://www.crazygames.com/game/spirit-wars-2d
 https://www.crazygames.com/game/splash-sliders
+https://www.crazygames.com/game/splash-waterpark-kingdom-tycoon
 https://www.crazygames.com/game/splatmans
 https://www.crazygames.com/game/splotch
 https://www.crazygames.com/game/splotcho

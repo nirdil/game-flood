@@ -214,6 +214,7 @@ https://poki.com/en/g/cafe-merge
 https://poki.com/en/g/cafe-simulator
 https://poki.com/en/g/calamari
 https://poki.com/en/g/call-of-tanks
+https://poki.com/en/g/cannon-smash
 https://poki.com/en/g/cannon-strike
 https://poki.com/en/g/capitalist-bus-driver
 https://poki.com/en/g/captcha
@@ -728,6 +729,7 @@ https://poki.com/en/g/keyboard-warrior
 https://poki.com/en/g/kick-the-buddy
 https://poki.com/en/g/kigurumi-dress-up
 https://poki.com/en/g/killer-snake
+https://poki.com/en/g/king-of-crabs
 https://poki.com/en/g/king-of-mahjong
 https://poki.com/en/g/king-rugni
 https://poki.com/en/g/kingdom-heroes
@@ -1394,6 +1396,7 @@ https://poki.com/en/g/the-final-earth-2
 https://poki.com/en/g/the-impossible-quiz
 https://poki.com/en/g/the-impossible-quiz-2
 https://poki.com/en/g/the-impossible-quizmas
+https://poki.com/en/g/the-last-elevator
 https://poki.com/en/g/the-pillar
 https://poki.com/en/g/the-real-juggle
 https://poki.com/en/g/the-sniper-code
