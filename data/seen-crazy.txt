@@ -774,6 +774,7 @@ https://www.crazygames.com/game/cattosu-chonk-cat-merge-game
 https://www.crazygames.com/game/catty-s-fishing-day
 https://www.crazygames.com/game/cave-gems
 https://www.crazygames.com/game/caveman-life
+https://www.crazygames.com/game/caveman-spear-stone-age-adventure
 https://www.crazygames.com/game/cavern-clicker
 https://www.crazygames.com/game/cavern-from-the-fog
 https://www.crazygames.com/game/celestina-chapter-two
@@ -1194,6 +1195,7 @@ https://www.crazygames.com/game/defenders-of-the-realm-an-epic-war
 https://www.crazygames.com/game/defuse-the-bomb-3d
 https://www.crazygames.com/game/deja-vu-same-level
 https://www.crazygames.com/game/delivery-life-yfc
+https://www.crazygames.com/game/delve-quest
 https://www.crazygames.com/game/demolition-derby-2
 https://www.crazygames.com/game/demolition-derby-3
 https://www.crazygames.com/game/demolition-inc
@@ -1539,6 +1541,7 @@ https://www.crazygames.com/game/evolve
 https://www.crazygames.com/game/evowarsio
 https://www.crazygames.com/game/exhibit-of-sorrows
 https://www.crazygames.com/game/exo-observation
+https://www.crazygames.com/game/extreme-car-driving-simulator-gdw
 https://www.crazygames.com/game/extreme-drifter-yfn
 https://www.crazygames.com/game/extreme-makeover
 https://www.crazygames.com/game/extreme-makeover-harley-edition
@@ -1848,6 +1851,7 @@ https://www.crazygames.com/game/ghost-dorm
 https://www.crazygames.com/game/ghost-slurp
 https://www.crazygames.com/game/ghost-sniper
 https://www.crazygames.com/game/ghost-walker
+https://www.crazygames.com/game/giant-egg-idle
 https://www.crazygames.com/game/giant-rush
 https://www.crazygames.com/game/giant-salami-factory
 https://www.crazygames.com/game/giant-sushi
@@ -2820,6 +2824,7 @@ https://www.crazygames.com/game/merge-fight
 https://www.crazygames.com/game/merge-fruits
 https://www.crazygames.com/game/merge-galaxy
 https://www.crazygames.com/game/merge-haven-fzh
+https://www.crazygames.com/game/merge-heroes-lta
 https://www.crazygames.com/game/merge-home-mania
 https://www.crazygames.com/game/merge-hotel-dev
 https://www.crazygames.com/game/merge-idle-war
@@ -3398,6 +3403,7 @@ https://www.crazygames.com/game/pawggle
 https://www.crazygames.com/game/pawn-to-don-qbi
 https://www.crazygames.com/game/peckin-pixels
 https://www.crazygames.com/game/pegchinko
+https://www.crazygames.com/game/peloton-racing-tactical
 https://www.crazygames.com/game/pen-dig
 https://www.crazygames.com/game/penalty-clash-mdg
 https://www.crazygames.com/game/penalty-kick-wiz
@@ -3425,6 +3431,7 @@ https://www.crazygames.com/game/pew-pew-dose
 https://www.crazygames.com/game/piano-keyboard-escape-1-speed-obby
 https://www.crazygames.com/game/pickaxe-3d-idle-miner
 https://www.crazygames.com/game/pickaxe-crusher-idle
+https://www.crazygames.com/game/pickaxe-pirates-clicker-adventure
 https://www.crazygames.com/game/piece-of-cake-merge-and-bake
 https://www.crazygames.com/game/pikto-fun
 https://www.crazygames.com/game/piles-of-mahjong-jhb
@@ -3598,6 +3605,7 @@ https://www.crazygames.com/game/pulse-ball
 https://www.crazygames.com/game/pulseboard-qed
 https://www.crazygames.com/game/pumpkin-defense-merge-cannon
 https://www.crazygames.com/game/punch-max
+https://www.crazygames.com/game/punch-the-walls-rxh
 https://www.crazygames.com/game/punchers
 https://www.crazygames.com/game/punchy-race
 https://www.crazygames.com/game/pup-pals
@@ -3941,6 +3949,7 @@ https://www.crazygames.com/game/shadow-bullet
 https://www.crazygames.com/game/shadow-knights-kbg
 https://www.crazygames.com/game/shadow-ninja-revenge
 https://www.crazygames.com/game/shadow-survivors
+https://www.crazygames.com/game/shake-a-soda
 https://www.crazygames.com/game/shape-crusher
 https://www.crazygames.com/game/shape-shooter-2
 https://www.crazygames.com/game/shape-shooter-3
@@ -4169,6 +4178,7 @@ https://www.crazygames.com/game/space-survivors-bug-swarm
 https://www.crazygames.com/game/space-swarm
 https://www.crazygames.com/game/space-wars-battleground
 https://www.crazygames.com/game/space-waves
+https://www.crazygames.com/game/spaceburst
 https://www.crazygames.com/game/spacecraft-noob-return-to-earth
 https://www.crazygames.com/game/spacewars
 https://www.crazygames.com/game/spades
