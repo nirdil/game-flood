@@ -223,6 +223,7 @@ https://www.crazygames.com/game/attack-of-the-dead
 https://www.crazygames.com/game/atv-downhill-racer
 https://www.crazygames.com/game/atv-ultimate-offroad
 https://www.crazygames.com/game/aura-clicker-pld
+https://www.crazygames.com/game/aura-stealer-street-flex
 https://www.crazygames.com/game/auto-drive
 https://www.crazygames.com/game/auto-drive---highway
 https://www.crazygames.com/game/auto-manufacturing-empire-ref
@@ -2106,6 +2107,7 @@ https://www.crazygames.com/game/high-school-popular-games
 https://www.crazygames.com/game/high-school-teacher-games-life
 https://www.crazygames.com/game/highschool-mean-girls-2
 https://www.crazygames.com/game/highschool-mean-girls-3
+https://www.crazygames.com/game/highway-drive
 https://www.crazygames.com/game/highway-racer
 https://www.crazygames.com/game/highway-racer-2
 https://www.crazygames.com/game/hill-climb-on-moto-bike
@@ -2585,6 +2587,7 @@ https://www.crazygames.com/game/little-shop
 https://www.crazygames.com/game/little-sushi-port
 https://www.crazygames.com/game/live-avatar-maker-girls
 https://www.crazygames.com/game/living-cannon-dx
+https://www.crazygames.com/game/living-slide
 https://www.crazygames.com/game/llama-legends
 https://www.crazygames.com/game/load-up-and-kill
 https://www.crazygames.com/game/loaders-inc-mrb
@@ -3447,6 +3450,7 @@ https://www.crazygames.com/game/pink-bart-bonte
 https://www.crazygames.com/game/pinturillo
 https://www.crazygames.com/game/pipe-puzzle
 https://www.crazygames.com/game/pipes-the-puzzle
+https://www.crazygames.com/game/pirate-empire-jup
 https://www.crazygames.com/game/pirate-island
 https://www.crazygames.com/game/pirates-merge-war-path
 https://www.crazygames.com/game/pirates-of-the-caribbean-tow
@@ -3834,6 +3838,7 @@ https://www.crazygames.com/game/roombox-design
 https://www.crazygames.com/game/rooms-home-escape
 https://www.crazygames.com/game/root-to-core
 https://www.crazygames.com/game/root-vegetables-co
+https://www.crazygames.com/game/rootguard
 https://www.crazygames.com/game/rope-color-sort-3d
 https://www.crazygames.com/game/rope-it-apart
 https://www.crazygames.com/game/rope-rescue
@@ -3956,6 +3961,7 @@ https://www.crazygames.com/game/shape-shooter-3
 https://www.crazygames.com/game/sharkosaurus-rampage
 https://www.crazygames.com/game/shatter-knight
 https://www.crazygames.com/game/she-is-mad-eie
+https://www.crazygames.com/game/shelf-raiders
 https://www.crazygames.com/game/shellshockersio
 https://www.crazygames.com/game/shepherd-farm
 https://www.crazygames.com/game/shiftframe
@@ -4209,6 +4215,7 @@ https://www.crazygames.com/game/spirit-wars-2d
 https://www.crazygames.com/game/splash-sliders
 https://www.crazygames.com/game/splash-waterpark-kingdom-tycoon
 https://www.crazygames.com/game/splatmans
+https://www.crazygames.com/game/splinter-kick-xnt
 https://www.crazygames.com/game/splotch
 https://www.crazygames.com/game/splotcho
 https://www.crazygames.com/game/spooky-park
@@ -4314,6 +4321,7 @@ https://www.crazygames.com/game/stickman-destruction-3-heroes
 https://www.crazygames.com/game/stickman-dinosaur-arena
 https://www.crazygames.com/game/stickman-duelist-supreme-war
 https://www.crazygames.com/game/stickman-duels-xna
+https://www.crazygames.com/game/stickman-dynamite
 https://www.crazygames.com/game/stickman-epic
 https://www.crazygames.com/game/stickman-escape-school
 https://www.crazygames.com/game/stickman-fighter-mega-brawl
@@ -4736,6 +4744,7 @@ https://www.crazygames.com/game/traffic-racer-sxc
 https://www.crazygames.com/game/traffic-rider-vvq
 https://www.crazygames.com/game/traffic-town
 https://www.crazygames.com/game/traffic-trails-swi
+https://www.crazygames.com/game/trail-haul
 https://www.crazygames.com/game/trail-ice-ride
 https://www.crazygames.com/game/train-adventure
 https://www.crazygames.com/game/train-drift
