@@ -1413,6 +1413,7 @@ https://www.crazygames.com/game/duo-kjn
 https://www.crazygames.com/game/duo-with-friends
 https://www.crazygames.com/game/dust-a-post-apocalyptic-rpg
 https://www.crazygames.com/game/dust-bullet
+https://www.crazygames.com/game/dust-off-mars-oos
 https://www.crazygames.com/game/dustpost
 https://www.crazygames.com/game/dusya-and-lava
 https://www.crazygames.com/game/dwarves-glory-death-and-loot
@@ -3860,6 +3861,7 @@ https://www.crazygames.com/game/rubble-town-xga
 https://www.crazygames.com/game/rumble-heroes
 https://www.crazygames.com/game/rumble-high
 https://www.crazygames.com/game/rumblets-go-exm
+https://www.crazygames.com/game/rummicombo
 https://www.crazygames.com/game/run-and-jump-for-brainrot
 https://www.crazygames.com/game/runebound-depths-emc
 https://www.crazygames.com/game/runefall
