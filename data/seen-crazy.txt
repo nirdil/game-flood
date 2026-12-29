@@ -1181,6 +1181,7 @@ https://www.crazygames.com/game/death-city-zombie-invasion-liq
 https://www.crazygames.com/game/death-note-type
 https://www.crazygames.com/game/debris-collector
 https://www.crazygames.com/game/deck-adventurers-chapter-1
+https://www.crazygames.com/game/deck-knight-kyt
 https://www.crazygames.com/game/deep-cast
 https://www.crazygames.com/game/deep-delve
 https://www.crazygames.com/game/deep-dig-usj
@@ -1412,7 +1413,6 @@ https://www.crazygames.com/game/dungeon-master---cult-craft
 https://www.crazygames.com/game/dungeon-of-terror
 https://www.crazygames.com/game/dungeons-and-bags
 https://www.crazygames.com/game/duo-kjn
-https://www.crazygames.com/game/duo-with-friends
 https://www.crazygames.com/game/dust-a-post-apocalyptic-rpg
 https://www.crazygames.com/game/dust-bullet
 https://www.crazygames.com/game/dust-off-mars-oos
@@ -3238,6 +3238,7 @@ https://www.crazygames.com/game/obby-party-multiplayer-ozu
 https://www.crazygames.com/game/obby-phonk-escape-1-speed
 https://www.crazygames.com/game/obby-plane-power-challenge-fly
 https://www.crazygames.com/game/obby-pull-a-sword
+https://www.crazygames.com/game/obby-race-rainbow-parkour-fvj
 https://www.crazygames.com/game/obby-ragdoll-boxing
 https://www.crazygames.com/game/obby-ride-carts
 https://www.crazygames.com/game/obby-scan-for-egg
@@ -3268,6 +3269,7 @@ https://www.crazygames.com/game/office-brawl---room-smash
 https://www.crazygames.com/game/office-chair-parkour
 https://www.crazygames.com/game/office-company-tycoon
 https://www.crazygames.com/game/office-fight
+https://www.crazygames.com/game/office-hero
 https://www.crazygames.com/game/office-horror-story
 https://www.crazygames.com/game/office-kissing
 https://www.crazygames.com/game/office-tycoon-expand-manage
