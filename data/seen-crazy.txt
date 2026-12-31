@@ -297,7 +297,6 @@ https://www.crazygames.com/game/basket-monsterz
 https://www.crazygames.com/game/basket-random
 https://www.crazygames.com/game/basket-slam-dunk-2
 https://www.crazygames.com/game/basket-swooshes-plus
-https://www.crazygames.com/game/basketball-clash
 https://www.crazygames.com/game/basketball-league
 https://www.crazygames.com/game/basketball-legends-2020
 https://www.crazygames.com/game/basketball-orbit
@@ -335,7 +334,6 @@ https://www.crazygames.com/game/battle-typer
 https://www.crazygames.com/game/battlechonk-hig
 https://www.crazygames.com/game/battlecruisers
 https://www.crazygames.com/game/battledudes-io
-https://www.crazygames.com/game/battleship
 https://www.crazygames.com/game/battleship-coolgames
 https://www.crazygames.com/game/battletabs
 https://www.crazygames.com/game/bayday-io
@@ -425,6 +423,7 @@ https://www.crazygames.com/game/block-city-invasion
 https://www.crazygames.com/game/block-climber
 https://www.crazygames.com/game/block-contra-clutch-strike
 https://www.crazygames.com/game/block-destroyer
+https://www.crazygames.com/game/block-fill-puzzle-pqj
 https://www.crazygames.com/game/block-magic-puzzle
 https://www.crazygames.com/game/block-pixel-gun-apocalypse-3
 https://www.crazygames.com/game/block-puzzle
@@ -601,6 +600,7 @@ https://www.crazygames.com/game/bubble-trouble-2-rebubbled
 https://www.crazygames.com/game/bubble-trouble-cpy
 https://www.crazygames.com/game/bubble-woods
 https://www.crazygames.com/game/bucket-crusher
+https://www.crazygames.com/game/bugmaxxing
 https://www.crazygames.com/game/build-a-keyboard-pyramid-1
 https://www.crazygames.com/game/build-a-plane-xea
 https://www.crazygames.com/game/build-a-rollercoaster-simulator
@@ -877,6 +877,7 @@ https://www.crazygames.com/game/claw-descent-fbg
 https://www.crazygames.com/game/claw-master
 https://www.crazygames.com/game/clean-it-up-demo
 https://www.crazygames.com/game/clean-slate-pnn
+https://www.crazygames.com/game/clean-the-mars-lqd
 https://www.crazygames.com/game/clean-the-moon-spd
 https://www.crazygames.com/game/clean-the-supermarket
 https://www.crazygames.com/game/cleanup-io
@@ -1716,6 +1717,7 @@ https://www.crazygames.com/game/flying-bat-robot-car-transform-game
 https://www.crazygames.com/game/flying-car-simulator
 https://www.crazygames.com/game/flying-road
 https://www.crazygames.com/game/flying-robot-transform-car-games
+https://www.crazygames.com/game/flying-supercar-thrusters
 https://www.crazygames.com/game/flying-wings-hovercraft
 https://www.crazygames.com/game/flyordieio
 https://www.crazygames.com/game/flywheel-incremental
@@ -2029,6 +2031,7 @@ https://www.crazygames.com/game/harbor-tycoon-fcb
 https://www.crazygames.com/game/hard-game-2
 https://www.crazygames.com/game/hard-wheels
 https://www.crazygames.com/game/harley-learns-to-love
+https://www.crazygames.com/game/harvest-horde-orf
 https://www.crazygames.com/game/harvest-io---3d-farming-arcade
 https://www.crazygames.com/game/harvest-land-tycoon
 https://www.crazygames.com/game/harvesting-season
@@ -3081,6 +3084,7 @@ https://www.crazygames.com/game/my-mart
 https://www.crazygames.com/game/my-mochi
 https://www.crazygames.com/game/my-monster-pet-train-fight
 https://www.crazygames.com/game/my-monsters-zoo
+https://www.crazygames.com/game/my-perfect-barbershop
 https://www.crazygames.com/game/my-perfect-clinic
 https://www.crazygames.com/game/my-perfect-farm
 https://www.crazygames.com/game/my-perfect-year-planner
@@ -3114,6 +3118,7 @@ https://www.crazygames.com/game/needle-in-a-haystack
 https://www.crazygames.com/game/neko-sliding-cat-puzzle
 https://www.crazygames.com/game/neon-core-breaker
 https://www.crazygames.com/game/neon-defense-zpr
+https://www.crazygames.com/game/neon-grid-fiq
 https://www.crazygames.com/game/neon-hunter-defense
 https://www.crazygames.com/game/neon-planet-idle-clicker
 https://www.crazygames.com/game/neon-rider-vwz
@@ -3879,6 +3884,7 @@ https://www.crazygames.com/game/rumble-high
 https://www.crazygames.com/game/rumblets-go-exm
 https://www.crazygames.com/game/rummicombo
 https://www.crazygames.com/game/run-and-jump-for-brainrot
+https://www.crazygames.com/game/runaway-shinkansen
 https://www.crazygames.com/game/runebound-depths-emc
 https://www.crazygames.com/game/runefall
 https://www.crazygames.com/game/runespire-idle-tower-defense
@@ -4480,6 +4486,7 @@ https://www.crazygames.com/game/survival-ops
 https://www.crazygames.com/game/survival-zone-zombie-outbreak
 https://www.crazygames.com/game/survive-in-the-forest
 https://www.crazygames.com/game/survive-ish-spl
+https://www.crazygames.com/game/survive-the-cataclysm
 https://www.crazygames.com/game/survive-the-disasters-obby
 https://www.crazygames.com/game/survivor-idle-run
 https://www.crazygames.com/game/survivor-space-battle
@@ -5123,6 +5130,7 @@ https://www.crazygames.com/game/zombo-buster-advance
 https://www.crazygames.com/game/zombo-buster-rising
 https://www.crazygames.com/game/zoo-boom
 https://www.crazygames.com/game/zoo-island
+https://www.crazygames.com/game/zoo-rush
 https://www.crazygames.com/game/zoober
 https://www.crazygames.com/game/zoocraft
 https://www.crazygames.com/game/zooma-marble-quest-3d
