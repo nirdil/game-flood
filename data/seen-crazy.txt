@@ -253,6 +253,7 @@ https://www.crazygames.com/game/backwoods
 https://www.crazygames.com/game/bacteria-nrz
 https://www.crazygames.com/game/bad-cat---granny-s-return
 https://www.crazygames.com/game/bad-cat-angry-granny-prankster
+https://www.crazygames.com/game/bad-delivery-axc
 https://www.crazygames.com/game/bad-dolls
 https://www.crazygames.com/game/bad-egg
 https://www.crazygames.com/game/bad-soccer-manager
@@ -346,6 +347,7 @@ https://www.crazygames.com/game/beach-soccer-championship
 https://www.crazygames.com/game/beacon-bay
 https://www.crazygames.com/game/beacon-under-siege
 https://www.crazygames.com/game/beam
+https://www.crazygames.com/game/beam-crash-car-simulator
 https://www.crazygames.com/game/bear-haven
 https://www.crazygames.com/game/bear-s-fish-farm
 https://www.crazygames.com/game/bear-vs-humans
@@ -562,6 +564,7 @@ https://www.crazygames.com/game/break-a-lucky-blocks-with-brainrots
 https://www.crazygames.com/game/break-a-lucky-egg-brainrots
 https://www.crazygames.com/game/break-a-skyscraper
 https://www.crazygames.com/game/break-a-wall-mining-tycoon-lkg
+https://www.crazygames.com/game/break-and-launch-slimes-ucc
 https://www.crazygames.com/game/break-free
 https://www.crazygames.com/game/break-it---brick-breaker
 https://www.crazygames.com/game/break-the-glass
@@ -1170,6 +1173,7 @@ https://www.crazygames.com/game/daycare-tycoon
 https://www.crazygames.com/game/dead-again-dtq
 https://www.crazygames.com/game/dead-don-t-stop
 https://www.crazygames.com/game/dead-land-survival
+https://www.crazygames.com/game/dead-road-last-run
 https://www.crazygames.com/game/dead-seek
 https://www.crazygames.com/game/dead-zed
 https://www.crazygames.com/game/deadly-descent-bzs
@@ -1964,6 +1968,7 @@ https://www.crazygames.com/game/grimdark-survivors
 https://www.crazygames.com/game/grindcraft
 https://www.crazygames.com/game/grocery-kart
 https://www.crazygames.com/game/grow-a-garden---growden-io
+https://www.crazygames.com/game/grow-a-volcano
 https://www.crazygames.com/game/grow-cube
 https://www.crazygames.com/game/grow-defense
 https://www.crazygames.com/game/grow-home-raq
@@ -2208,6 +2213,7 @@ https://www.crazygames.com/game/hyperball-tachyon
 https://www.crazygames.com/game/hyperblox-shooting
 https://www.crazygames.com/game/hypermarket-3d
 https://www.crazygames.com/game/hyperplex-3d
+https://www.crazygames.com/game/hyperscope
 https://www.crazygames.com/game/hypersomnia
 https://www.crazygames.com/game/hyperspace---quantum-fracture-fez
 https://www.crazygames.com/game/hyperspace-racers-3
@@ -2682,6 +2688,7 @@ https://www.crazygames.com/game/madness-accelerant
 https://www.crazygames.com/game/madness-car-destroy
 https://www.crazygames.com/game/madness-deathwish
 https://www.crazygames.com/game/madness-project-nexus
+https://www.crazygames.com/game/madness-sheriff-s-compound
 https://www.crazygames.com/game/mafia-billiard-tricks
 https://www.crazygames.com/game/mafia-business-empire-stickman-escape-3d
 https://www.crazygames.com/game/mafia-empire
@@ -4273,6 +4280,7 @@ https://www.crazygames.com/game/squid-game-online
 https://www.crazygames.com/game/squirrel-with-a-gun
 https://www.crazygames.com/game/squish-uwy
 https://www.crazygames.com/game/squishy---grow-your-240-toys
+https://www.crazygames.com/game/squishy-factory-cnl
 https://www.crazygames.com/game/squishy-fruits
 https://www.crazygames.com/game/ssspicy
 https://www.crazygames.com/game/stabfish-io
@@ -4802,6 +4810,7 @@ https://www.crazygames.com/game/trial-bike-epic-stunts
 https://www.crazygames.com/game/trial-mania
 https://www.crazygames.com/game/trials-ride
 https://www.crazygames.com/game/trick-or-treat-rush
+https://www.crazygames.com/game/trickle-qer
 https://www.crazygames.com/game/trivia-crack
 https://www.crazygames.com/game/trivia-tec
 https://www.crazygames.com/game/trolley-racing
@@ -4972,6 +4981,7 @@ https://www.crazygames.com/game/what-a-leg
 https://www.crazygames.com/game/what-s-in-my-bag
 https://www.crazygames.com/game/what-s-the-difference-online
 https://www.crazygames.com/game/wheel-merge-race
+https://www.crazygames.com/game/wheelie-city-open-world-ride
 https://www.crazygames.com/game/wheelie-up
 https://www.crazygames.com/game/wheelx-race
 https://www.crazygames.com/game/when-civilians-dig-holes
